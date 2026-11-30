@@ -22,7 +22,6 @@ export const SKILL_GROUPS = [
   },
   {
     label: "Generative AI & LLMs",
-    focus: true,
     skills: ["RAG", "LangChain", "Agentic AI", "Prompt Engineering", "LLM Integration", "Ollama"],
   },
   {

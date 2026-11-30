@@ -1,4 +1,4 @@
-/* Injects the portfolio's left rail / mobile nav into the static blog pages. */
+/* Injects the portfolio's top control bar into the static blog pages. */
 (function () {
   var EMAIL = "carljoshuamcoloma@gmail.com";
   var LINKS = [
@@ -40,24 +40,21 @@
     );
   }
 
-  function linkMarkup(link, index) {
+  function linkMarkup(link) {
     return (
-      '<a class="site-rail-link' + (link.active ? " is-active" : "") + '" href="' + link.href + '"' +
+      '<a class="site-nav-link' + (link.active ? " is-active" : "") + '" href="' + link.href + '"' +
       (link.active ? ' aria-current="page"' : "") + ">" +
-      '<span class="site-num">' + String(index + 1).padStart(2, "0") + "</span>" +
-      '<span class="site-text">' + link.label + "</span>" +
-      '<span class="site-go" aria-hidden="true">→</span>' +
+      '<span class="site-nav-dot" aria-hidden="true"></span>' +
+      link.label +
       "</a>"
     );
   }
 
-  function menuMarkup(link, index) {
+  function menuMarkup(link) {
     return (
-      '<a class="site-menu-link" href="' + link.href + '">' +
-      '<span class="site-menu-link-main">' +
-      '<span class="site-menu-num">' + String(index + 1).padStart(2, "0") + "</span>" +
-      link.label +
-      "</span>" +
+      '<a class="site-menu-link' + (link.active ? " is-active" : "") + '" href="' + link.href + '"' +
+      (link.active ? ' aria-current="page"' : "") + ">" +
+      '<span class="site-menu-link-main">' + link.label + "</span>" +
       '<span aria-hidden="true">→</span>' +
       "</a>"
     );
@@ -67,47 +64,36 @@
     '<a class="site-brand" href="/">' +
     '<span class="site-brand-mark"><img src="/cjlogo.png" alt="CJ logo" /></span>' +
     '<span class="site-brand-text">' +
-    '<span>Carl Coloma</span>' +
+    '<span class="site-brand-name">Carl Coloma</span>' +
     '<span class="site-brand-role">AI &amp; Automation</span>' +
     "</span>" +
     "</a>";
 
-  var rail =
-    '<aside class="site-rail" aria-label="Site">' +
-    '<div class="site-rail-head">' +
-    brand +
-    "</div>" +
-    '<nav class="site-rail-links" aria-label="Sections">' +
-    LINKS.map(linkMarkup).join("") +
-    "</nav>" +
-    '<div class="site-rail-actions">' +
-    '<a class="site-ask" href="/#ask">' + ICONS.spark + "Ask AI" +
-    '<span class="site-kbd">↗</span></a>' +
-    themeSwitch() +
-    "</div>" +
-    '<div class="site-rail-contact">' +
-    '<span class="site-label">Contact</span>' +
-    "<p>For work, collabs &amp; everything else, reach me at</p>" +
-    '<a href="mailto:' + EMAIL + '">' + EMAIL + "</a>" +
-    "</div>" +
-    "</aside>";
-
   var topbar =
     '<header class="site-topbar">' +
+    '<div class="site-topbar-inner">' +
     brand +
+    '<nav class="site-topnav" aria-label="Sections">' +
+    LINKS.map(linkMarkup).join("") +
+    "</nav>" +
     '<div class="site-topbar-actions">' +
+    '<a class="site-ask" href="/#ask">' + ICONS.spark + "CJAI" +
+    '<span class="site-kbd">↗</span></a>' +
     themeSwitch() +
-    '<button class="site-hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteMenu">' +
+    '<button class="site-hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteMenu" title="Open menu">' +
     ICONS.menu +
+    '<span class="site-hamburger-label">Menu</span>' +
     "</button>" +
+    "</div>" +
     "</div>" +
     "</header>";
 
   var menu =
     '<div class="site-menu" id="siteMenu">' +
+    '<span class="site-menu-label">Sections</span>' +
     LINKS.map(menuMarkup).join("") +
     '<div class="site-menu-foot">' +
-    '<a class="site-ask" href="/#ask" style="width:auto">' + ICONS.spark + "Ask AI</a>" +
+    '<a class="site-ask" href="/#ask" style="width:auto">' + ICONS.spark + "Ask CJAI</a>" +
     themeSwitch() +
     "</div>" +
     '<div class="site-menu-contact">' +
@@ -117,7 +103,7 @@
     "</div>";
 
   var mount = document.createElement("div");
-  mount.innerHTML = rail + topbar + menu;
+  mount.innerHTML = topbar + menu;
   var fragment = document.createDocumentFragment();
   while (mount.firstChild) fragment.appendChild(mount.firstChild);
   document.body.insertBefore(fragment, document.body.firstChild);
@@ -147,7 +133,10 @@
     if (!menuEl || !hamburger) return;
     menuEl.classList.toggle("is-open", open);
     hamburger.setAttribute("aria-expanded", open ? "true" : "false");
-    hamburger.innerHTML = open ? ICONS.close : ICONS.menu;
+    hamburger.setAttribute("title", open ? "Close menu" : "Open menu");
+    hamburger.innerHTML =
+      (open ? ICONS.close : ICONS.menu) +
+      '<span class="site-hamburger-label">Menu</span>';
   }
   if (hamburger) {
     hamburger.addEventListener("click", function () {
@@ -160,6 +149,6 @@
     });
   }
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 960) setMenu(false);
+    if (window.innerWidth > 1080) setMenu(false);
   });
 })();

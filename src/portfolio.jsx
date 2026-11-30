@@ -42,6 +42,8 @@ function ThemeSwitch({ mode, onChange }) {
 export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [themeMode, setThemeMode] = useState(() => {
     try {
       const stored = localStorage.getItem("op-theme");
@@ -71,11 +73,13 @@ export default function Portfolio() {
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY + 120;
+      // A section becomes active as soon as its top reaches the bar.
+      // Kept a little below the bar so anchor jumps (scroll-padding) still count.
+      const spyLine = 120;
       let current = "";
       for (const id of SECTION_SPY) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) current = id;
+        if (el && el.getBoundingClientRect().top <= spyLine) current = id;
       }
       // The last section can never reach the spy line on short pages.
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
@@ -83,10 +87,40 @@ export default function Portfolio() {
       }
       // Sections without a nav link (stack, certs) keep the bar neutral.
       setActive(NAV_LINKS.some((link) => link.id === current) ? current : "");
+      setScrolled(window.scrollY > 8);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!window.location.hash) return undefined;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return undefined;
+    // The browser tries to jump before React mounts the sections, so replay the
+    // jump once layout is ready and again after late images/fonts shift content.
+    let timer;
+    let attempts = 0;
+    const jump = () => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    };
+    const run = () => {
+      jump();
+      attempts += 1;
+      if (attempts < 4) timer = window.setTimeout(run, 250);
+    };
+    timer = window.setTimeout(run, 80);
+    window.addEventListener("load", jump);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", jump);
+    };
   }, []);
 
   useEffect(() => {
@@ -131,9 +165,9 @@ export default function Portfolio() {
 
       <a className="skip-link" href="#main">Skip to content</a>
 
-      <aside className="rail" aria-label="Site">
-        <div className="rail-head">
-          <a className="brand" href="#hero">
+      <header className={`topbar${scrolled ? " is-scrolled" : ""}`}>
+        <div className="topbar-inner">
+          <a className="brand" href="#hero" onClick={closeMenu}>
             <span className="brand-mark">
               <img
                 src="/cjlogo.png"
@@ -146,76 +180,63 @@ export default function Portfolio() {
               <span className="brand-role">AI &amp; Automation</span>
             </span>
           </a>
-        </div>
 
-        <nav className="rail-links" aria-label="Sections">
-          {NAV_LINKS.map((link, i) => (
-            <a
-              key={link.id}
-              className={`rail-link${active === link.id ? " active" : ""}`}
-              href={link.href || `#${link.id}`}
-              aria-current={active === link.id ? "true" : undefined}
+          <nav className="topnav" aria-label="Sections">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.id}
+                className={`topnav-link${active === link.id ? " is-active" : ""}`}
+                href={link.href || `#${link.id}`}
+                aria-current={active === link.id ? "true" : undefined}
+                onClick={closeMenu}
+              >
+                <span className="topnav-dot" aria-hidden="true" />
+                {link.label}
+                {link.external && <ArrowUpRight size={11} />}
+              </a>
+            ))}
+          </nav>
+
+          <div className="topbar-actions">
+            <button className="topbar-ask" type="button" onClick={focusAI}>
+              <SparkIcon size={13} />
+              <span>CJAI</span>
+              <span className="kbd">⌘K</span>
+            </button>
+            <ThemeSwitch mode={themeMode} onChange={setThemeMode} />
+            <button
+              className="icon-btn hamburger"
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              title={menuOpen ? "Close menu" : "Open menu"}
             >
-              <span className="rail-num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="rail-text">{link.label}</span>
-              <span className="rail-go" aria-hidden="true">
-                {link.external ? <ArrowUpRight size={11} /> : "→"}
-              </span>
-            </a>
-          ))}
-        </nav>
-
-        <div className="rail-actions">
-          <button className="kbd-btn rail-ask" type="button" onClick={focusAI}>
-            <SparkIcon size={13} />
-            Ask CJAI
-            <span className="kbd">⌘K</span>
-          </button>
-          <ThemeSwitch mode={themeMode} onChange={setThemeMode} />
+              {menuOpen
+                ? <Icon size={17}><path d="M18 6 6 18M6 6l12 12" /></Icon>
+                : <Icon size={17}><path d="M4 7h16M4 12h16M4 17h16" /></Icon>}
+              <span className="hamburger-label">Menu</span>
+            </button>
+          </div>
         </div>
-
-        <div className="rail-contact">
-          <span className="rail-label">Contact</span>
-          <p>For work, collabs &amp; everything else, reach me at</p>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        </div>
-      </aside>
-
-      <header className="topbar">
-        <a className="brand" href="#hero" onClick={closeMenu}>
-          <span className="brand-mark">
-            <img
-              src="/cjlogo.png"
-              alt="CJ logo"
-              style={{ width: 16, height: 16, objectFit: "contain", display: "block" }}
-            />
-          </span>
-          <span>Carl Coloma</span>
-        </a>
-        <div className="topbar-actions">
-          <ThemeSwitch mode={themeMode} onChange={setThemeMode} />
-          <button
-            className="icon-btn hamburger"
-            type="button"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-          >
-            {menuOpen
-              ? <Icon size={17}><path d="M18 6 6 18M6 6l12 12" /></Icon>
-              : <Icon size={17}><path d="M4 7h16M4 12h16M4 17h16" /></Icon>}
-          </button>
-        </div>
+        <span
+          className="topbar-progress"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          aria-hidden="true"
+        />
       </header>
 
       <div className={`menu${menuOpen ? " open" : ""}`}>
-        {NAV_LINKS.map((link, i) => (
-          <a key={link.id} className="menu-link" href={link.href || `#${link.id}`} onClick={closeMenu}>
-            <span className="menu-link-main">
-              <span className="menu-num">{String(i + 1).padStart(2, "0")}</span>
-              {link.label}
-            </span>
-            {link.external && <ArrowUpRight size={12} />}
+        <span className="menu-label">Sections</span>
+        {NAV_LINKS.map((link) => (
+          <a
+            key={link.id}
+            className={`menu-link${active === link.id ? " is-active" : ""}`}
+            href={link.href || `#${link.id}`}
+            onClick={closeMenu}
+          >
+            <span className="menu-link-main">{link.label}</span>
+            {link.external ? <ArrowUpRight size={14} /> : <span aria-hidden="true">→</span>}
           </a>
         ))}
         <div className="menu-foot">

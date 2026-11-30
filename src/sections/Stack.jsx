@@ -24,10 +24,7 @@ export function StackSection() {
         />
         <div className="stack-grid">
           {SKILL_GROUPS.map((group) => (
-            <section
-              className={`stack-group${group.focus ? " stack-group--focus" : ""}`}
-              key={group.label}
-            >
+            <section className="stack-group" key={group.label}>
               <div className="stack-group-head">
                 <h3 className="stack-label">
                   <span className="stack-icon" aria-hidden="true">
@@ -35,10 +32,6 @@ export function StackSection() {
                   </span>
                   {group.label}
                 </h3>
-                <span className="stack-group-meta">
-                  {group.focus && <span className="stack-focus">Core focus</span>}
-                  <span className="stack-count">{String(group.skills.length).padStart(2, "0")}</span>
-                </span>
               </div>
               <div className="stack-items">
                 {group.skills.map((skill) => (

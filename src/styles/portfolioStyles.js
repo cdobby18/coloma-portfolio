@@ -240,19 +240,6 @@ export const buildStyles = (theme) => `
           transition: opacity 0.18s ease, transform 0.18s ease;
         }
         .topnav-link.is-active .topnav-dot { opacity: 1; transform: scale(1); }
-        .topnav-link::after {
-          content: "";
-          position: absolute;
-          left: 11px;
-          right: 11px;
-          bottom: -1px;
-          height: 2px;
-          background: var(--accent);
-          transform: scaleX(0);
-          transform-origin: left;
-          transition: transform 0.2s ease;
-        }
-        .topnav-link.is-active::after { transform: scaleX(1); }
         .topnav-link svg { color: var(--muted); }
 
         .topbar-actions {

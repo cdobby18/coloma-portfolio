@@ -109,19 +109,6 @@ body { padding-top: 64px; }
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 .site-nav-link.is-active .site-nav-dot { opacity: 1; transform: scale(1); }
-.site-nav-link::after {
-  content: "";
-  position: absolute;
-  left: 11px;
-  right: 11px;
-  bottom: -1px;
-  height: 2px;
-  background: var(--accent, #d92d2d);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.2s ease;
-}
-.site-nav-link.is-active::after { transform: scaleX(1); }
 
 .site-topbar-actions {
   display: flex;

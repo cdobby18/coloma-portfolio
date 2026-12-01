@@ -306,16 +306,6 @@
       flex-direction: column;
       gap: 2px;
     }
-    .blog-list-link {
-      margin-top: 10px;
-      border-top: 1px solid var(--border);
-      border-left-color: transparent;
-      border-radius: 0;
-      padding-top: 16px;
-      text-decoration: none;
-    }
-    .blog-list-link:hover { border-left-color: var(--accent); }
-    .blog-list-link .btn-title { color: var(--text); }
     .list-label {
       margin: 0 0 14px 12px;
       font-family: "JetBrains Mono", monospace;
@@ -391,6 +381,75 @@
     .prose p { margin: 0 0 20px; }
     .prose p:last-child { margin-bottom: 0; }
     .prose strong { color: var(--text); font-weight: 600; }
+    .prose h2 {
+      margin: 42px 0 14px;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .prose h3 {
+      margin: 30px 0 10px;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .workflow-steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 26px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .workflow-steps li {
+      position: relative;
+      counter-increment: step;
+      padding: 14px 16px 14px 54px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .workflow-steps li::before {
+      content: counter(step, decimal-leading-zero);
+      position: absolute;
+      left: 16px;
+      top: 15px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .workflow-steps .step-title {
+      display: block;
+      margin-bottom: 3px;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .workflow-steps p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+
+    .loop-line {
+      margin: 24px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      background: var(--accent-soft);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
 
     blockquote {
       margin: 30px 0;
@@ -490,7 +549,6 @@
       }
       .list-label { grid-column: 1 / -1; margin-left: 12px; margin-bottom: 6px; }
       .blog-tabs { display: contents; }
-      .blog-list-link { margin-top: 4px; border-top: 0; padding-top: 12px; }
     }
     @media (max-width: 640px) {
       .shell { padding: 0 18px; }
@@ -564,13 +622,13 @@
         </button>
         </div>
 
-        <a class="blog-list-item blog-list-link" href="/blog/aidlc.html">
+        <button type="button" class="blog-list-item" data-post="aidlc" data-title="AIDLC: The Workflow at a Glance" data-tag="November 2026" aria-controls="post-aidlc" aria-selected="false" role="tab">
           <span class="post-num">03</span>
           <span class="post-copy">
             <span class="btn-title">AIDLC: The Workflow at a Glance</span>
-            <span class="btn-tags"><span class="tag">Engineering</span><span class="tag">Long read ↗</span></span>
+            <span class="btn-tags"><span class="tag">November 2026</span><span class="tag">5 min read</span></span>
           </span>
-        </a>
+        </button>
 
         <div class="blog-tabs" role="tablist" aria-label="Outside tech posts">
         <span class="list-label list-label-gap">Outside tech</span>
@@ -638,6 +696,69 @@
           <div class="post-footer">
             <div class="post-nav">
               <a class="nav-prev" href="#" data-post="still">Still Figuring It Out</a>
+              <a class="nav-next" href="#" data-post="aidlc">AIDLC: The Workflow at a Glance</a>
+            </div>
+            <a class="back" href="/">← Back to portfolio</a>
+          </div>
+        </article>
+
+        <article id="post-aidlc" class="blog-post" role="tabpanel" aria-hidden="true">
+          <div class="prose">
+            <p>AI can write code faster than I can read it. That is the whole problem. Speed only helps if I can still explain what shipped, prove it works, and catch the failure before a user does. AIDLC — my AI-assisted development lifecycle — is the loop I use to keep that balance.</p>
+
+            <h2>The workflow at a glance</h2>
+
+            <p>Eight steps, one loop.</p>
+
+            <ol class="workflow-steps">
+              <li>
+                <span class="step-title">Define the problem</span>
+                <p>Write down the constraints, acceptance criteria, and risks before touching code. If I cannot say what “done” looks like, I am not ready to start.</p>
+              </li>
+              <li>
+                <span class="step-title">Choose the execution mode</span>
+                <p>Direct execution for a small change. Plan mode for a larger one. The size of the change decides the ceremony — not the other way around.</p>
+              </li>
+              <li>
+                <span class="step-title">Implement in small, reviewable increments</span>
+                <p>A coding agent can do the typing. I still read the diff, understand the design decisions, and own what lands.</p>
+              </li>
+              <li>
+                <span class="step-title">Require meaningful tests</span>
+                <p>Not coverage theater. Tests that would actually fail if the behavior regressed.</p>
+              </li>
+              <li>
+                <span class="step-title">Run the full verification toolchain</span>
+                <p>Lint, typecheck, unit tests, integration tests, and build. The same checks CI will run, run locally first.</p>
+              </li>
+              <li>
+                <span class="step-title">Review the diff locally, then again in a PR</span>
+                <p>Local review catches the obvious issues early. The pull request is where the change becomes a shared artifact and someone else gets a chance to challenge it.</p>
+              </li>
+              <li>
+                <span class="step-title">Run a separate AI reviewer with fresh context</span>
+                <p>A fresh reviewer sees what the author’s context has normalized. Valid comments go back to the coding agent — not into a backlog.</p>
+              </li>
+              <li>
+                <span class="step-title">Re-test, re-review, merge</span>
+                <p>Merge only when CI, human review, and the final engineering bar all pass. A failed check sends the change back to the step that can fix it.</p>
+              </li>
+            </ol>
+
+            <p class="loop-line">plan → implement → test → inspect → review → revise → verify</p>
+
+            <h2>Why I work this way</h2>
+
+            <p>I am early in my career. The fastest way to get better is to make my mistakes visible, fix them in the open, and keep a record of what changed. AIDLC is how I do that with AI in the loop: the agent can move fast, but the responsibility for the result stays with me.</p>
+
+            <blockquote>The agent can move fast. The responsibility for the result stays with me.</blockquote>
+
+            <p>If you want the short version, it is on the portfolio: plan, build, verify, iterate. The full loop is above.</p>
+          </div>
+
+          <div class="post-footer">
+            <div class="post-nav">
+              <a class="nav-prev" href="#" data-post="iv">The Gap Between Watching and Building</a>
               <a class="nav-next" href="#" data-post="bawz">Beyond the Code: What BAWZ Taught Me</a>
             </div>
             <a class="back" href="/">← Back to portfolio</a>
@@ -669,7 +790,7 @@
 
           <div class="post-footer">
             <div class="post-nav">
-              <a class="nav-prev" href="#" data-post="iv">The Gap Between Watching and Building</a>
+              <a class="nav-prev" href="#" data-post="aidlc">AIDLC: The Workflow at a Glance</a>
             </div>
             <a class="back" href="/">← Back to portfolio</a>
           </div>
@@ -696,13 +817,20 @@
           title: "The Gap Between Watching and Building",
           description: "How my AI engineering journey started — from watching professional SE and AI creators like Gazi, Bryl, and Daniel to building my own first workflow.",
           prev: "still",
-          next: "bawz",
+          next: "aidlc",
           image: "https://carlcoloma.vercel.app/pic.jpeg"
+        },
+        aidlc: {
+          title: "AIDLC: The Workflow at a Glance",
+          description: "My AI-assisted development lifecycle — plan, build, test, inspect, review, revise, verify — and the work ethic that keeps AI-generated code honest.",
+          prev: "iv",
+          next: "bawz",
+          image: "https://carlcoloma.vercel.app/og.png"
         },
         bawz: {
           title: "Beyond the Code: What BAWZ Taught Me",
           description: "My international dance competition with BAWZ — from months of discipline and rehearsals to winning the championship in Singapore.",
-          prev: "iv",
+          prev: "aidlc",
           next: null,
           image: "https://carlcoloma.vercel.app/bawz.webp"
         }

@@ -82,5 +82,5 @@ Set these in Vercel (Project → Settings → Environment Variables):
 - The UI assistant streams at a readable pace and switches to an instant answer under `prefers-reduced-motion`. Final answers are announced once through a polite live region instead of on every token.
 - Case-study pages use HTML/CSS architecture diagrams rather than fabricated product screenshots. Each has a 1200×630 project-specific OG card under `public/work/`.
 - Case studies and blog posts have copy-link, LinkedIn, and email share controls. Copy falls back to a temporary textarea when the Clipboard API is unavailable.
-- Each blog post has its own canonical URL under `/blog/` and its own social metadata. The `/blog.html` reader also supports `#still`, `#iv`, and `#bawz` deep links, and links out to the AIDLC post.
+- Each blog post has its own canonical URL under `/blog/` and its own social metadata. The `/blog.html` reader also supports `#still`, `#iv`, `#aidlc`, and `#bawz` deep links, and treats AIDLC like every other inline post.
 - `public/analytics.js` exposes `window.cjTrack`. It forwards events to Vercel Web Analytics when available and also supports Plausible or Umami hooks without changing call sites. Vercel custom events require a Pro or Enterprise plan; pageviews still work on Hobby.

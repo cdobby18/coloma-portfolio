@@ -11,17 +11,117 @@
     <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
     <script>
       (function () {
+        var root = document.documentElement;
+        root.classList.add("is-loading");
         try {
           var p = localStorage.getItem("op-theme");
           if (p !== "dark" && p !== "light" && p !== "system") p = "system";
           var dark = p === "dark" || (p === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-          var root = document.documentElement;
           root.setAttribute("data-theme", dark ? "dark" : "light");
           root.style.colorScheme = dark ? "dark" : "light";
           root.style.background = dark ? "#0a0a0b" : "#fcfcfc";
         } catch (e) {}
       })();
     </script>
+    <style>
+      /* Preloader. Inlined here so it paints on the very first frame,
+         before the JS bundle and the injected React styles arrive. */
+      html.is-loading,
+      html.is-loading body { overflow: hidden; }
+
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0a0a0b;
+        color: #f4f4f5;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      html[data-theme="light"] #preloader { background: #fcfcfc; color: #09090b; }
+
+      .preloader-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 24px;
+      }
+      .preloader-mark {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        animation: pl-breathe 1.8s ease-in-out infinite;
+      }
+      html[data-theme="light"] .preloader-mark {
+        background: #ffffff;
+        border-color: rgba(9, 9, 11, 0.12);
+      }
+      .preloader-mark img { display: block; width: 26px; height: 26px; object-fit: contain; }
+
+      .preloader-name {
+        font-family: "Space Grotesk", Inter, sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .preloader-bar {
+        width: 180px;
+        height: 3px;
+        border-radius: 99px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.12);
+      }
+      html[data-theme="light"] .preloader-bar { background: rgba(9, 9, 11, 0.12); }
+      .preloader-bar span {
+        display: block;
+        width: 0%;
+        height: 100%;
+        border-radius: inherit;
+        background: #e5484d;
+        transition: width 0.2s ease;
+      }
+      html[data-theme="light"] .preloader-bar span { background: #d92d2d; }
+
+      .preloader-meta {
+        display: flex;
+        justify-content: space-between;
+        width: 180px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.55;
+      }
+
+      #preloader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+      @keyframes pl-breathe {
+        0%, 100% { transform: scale(1); opacity: 0.9; }
+        50% { transform: scale(1.06); opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #preloader,
+        .preloader-bar span { transition: none !important; }
+        .preloader-mark { animation: none; }
+      }
+    </style>
+    <noscript>
+      <style>
+        #preloader { display: none !important; }
+        html.is-loading, html.is-loading body { overflow: auto !important; }
+      </style>
+    </noscript>
     <link rel="canonical" href="https://carlcoloma.vercel.app/" />
     <title>Carl Coloma - AI Automation Engineer</title>
     <meta name="description" content="Carl Joshua Coloma — AI Automation Engineer building LLM-powered workflows for support triage, document intake, and research operations. Three AI internships, Overall Best Thesis award for Powerlift." />
@@ -67,6 +167,107 @@
     </script>
   </head>
   <body>
+    <div id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
+      <div class="preloader-inner">
+        <div class="preloader-mark">
+          <img src="/cjlogo.png" alt="" width="26" height="26" decoding="async" />
+        </div>
+        <div class="preloader-name">Carl Coloma</div>
+        <div class="preloader-bar" aria-hidden="true"><span id="preloader-fill"></span></div>
+        <div class="preloader-meta" aria-hidden="true">
+          <span>Loading</span>
+          <span id="preloader-percent">0%</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var el = document.getElementById("preloader");
+        var fill = document.getElementById("preloader-fill");
+        var pct = document.getElementById("preloader-percent");
+        if (!el || !fill || !pct) return;
+
+        var state = {
+          target: 8,
+          shown: 0,
+          loaded: false,
+          mounted: false,
+          done: false,
+          minUntil: performance.now() + 700,
+          raf: 0,
+          trickle: 0,
+          maxTimer: 0,
+          finishTimer: 0,
+        };
+
+        function paint() {
+          state.shown += (state.target - state.shown) * 0.12;
+          if (state.target - state.shown < 0.5) state.shown = state.target;
+          var value = Math.round(state.shown);
+          fill.style.width = value + "%";
+          pct.textContent = value + "%";
+          if (!state.done) state.raf = requestAnimationFrame(paint);
+        }
+
+        // Trickle the bar toward 88% while assets are still coming in.
+        var tick = 0;
+        state.trickle = window.setInterval(function () {
+          if (state.done) return;
+          tick += 1;
+          state.target = Math.min(88, state.target + Math.max(1, 9 - tick * 0.6));
+        }, 220);
+
+        function finish() {
+          if (state.done) return;
+          state.done = true;
+          window.clearInterval(state.trickle);
+          window.clearTimeout(state.maxTimer);
+          window.clearTimeout(state.finishTimer);
+          state.target = 100;
+          state.shown = 100;
+          fill.style.width = "100%";
+          pct.textContent = "100%";
+          el.classList.add("is-done");
+          root.classList.remove("is-loading");
+          window.setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 560);
+          window.dispatchEvent(new Event("portfolio:ready"));
+        }
+
+        function maybeFinish() {
+          if (!state.loaded || !state.mounted) return;
+          var wait = Math.max(0, state.minUntil - performance.now()) + 240;
+          state.finishTimer = window.setTimeout(finish, wait);
+        }
+
+        // Safety net: never trap a visitor behind the screen if an asset hangs.
+        state.maxTimer = window.setTimeout(finish, 6500);
+        state.raf = requestAnimationFrame(paint);
+
+        // Called by the React entry point once the app has painted.
+        window.__preloader = {
+          mount: function () {
+            state.mounted = true;
+            state.target = Math.max(state.target, 55);
+            maybeFinish();
+          },
+          load: function () {
+            state.loaded = true;
+            state.target = Math.max(state.target, 74);
+            maybeFinish();
+          },
+          finish: finish,
+        };
+
+        if (document.readyState === "complete") {
+          window.__preloader.load();
+        } else {
+          window.addEventListener("load", function () { window.__preloader.load(); });
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

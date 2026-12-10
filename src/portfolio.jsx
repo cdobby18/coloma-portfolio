@@ -117,9 +117,13 @@ export default function Portfolio() {
     };
     timer = window.setTimeout(run, 80);
     window.addEventListener("load", jump);
+    // The preloader locks scrolling while it is visible, so replay the jump
+    // once it has faded out.
+    window.addEventListener("portfolio:ready", jump);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("load", jump);
+      window.removeEventListener("portfolio:ready", jump);
     };
   }, []);
 

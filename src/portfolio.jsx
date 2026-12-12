@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import RagDemo from "./demo/RagDemo";
+import { useState, useEffect, useRef } from "react";
 import { buildStyles } from "./styles/portfolioStyles";
 import { ThemeCtx, DARK, LIGHT } from "./theme";
 import { NAV_LINKS, SECTION_SPY, EMAIL } from "./content";
@@ -6,6 +7,7 @@ import {
   Icon, ArrowUpRight, FileDown, SparkIcon, SunIcon, MoonIcon, MonitorIcon,
   GitHubIcon, LinkedInIcon, MailIcon, BackToTop,
 } from "./components/primitives";
+import "./styles/cover.css";
 import { Hero } from "./sections/Hero";
 import { ExperienceSection } from "./sections/Experience";
 import { ProjectsSection } from "./sections/Projects";
@@ -139,14 +141,19 @@ export default function Portfolio() {
     try { localStorage.setItem("op-theme", themeMode); } catch { /* ignore */ }
   }, [theme, isDark, themeMode]);
 
+  const chatDialog = useRef(null);
+  const chatTrigger = useRef(null);
+
   const focusAI = () => {
+    const dialog = chatDialog.current;
+    if (!dialog || dialog.open) return;
+    const trigger = document.activeElement;
+    chatTrigger.current = trigger?.closest(".menu")
+      ? document.querySelector(".hamburger")
+      : trigger;
     setMenuOpen(false);
-    const panel = document.getElementById("ask");
-    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
-    window.setTimeout(() => {
-      const input = document.getElementById("portfolio-ai-input");
-      if (input) input.focus({ preventScroll: true });
-    }, 450);
+    dialog.showModal();
+    dialog.querySelector("#portfolio-ai-input")?.focus();
   };
 
   useEffect(() => {
@@ -156,8 +163,16 @@ export default function Portfolio() {
         focusAI();
       }
     };
+    const openLinkedChat = () => {
+      if (window.location.hash === "#ask") focusAI();
+    };
+    openLinkedChat();
+    window.addEventListener("hashchange", openLinkedChat);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("hashchange", openLinkedChat);
+      window.removeEventListener("keydown", onKey);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -202,7 +217,7 @@ export default function Portfolio() {
           </nav>
 
           <div className="topbar-actions">
-            <button className="topbar-ask" type="button" onClick={focusAI}>
+            <button className="topbar-ask" type="button" aria-haspopup="dialog" aria-controls="chat-dialog" onClick={focusAI}>
               <SparkIcon size={13} />
               <span>CJAI</span>
               <span className="kbd">⌘K</span>
@@ -244,7 +259,7 @@ export default function Portfolio() {
           </a>
         ))}
         <div className="menu-foot">
-          <button className="kbd-btn" type="button" onClick={focusAI}>
+          <button className="kbd-btn" type="button" aria-haspopup="dialog" aria-controls="chat-dialog" onClick={focusAI}>
             <SparkIcon size={13} /> Ask AI
           </button>
           <a className="btn btn-secondary" href="/cv-coloma.pdf" target="_blank" rel="noopener noreferrer">
@@ -280,6 +295,18 @@ export default function Portfolio() {
         </footer>
       </div>
 
+      <dialog
+        id="chat-dialog"
+        className="chat-dialog"
+        ref={chatDialog}
+        aria-label="CJAI portfolio assistant"
+        onClose={() => chatTrigger.current?.focus?.({ preventScroll: true })}
+        onClick={event => {
+          if (event.target === event.currentTarget) chatDialog.current.close();
+        }}
+      >
+        <RagDemo onClose={() => chatDialog.current.close()} />
+      </dialog>
       <BackToTop />
     </ThemeCtx.Provider>
   );

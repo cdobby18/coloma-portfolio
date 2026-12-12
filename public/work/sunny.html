@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sunny AI — A mentor grounded in course material | Carl Joshua Coloma</title>
+  <meta name="description" content="How Sunny AI retrieves lesson passages, ranks evidence, and gives learners a cited answer.">
+  <link rel="canonical" href="https://carlcoloma.vercel.app/work/sunny.html">
+  <link rel="icon" href="/favicon.ico">
+  <script src="/theme-init.js"></script>
+  <link rel="stylesheet" href="/case-study.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="/"><span class="brand-mark">CJ</span> Carl Coloma</a>
+      <a class="nav-back" href="/#project-sunny">← Back to Sunny AI</a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="cs-head">
+      <span class="cs-eyebrow">Case study · 2026 · Prototype</span>
+      <h1 class="cs-title"><span class="cs-title-name">Sunny AI</span>
+        <span class="cs-title-sub">A mentor grounded in course material</span></h1>
+      <p class="cs-lede">A learner can ask a question in their own words, get an explanation, and follow a citation back to the lesson that supports it.</p>
+    </div>
+    <div class="cs-layout">
+      <nav class="cs-toc" aria-label="On this page">
+        <a class="toc-link" href="#question">The learner’s question</a>
+        <a class="toc-link" href="#retrieval">Finding the evidence</a>
+        <a class="toc-link" href="#answer">From passage to answer</a>
+        <a class="toc-link" href="#preview">Try the preview</a>
+      </nav>
+      <article class="cs-article">
+        <section class="cs-section" id="question">
+          <div class="cs-sec-head"><h2>The learner’s question</h2></div>
+          <div class="prose"><p>A learner might ask, “How can search find a lesson when I use different words?” The relevant material may call this <em>semantic search</em>. Sunny AI’s retrieval problem is to connect the question to that passage even when the learner hasn’t learned the terminology yet.</p></div>
+        </section>
+        <section class="cs-section" id="retrieval">
+          <div class="cs-sec-head"><h2>Finding the evidence</h2></div>
+          <div class="prose"><p>Sunny AI splits learning material into passages and indexes their embeddings in Qdrant. A local bge-small model embeds the learner’s question so the system can search for passages with similar meanings.</p>
+          <p>A second ranking step orders those candidates by relevance before generation. For the example above, a passage explaining how embeddings capture meaning would be more useful than a passage about installing a vector database.</p></div>
+        </section>
+        <section class="cs-section" id="answer">
+          <div class="cs-sec-head"><h2>From passage to answer</h2></div>
+          <div class="prose"><p>The retrieved passages supply context for the language model. Its answer includes a citation to the lesson, giving the learner a way to check the explanation and continue reading. Learner progress is tracked across questions.</p>
+          <p>Retrieval quality matters at both ends. If the search misses the relevant passage, the model lacks the evidence it needs. If the citation points to an unrelated passage, the learner cannot verify the answer.</p></div>
+        </section>
+        <section class="cs-section" id="preview">
+          <div class="cs-sec-head"><h2>Try the preview</h2></div>
+          <div class="prose"><p>Open <strong>How it works</strong> on the Sunny AI project page and ask “Why rerank search results?” Select <strong>Find a lesson</strong>, then <strong>Show grounded answer</strong> to compare the passage with the explanation. This browser preview uses keyword matching and prepared answers across three sample lessons.</p>
+          <p><a href="/#project-sunny">Open the Sunny AI project →</a></p></div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

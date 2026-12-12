@@ -529,7 +529,7 @@ function AssistantAvatar() {
   );
 }
 
-export default function RagDemo() {
+export default function RagDemo({ onClose }) {
   const [query, setQuery] = useState("");
   const [messages, setMessages] = useState([]);
   const [phase, setPhase] = useState("idle"); // idle | searching | typing
@@ -629,33 +629,29 @@ export default function RagDemo() {
 
   return (
     <div className="ai-card" aria-busy={phase !== "idle"}>
-      <aside className="ai-side">
+      <header className="ai-side">
         <div className="ai-side-head">
           <span className="ai-logo" aria-hidden="true">
-            <img src="/cbot-mark.webp" alt="" width={240} height={240} />
+            <img src="/cbot-mark.webp" alt="" width={38} height={38} />
           </span>
-          <span className="ai-kicker">CJAI</span>
+          <div>
+            <h2 className="ai-name">CJAI</h2>
+            <p className="ai-subtitle">Portfolio assistant</p>
+          </div>
         </div>
-
-        <div className="ai-side-copy">
-          <h2 className="ai-heading">Ask about my work.</h2>
-          <p className="ai-desc">
-            Knows what I use and how I like to build things. Basically, my AI sidekick.
-          </p>
-        </div>
-
         <div className="ai-side-foot">
           <span className={`ai-status${phase === "idle" ? "" : " ai-status--busy"}`}>
             <span className="ai-status-dot" aria-hidden="true" />
             {status}
           </span>
           {messages.length > 0 && (
-            <button type="button" onClick={reset} className="ai-new">
+            <button type="button" onClick={reset} disabled={phase !== "idle"} className="ai-new">
               New chat
             </button>
           )}
+          <button type="button" className="chat-close" onClick={onClose} aria-label="Close CJAI">×</button>
         </div>
-      </aside>
+      </header>
 
       <div className="ai-main">
         <p className="ai-sr" role="status" aria-live="polite" aria-atomic="true">
@@ -668,14 +664,8 @@ export default function RagDemo() {
           aria-live="off"
         >
           {messages.length === 0 && (
-            <div className="ai-row">
-              <AssistantAvatar />
-              <div className="ai-answer">
-                <p className="ai-greeting">
-                  Hello. I'm CJ's portfolio assistant. Ask about his projects, automation work,
-                  or technical stack.
-                </p>
-              </div>
+            <div className="ai-welcome">
+              <h3>What would you like to know about?</h3>
             </div>
           )}
 
@@ -693,23 +683,6 @@ export default function RagDemo() {
                 <AssistantAvatar />
                 <div className="ai-answer">
                   <AnswerBody text={m.text} typing={phase === "typing" && isLast} />
-                  {(m.matches || []).length > 0 && !(phase === "typing" && isLast) && (
-                    <div className="ai-sources">
-                      <span className="ai-sources-label">Sources</span>
-                      {(m.matches || []).slice(0, 3).map((match) => (
-                        <a
-                          className="ai-source"
-                          key={`${match.id}-${match.heading}`}
-                          href={match.url || "#projects"}
-                          target={match.url && match.url.startsWith("http") ? "_blank" : undefined}
-                          rel={match.url && match.url.startsWith("http") ? "noreferrer noopener" : undefined}
-                          title={match.snippet || match.text}
-                        >
-                          {match.title} — {match.heading}
-                        </a>
-                      ))}
-                    </div>
-                  )}
                 </div>
               </div>
             );
@@ -738,7 +711,7 @@ export default function RagDemo() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             maxLength={MAX_QUERY}
-            placeholder={phase === "idle" ? "Ask about my work…" : "Assistant is working…"}
+            placeholder={phase === "idle" ? "Ask CJAI a question…" : "Assistant is working…"}
             disabled={phase !== "idle"}
             aria-label="Ask the portfolio assistant"
             className="ai-input"
@@ -757,8 +730,7 @@ export default function RagDemo() {
       <style>{`
         .ai-card {
           display: grid;
-          grid-template-columns: 292px minmax(0, 1fr);
-          min-height: 322px;
+          grid-template-columns: minmax(0, 1fr);
           overflow: hidden;
           border: 1px solid var(--border);
           border-radius: 16px;
@@ -769,17 +741,18 @@ export default function RagDemo() {
           box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.28);
         }
         .ai-side {
-          position: relative;
           display: flex;
-          flex-direction: column;
-          padding: 22px;
-          color: #ffffff;
-          border-right: 1px solid rgba(255, 255, 255, 0.08);
-          background-image:
-            radial-gradient(150px 150px at 100% 0%, rgba(229, 72, 77, 0.20), transparent 70%),
-            linear-gradient(165deg, #16171c 0%, #0c0d11 100%);
-          background-size: auto, auto;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 13px 22px;
+          color: white;
+          background: linear-gradient(105deg, #151516 55%, #32191b);
+          border-bottom: 2px solid #ac343a;
         }
+        .ai-name { font: 650 20px/1.1 var(--display); letter-spacing: -.04em; }
+        .ai-subtitle { margin-top: 2px; color: #ccc1c2; font-size: 11px; }
+        .ai-welcome h3 { font: 600 clamp(20px, 3vw, 29px)/1.2 var(--display); letter-spacing: -.04em; }
         .ai-side-head { display: flex; align-items: center; gap: 10px; }
         .ai-logo {
           width: 38px;
@@ -790,37 +763,12 @@ export default function RagDemo() {
           box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.4);
         }
         .ai-logo img { width: 100%; height: 100%; display: block; object-fit: cover; }
-        .ai-kicker {
-          font-family: var(--mono);
-          font-size: 9.5px;
-          font-weight: 500;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.55);
-        }
-        .ai-side-copy { margin-top: auto; padding-top: 30px; }
-        .ai-heading {
-          font-family: var(--display);
-          font-size: 21px;
-          font-weight: 600;
-          line-height: 1.25;
-          letter-spacing: -0.025em;
-          color: #ffffff;
-          max-width: 210px;
-        }
-        .ai-desc {
-          margin-top: 8px;
-          max-width: 224px;
-          font-size: 12.5px;
-          line-height: 1.65;
-          color: rgba(255, 255, 255, 0.55);
-        }
         .ai-side-foot {
           display: flex;
           align-items: center;
           gap: 10px;
           flex-wrap: wrap;
-          margin-top: 22px;
+          margin-top: 0;
         }
         .ai-status {
           display: inline-flex;
@@ -877,10 +825,7 @@ export default function RagDemo() {
           overflow-y: auto;
           padding: 22px 24px;
         }
-        .ai-thread--empty { justify-content: center; padding-top: 16px; padding-bottom: 16px; }
-        .ai-thread--empty .ai-row { max-width: 560px; }
-        .ai-thread--empty .ai-avatar { width: 30px; height: 30px; border-radius: 8px; }
-        .ai-thread--empty .ai-answer p { font-size: 14px; }
+        .ai-thread.ai-thread--empty { min-height: 0; max-height: none; padding-block: 24px; }
         .ai-row { display: flex; align-items: flex-start; gap: 10px; }
         .ai-row--user { justify-content: flex-end; }
         .ai-user {
@@ -950,33 +895,7 @@ export default function RagDemo() {
           background: var(--accent);
           animation: aiCaret 1s step-end infinite;
         }
-        .ai-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
-        .ai-sources-label {
-          font-family: var(--mono);
-          font-size: 8.5px;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: var(--muted);
-        }
-        .ai-source {
-          padding: 2px 8px;
-          border: 1px solid var(--chip-border);
-          border-radius: 5px;
-          background: var(--chip-bg);
-          color: var(--muted);
-          font-size: 10.5px;
-          line-height: 1.5;
-          text-decoration: none;
-          transition: color 0.16s ease, border-color 0.16s ease;
-        }
-        .ai-source:hover {
-          color: var(--text);
-          border-color: var(--muted);
-        }
-        .ai-source:focus-visible {
-          outline: 2px solid var(--accent);
-          outline-offset: 2px;
-        }
+
         .ai-dots { display: inline-flex; align-items: center; gap: 4px; padding: 7px 0; }
         .ai-dots > span:not(.ai-sr) {
           width: 5px;
@@ -1013,6 +932,7 @@ export default function RagDemo() {
           border-color: var(--accent);
           box-shadow: 0 0 0 3px var(--accent-soft);
         }
+        .ai-form:focus-within { border-color: var(--accent-border); }
         .ai-input:disabled { opacity: 0.7; }
         .ai-send {
           width: 38px;
@@ -1060,7 +980,6 @@ export default function RagDemo() {
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
           }
           .ai-side-head { flex: 1; min-width: 0; }
-          .ai-side-copy { display: none; }
           .ai-side-foot { margin: 0; }
           .ai-logo { width: 34px; height: 34px; border-radius: 9px; }
           .ai-thread { min-height: 170px; padding: 18px 16px; }

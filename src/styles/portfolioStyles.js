@@ -803,7 +803,14 @@ export const buildStyles = (theme) => `
           border-right: 1px solid rgba(9, 9, 11, 0.07);
           border-bottom: 0;
         }
-        .proj-card--featured .proj-brand-plate img { max-width: min(100%, 340px); max-height: 170px; }
+        /* Keep the logo anchored as the adjacent tab content changes height. */
+        .proj-card--featured .proj-brand-plate img {
+          align-self: flex-start;
+          margin-top: 28px;
+          width: 96px;
+          max-width: 100%;
+          height: auto;
+        }
         .proj-card--featured .proj-card-inner { padding: 26px; }
         .proj-card-inner { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 20px; }
         .proj-brand-plate {
@@ -1048,8 +1055,8 @@ export const buildStyles = (theme) => `
         .proj-points li { position: relative; padding-left: 14px; font-size: 12px; line-height: 1.5; color: var(--text-2); }
         .proj-stack {
           list-style: none;
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          display: flex;
+          flex-wrap: wrap;
           gap: 6px;
         }
         .proj-stack li {
@@ -1734,8 +1741,7 @@ export const buildStyles = (theme) => `
         }
         @media (max-width: 430px) {
           .proj-card-inner { padding: 18px; }
-          .proj-layers,
-          .proj-stack { grid-template-columns: minmax(0, 1fr); }
+          .proj-layers { grid-template-columns: minmax(0, 1fr); }
           .proj-plate-actions .proj-status { display: none; }
           .proj-featured-tag { font-size: 9px; letter-spacing: 0.08em; }
         }

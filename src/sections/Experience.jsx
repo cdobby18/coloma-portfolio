@@ -1,35 +1,36 @@
-import { useState, useEffect, useRef } from "react";
-import { Icon, ArrowUpRight, FileDown, CopyIcon, CheckIcon, ClockIcon, PinIcon, SunIcon, MoonIcon, SparkIcon, GitHubIcon, LinkedInIcon, MailIcon, useInView, useManilaTime, Reveal, Section, SectionHead, timeAgo, escapeHtml, TOKEN_RE, highlightLine, runIdeInline, runIdeCode, IdeWindow, BackToTop } from "../components/primitives";
-import { NAV_LINKS, SECTION_SPY, SKILL_GROUPS, EXPERIENCE, PROJECTS, CERTIFICATIONS, HOW_I_WORK, IDE_DEFAULT_CODE, IDE_DEFAULT_OUTPUT, EMAIL, EMAIL_RE, GH_START } from "../content";
-import { useColors } from "../theme";
+import { useState } from "react";
+import { Reveal, Section, SectionHead } from "../components/primitives";
+import { EXPERIENCE } from "../content";
 
 export function ExperienceSection() {
+  const [selected, setSelected] = useState(EXPERIENCE[0]);
+
   return (
     <Section id="experience">
       <Reveal>
-        <SectionHead
-          num="01"
-          label="Experience"
-          title="Where I've worked"
-          lede="Hands-on work building and evaluating AI systems in production-focused environments."
-        />
-        <div className="exp-list">
-          {EXPERIENCE.map((exp) => (
-            <article className="exp-item" key={`${exp.company}-${exp.period}`}>
-              <div className="exp-meta">
-                <span className="exp-period">{exp.period}</span>
-                <span className="exp-company">{exp.company}</span>
-              </div>
-              <div>
-                <h3 className="exp-role">{exp.role}</h3>
-                <ul className="bullets">
-                  {exp.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
+        <SectionHead num="01" label="Experience" title="Where I've worked" />
+        <div className="experience-layout">
+          <div className="experience-picker" role="group" aria-label="Choose an internship">
+            {EXPERIENCE.map(job => (
+              <button
+                key={job.company}
+                type="button"
+                aria-pressed={selected === job}
+                aria-controls="experience-details"
+                onClick={() => setSelected(job)}
+              >
+                <strong>{job.company}</strong>
+                <span>{job.period}</span>
+              </button>
+            ))}
+          </div>
+          <article id="experience-details" aria-live="polite" aria-atomic="true">
+            <p className="experience-employer">{selected.company}</p>
+            <h3>{selected.role}</h3>
+            <ul className="bullets">
+              {selected.points.map(point => <li key={point}>{point}</li>)}
+            </ul>
+          </article>
         </div>
       </Reveal>
     </Section>

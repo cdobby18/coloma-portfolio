@@ -1,6 +1,9 @@
-import { Fragment, useState } from "react";
+import { SunnyDemo } from "../demo/SunnyDemo";
+import { ResolveDemo } from "../demo/ResolveDemo";
+import { LiftStudy } from "./LiftStudy";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Reveal, Section, SectionHead } from "../components/primitives";
-import { PROJECTS, HOW_I_WORK } from "../content";
+import { PROJECTS } from "../content";
 import { ARCHITECTURES } from "../Architecture";
 import { GitHubCard } from "../components/GitHubCard";
 
@@ -26,20 +29,69 @@ export function BrandImg({ project, ...rest }) {
 
 const PROJECT_TABS = [
   ["overview", "Overview"],
-  ["architecture", "Architecture"],
-  ["stack", "Stack"],
+  ["how", "How it works"],
 ];
+
+function Pipeline({ project, nodes }) {
+  const track = useRef(null);
+  const [edges, setEdges] = useState({ back: false, next: false });
+
+  useEffect(() => {
+    const el = track.current;
+    const measure = () => setEdges({
+      back: el.scrollLeft > 1,
+      next: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
+    });
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    el.addEventListener("scroll", measure, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("scroll", measure);
+    };
+  }, []);
+
+  function move(direction) {
+    const el = track.current;
+    el.scrollBy({ left: direction * el.clientWidth * 0.8 });
+  }
+
+  return (
+    <>
+      <div className="pipeline-heading">
+        <h4>Pipeline</h4>
+        {(edges.back || edges.next) && (
+          <div className="pipeline-controls">
+            <button type="button" aria-label="Show earlier pipeline stages" disabled={!edges.back} onClick={() => move(-1)}>←</button>
+            <button type="button" aria-label="Show later pipeline stages" disabled={!edges.next} onClick={() => move(1)}>→</button>
+          </div>
+        )}
+      </div>
+      <ol ref={track} className="architecture-path" tabIndex={0} aria-label={`${project.title} pipeline`}>
+        {nodes.map((node, index) => (
+          <li key={node.label}>
+            {index > 0 && <span aria-hidden="true">→</span>}
+            <span className="architecture-node">{node.label}</span>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
 
 export function ProjectCard({ project, featured = false }) {
   const [tab, setTab] = useState("overview");
+  const isPowerlift = project.caseStudy === "/work/powerlift.html";
+  const isResolve = project.caseStudy === "/work/resolve.html";
   const isPrivate = !!project.private;
   const primary = isPrivate ? "#contact" : project.link;
   const hasBrand = !project.noLogo && !!(project.logoWide || project.logo || project.img);
-  const archLayers = (ARCHITECTURES[project.title]?.layers || [])
-    .filter((layer) => layer.name === "AI / ML" || layer.name === "Data");
+  const architecture = ARCHITECTURES[project.title];
 
   return (
     <article
+      id={`project-${project.slug}`}
       className={`proj-card${featured ? " proj-card--featured" : ""}`}
       style={{
         "--proj-plate": project.plate,
@@ -125,89 +177,65 @@ export function ProjectCard({ project, featured = false }) {
           ))}
         </div>
 
-        <div className="proj-pane">
-          <div
-            className={`proj-pane-panel${tab === "overview" ? " is-active" : ""}`}
-            aria-hidden={tab !== "overview"}
-          >
-            <div className="proj-pane-body">
-              <p className="proj-desc">{project.desc}</p>
-              <span className="proj-block-label proj-block-label--notes">What makes it work</span>
-              <ul className="proj-points">
-                {project.details.map((detail) => <li key={detail}>{detail}</li>)}
+        <div className="proj-pane stable-project-pane">
+            <div aria-hidden={tab !== "overview"} inert={tab !== "overview" ? "" : undefined}>
+              <ul className="project-intro">
+                {project.definition.map(point => <li key={point}>{point}</li>)}
               </ul>
-            </div>
-            <div className="proj-pane-foot">{project.metric}</div>
-          </div>
-
-          <div
-            className={`proj-pane-panel${tab === "architecture" ? " is-active" : ""}`}
-            aria-hidden={tab !== "architecture"}
-          >
-            <div className="proj-pane-body">
-              <div className="proj-block-row">
-                <span className="proj-block-label">Pipeline</span>
-                <span className="proj-scroll-hint" aria-hidden="true">scroll →</span>
-              </div>
-              <div
-                className="proj-flow"
-                tabIndex={0}
-                role="group"
-                aria-label={`${project.title} pipeline`}
-              >
-                {project.how.map((step, i) => (
-                  <Fragment key={step}>
-                    <span className="proj-flow-item">{step}</span>
-                    {i < project.how.length - 1 && (
-                      <span className="proj-flow-arrow" aria-hidden="true">→</span>
-                    )}
-                  </Fragment>
-                ))}
-              </div>
-              <span className="proj-block-label proj-block-label--notes">Core layers</span>
-              <div className="proj-layers">
-                {archLayers.map((layer) => (
-                  <div className="proj-layer" key={layer.name}>
-                    <span className="proj-layer-name">{layer.name}</span>
-                    <p className="proj-layer-body">{layer.body}</p>
+              <dl className="overview-sequence">
+                {project.overview.map(({ label, title, detail }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd><strong>{title}</strong><p>{detail}</p></dd>
                   </div>
                 ))}
+              </dl>
+            </div>
+            <div className="how-layout" aria-hidden={tab !== "how"} inert={tab !== "how" ? "" : undefined}>
+              <div className="project-demo">
+                {isPowerlift ? <LiftStudy /> : isResolve ? <ResolveDemo /> : <SunnyDemo />}
+              </div>
+              <div className="pipeline-panel">
+                <Pipeline project={project} nodes={architecture.nodes} />
+                <h4 className="pipeline-stack-title">Stack</h4>
+                <ul className="proj-stack" aria-label="Technology stack">
+                  {project.tags.map(tag => <li key={tag}>{tag}</li>)}
+                </ul>
               </div>
             </div>
-            <div className="proj-pane-foot">{project.metric}</div>
-          </div>
-
-          <div
-            className={`proj-pane-panel${tab === "stack" ? " is-active" : ""}`}
-            aria-hidden={tab !== "stack"}
-          >
-            <div className="proj-pane-body">
-              <span className="proj-block-label">Tools &amp; frameworks</span>
-              <ul className="proj-stack">
-                {project.tags.map((tag) => (
-                  <li key={tag}>
-                    <span className="proj-stack-dot" aria-hidden="true" />
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="proj-pane-foot">{project.metric}</div>
-          </div>
         </div>
       </div>
     </article>
   );
 }
 
+// The thesis opens the collection, followed by support automation and mentorship.
+const book = [...PROJECTS].sort((a, b) => a.bookOrder - b.bookOrder);
+
+function pageIndex(hash) {
+  return book.findIndex(project => hash === `#project-${project.slug}`);
+}
+
+function pageFromHash() {
+  return Math.max(0, pageIndex(window.location.hash));
+}
+
 export function ProjectsSection() {
-  const featured = PROJECTS.find((p) => p.featured) || PROJECTS[0];
-  const ORDER = ["ReSOLVE", "Sunny"];
-  const orderOf = (p) => {
-    const i = ORDER.findIndex((k) => p.title.startsWith(k));
-    return i === -1 ? ORDER.length : i;
-  };
-  const rest = PROJECTS.filter((p) => p !== featured).sort((x, y) => orderOf(x) - orderOf(y));
+  const [page, setPage] = useState(pageFromHash);
+
+  useEffect(() => {
+    const followHash = () => {
+      const index = pageIndex(window.location.hash);
+      if (index !== -1) setPage(index);
+    };
+    window.addEventListener("hashchange", followHash);
+    return () => window.removeEventListener("hashchange", followHash);
+  }, []);
+
+  function turnPage(index) {
+    setPage(index);
+    window.history.replaceState(window.history.state, "", `#project-${book[index].slug}`);
+  }
 
   return (
     <Section id="projects">
@@ -219,39 +247,29 @@ export function ProjectsSection() {
           lede="Applied AI systems across computer vision, retrieval, and agentic workflows — each with its architecture and stack laid out."
         />
 
-        <ProjectCard project={featured} featured />
-
-        <div className="proj-grid">
-          {rest.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
+        <div className="project-book">
+          <nav className="book-controls" aria-label="Project pages">
+            <button type="button" disabled={page === 0} onClick={() => turnPage(page - 1)}>
+              ← Previous
+            </button>
+            <span aria-live="polite" aria-atomic="true">
+              Page {page + 1} of {book.length} · {book[page].title.split(":")[0]}
+            </span>
+            <button type="button" disabled={page === book.length - 1} onClick={() => turnPage(page + 1)}>
+              Next →
+            </button>
+          </nav>
+          <div className="book-pages">
+            {book.map((project, index) => (
+              <div key={project.slug} className="book-page" aria-hidden={index !== page} inert={index !== page ? "" : undefined}>
+                <ProjectCard project={project} featured={project.featured} />
+              </div>
+            ))}
+          </div>
         </div>
 
         <GitHubCard />
 
-        <div className="gh-how">
-          <div className="gh-how-head">
-            <p className="mono-label">My AI-Native Workflow</p>
-            <p className="gh-how-lede">I use AI throughout the development process — from planning and implementation to testing, reviewing, and verifying what gets shipped.</p>
-          </div>
-          <ol className="gh-how-list">
-            {HOW_I_WORK.map(([n, title, body]) => (
-              <li key={n}>
-                <span className="gh-how-num">{n}</span>
-                <span className="gh-how-text">
-                  <span className="gh-how-title">{title}</span>
-                  <span className="gh-how-body">{body}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <div className="gh-how-foot">
-            <span className="gh-how-loop">plan → build → test → inspect → review → revise → verify</span>
-            <a className="text-link" href="/blog/aidlc.html">
-              Read the full AIDLC workflow <ArrowUpRight size={13} />
-            </a>
-          </div>
-        </div>
       </Reveal>
     </Section>
   );

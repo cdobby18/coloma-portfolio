@@ -13,16 +13,16 @@ export const SECTION_SPY = ["hero", "experience", "projects", "stack", "certs", 
 
 export const SKILL_GROUPS = [
   {
+    label: "Generative AI & LLMs",
+    skills: ["RAG", "LangChain", "Agentic AI", "Prompt Engineering", "LLM Integration", "Ollama"],
+  },
+  {
     label: "Programming Languages",
     skills: ["Python", "JavaScript"],
   },
   {
     label: "Frameworks & Libraries",
     skills: ["FastAPI", "Streamlit", "OpenCV", "NumPy", "scikit-learn", "Pydantic"],
-  },
-  {
-    label: "Generative AI & LLMs",
-    skills: ["RAG", "LangChain", "Agentic AI", "Prompt Engineering", "LLM Integration", "Ollama"],
   },
   {
     label: "AI & Developer Tools",
@@ -73,17 +73,27 @@ export const EXPERIENCE = [
 
 export const PROJECTS = [
   {
+    slug: "powerlift",
+    bookOrder: 1,
     title: "Powerlift: Precision Pose Estimation for Powerlifting Performance Metrics",
     type: "Computer Vision",
     year: "2025",
     status: "Best Thesis",
     featured: true,
-    desc: "Real-time lift analysis on mobile using YOLOv8 pose tracking, Kalman filtering, and SVM classification to assess squat, bench, and deadlift form.",
+    overview: [
+      { label: "Input", title: "Phone camera", detail: "A squat, bench press, or deadlift rep." },
+      { label: "Process", title: "Joint tracking", detail: "Filtered landmarks show how the lifter moves." },
+      { label: "Output", title: "Per-rep score", detail: "The app records the score on-device." },
+    ],
+    definition: [
+      "Powerlift uses a phone camera to track squat, bench press, and deadlift form.",
+      "It analyzes movement on-device and records a score for each rep.",
+    ],
     how: ["Camera frame", "YOLOv8 pose", "Kalman smoothing", "Landmark features", "SVM phase classifier", "Lift score + UI"],
     details: [
-      "Pose inference runs on-device, so the app works without a network round trip.",
+      "YOLOv8 locates the lifter’s joints in each camera frame.",
       "Kalman filtering smooths landmark jitter across frames before features are computed.",
-      "The phase classifier separates squat, bench, and deadlift; scores are stored per rep.",
+      "An SVM uses movement features to classify lift phases.",
     ],
     metric: "Mobile application · Overall Best Thesis",
     caseStudy: "/work/powerlift.html",
@@ -94,12 +104,23 @@ export const PROJECTS = [
     link: "https://github.com/cdobby18/Powerlift",
   },
   {
+    slug: "sunny",
+    caseStudy: "/work/sunny.html",
+    bookOrder: 3,
     title: "Sunny AI",
     type: "RAG-Built Mentor",
     private: true,
     year: "2026",
     status: "Prototype",
-    desc: "RAG-powered mentorship that guides aspiring AI engineers from zero through fundamentals, production skills, and real-world readiness.",
+    overview: [
+      { label: "Input", title: "Learner prompt", detail: "A question about an AI engineering lesson." },
+      { label: "Process", title: "Lesson passages", detail: "Semantic search finds relevant teaching material." },
+      { label: "Output", title: "Cited guidance", detail: "The learner can follow the answer back to the lesson." },
+    ],
+    definition: [
+      "Sunny AI answers learners’ AI engineering questions using passages from their lessons.",
+      "Learners can follow each citation back to the material.",
+    ],
     how: ["Learner question", "Embed query", "Vector search", "Rerank", "LLM generate", "Grounded answer"],
     details: [
       "Qdrant stores chunked learning content; bge-small embeddings keep retrieval local and cheap.",
@@ -113,11 +134,21 @@ export const PROJECTS = [
     link: "#contact",
   },
   {
+    slug: "resolve",
+    bookOrder: 2,
     title: "ReSOLVE: Customer Support Automation Platform",
     type: "Agentic AI",
     year: "2026",
     status: "Built",
-    desc: "Support platform that triages tickets by intent, priority, and sentiment, then automates replies with RAG drafting, guardrails, and human escalation.",
+    overview: [
+      { label: "Input", title: "Support ticket", detail: "A customer describes an issue." },
+      { label: "Process", title: "Ticket triage", detail: "Intent, priority, and sentiment guide routing." },
+      { label: "Output", title: "Draft or handoff", detail: "A grounded reply is drafted or a person reviews the ticket." },
+    ],
+    definition: [
+      "ReSOLVE sorts incoming support tickets and drafts replies from the knowledge base.",
+      "When the evidence is weak, it routes the ticket to a person.",
+    ],
     how: ["Ticket intake", "Guardrails", "Triage agent", "RAG draft", "Human decision"],
     details: [
       "Guardrails run before the model: schema checks, policy limits, and a deterministic fallback.",

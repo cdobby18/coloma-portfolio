@@ -1,13 +1,15 @@
-import { useState, useEffect, useRef } from "react";
-import { Icon, ArrowUpRight, FileDown, CopyIcon, CheckIcon, ClockIcon, PinIcon, SunIcon, MoonIcon, SparkIcon, GitHubIcon, LinkedInIcon, MailIcon, useInView, useManilaTime, Reveal, Section, SectionHead, timeAgo, escapeHtml, TOKEN_RE, highlightLine, runIdeInline, runIdeCode, IdeWindow, BackToTop } from "../components/primitives";
-import { NAV_LINKS, SECTION_SPY, SKILL_GROUPS, EXPERIENCE, PROJECTS, CERTIFICATIONS, HOW_I_WORK, IDE_DEFAULT_CODE, IDE_DEFAULT_OUTPUT, EMAIL, EMAIL_RE, GH_START } from "../content";
-import { useColors } from "../theme";
+import { useState, useRef } from "react";
+import { ArrowUpRight, FileDown, CopyIcon, CheckIcon, ClockIcon, GitHubIcon, LinkedInIcon, MailIcon, useManilaTime, Reveal, Section, SectionHead } from "../components/primitives";
+import { EMAIL, EMAIL_RE } from "../content";
 
 export function ContactSection() {
   const time = useManilaTime();
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", company: "" });
-  const [status, setStatus] = useState(null); // "sending" | "sent" | "error" | "fallback"
+  const [status, setStatus] = useState(null); // "sending" | "sent" | "error" | "failed" | "fallback"
   const [copied, setCopied] = useState(false);
+  const nameRef = useRef(null);
+  const emailRef = useRef(null);
+  const messageRef = useRef(null);
 
   const update = (key, value) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -40,8 +42,15 @@ export function ContactSection() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !EMAIL_RE.test(form.email.trim()) || !form.message.trim()) {
+    const nameOk = Boolean(form.name.trim());
+    const emailOk = EMAIL_RE.test(form.email.trim());
+    const messageOk = Boolean(form.message.trim());
+
+    if (!nameOk || !emailOk || !messageOk) {
       setStatus("error");
+      if (!nameOk) nameRef.current?.focus();
+      else if (!emailOk) emailRef.current?.focus();
+      else messageRef.current?.focus();
       return;
     }
 
@@ -77,16 +86,27 @@ export function ContactSection() {
     }
   };
 
+  const hasError = status === "error";
+  const nameInvalid = hasError && !form.name.trim();
+  const emailInvalid = hasError && !EMAIL_RE.test(form.email.trim());
+  const messageInvalid = hasError && !form.message.trim();
+
   return (
     <Section id="contact">
       <Reveal>
         <div className="contact-grid">
-          <div>
-            <SectionHead num="05" label="Contact" title="Let's build something reliable." />
+          <div className="contact-intro">
+            <SectionHead
+              num="05"
+              label="Contact"
+              title="Let's build something reliable."
+              lede="Have a role, a project, or a question? Send a message or reach out directly."
+            />
+
             <div className="contact-list">
               <div className="contact-row">
                 <span className="contact-icon"><MailIcon /></span>
-                <div>
+                <div className="contact-row-body">
                   <span className="fact-label">Email</span>
                   <div className="contact-value">
                     <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -99,7 +119,7 @@ export function ContactSection() {
 
               <div className="contact-row">
                 <span className="contact-icon"><LinkedInIcon /></span>
-                <div>
+                <div className="contact-row-body">
                   <span className="fact-label">LinkedIn</span>
                   <div className="contact-value">
                     <a href="https://linkedin.com/in/carl-joshua-coloma" target="_blank" rel="noopener noreferrer">
@@ -111,7 +131,7 @@ export function ContactSection() {
 
               <div className="contact-row">
                 <span className="contact-icon"><GitHubIcon /></span>
-                <div>
+                <div className="contact-row-body">
                   <span className="fact-label">GitHub</span>
                   <div className="contact-value">
                     <a href="https://github.com/cdobby18" target="_blank" rel="noopener noreferrer">
@@ -123,48 +143,65 @@ export function ContactSection() {
 
               <div className="contact-row">
                 <span className="contact-icon"><ClockIcon /></span>
-                <div>
+                <div className="contact-row-body">
                   <span className="fact-label">Local time</span>
-                  <div className="contact-value muted">{time ? `${time} PHT` : "—"} · Manila, Philippines</div>
+                  <div className="contact-value contact-value-muted">
+                    {time ? `${time} PHT` : "—"} · Manila, Philippines
+                  </div>
                 </div>
               </div>
             </div>
 
             <a
-              className="btn btn-secondary"
+              className="btn btn-secondary contact-resume"
               href="/cv-coloma.pdf"
               target="_blank"
               rel="noopener noreferrer"
               download="Carl-Coloma-Resume.pdf"
-              style={{ marginTop: 26 }}
             >
               <FileDown /> Download résumé
             </a>
           </div>
 
           <form className="form-card" onSubmit={submit} noValidate>
+            <div className="form-head">
+              <div>
+                <span className="fact-label">Message</span>
+                <h3 className="form-title">Send a message</h3>
+              </div>
+              <span className="form-head-note">Usually replies within 24 hours</span>
+            </div>
+
             <div className="form-row">
               <div className="field">
-                <label htmlFor="name">Name</label>
+                <label htmlFor="name">Name <span className="req" aria-hidden="true">*</span></label>
                 <input
                   id="name"
+                  ref={nameRef}
                   className="input"
                   value={form.name}
                   onChange={(e) => update("name", e.target.value)}
                   placeholder="Your name"
                   autoComplete="name"
+                  required
+                  aria-required="true"
+                  aria-invalid={nameInvalid || undefined}
                 />
               </div>
               <div className="field">
-                <label htmlFor="email">Email</label>
+                <label htmlFor="email">Email <span className="req" aria-hidden="true">*</span></label>
                 <input
                   id="email"
+                  ref={emailRef}
                   type="email"
                   className="input"
                   value={form.email}
                   onChange={(e) => update("email", e.target.value)}
                   placeholder="you@company.com"
                   autoComplete="email"
+                  required
+                  aria-required="true"
+                  aria-invalid={emailInvalid || undefined}
                 />
               </div>
             </div>
@@ -181,14 +218,18 @@ export function ContactSection() {
             </div>
 
             <div className="field">
-              <label htmlFor="message">Message</label>
+              <label htmlFor="message">Message <span className="req" aria-hidden="true">*</span></label>
               <textarea
                 id="message"
+                ref={messageRef}
                 className="input textarea"
                 value={form.message}
                 onChange={(e) => update("message", e.target.value)}
                 placeholder="Tell me about the role, project, or idea…"
                 rows={6}
+                required
+                aria-required="true"
+                aria-invalid={messageInvalid || undefined}
               />
             </div>
 
@@ -228,7 +269,7 @@ export function ContactSection() {
                 </p>
               )}
             </div>
-            <p className="form-note">Goes straight to my inbox. Replies usually within 24 hours.</p>
+            <p className="form-note">Goes straight to my inbox — no lists, no follow-ups.</p>
           </form>
         </div>
       </Reveal>

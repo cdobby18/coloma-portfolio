@@ -1,7 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { Icon, ArrowUpRight, FileDown, CopyIcon, CheckIcon, ClockIcon, PinIcon, SunIcon, MoonIcon, SparkIcon, GitHubIcon, LinkedInIcon, MailIcon, useInView, useManilaTime, Reveal, Section, SectionHead, timeAgo, escapeHtml, TOKEN_RE, highlightLine, runIdeInline, runIdeCode, IdeWindow, BackToTop } from "../components/primitives";
-import { NAV_LINKS, SECTION_SPY, SKILL_GROUPS, EXPERIENCE, PROJECTS, CERTIFICATIONS, HOW_I_WORK, IDE_DEFAULT_CODE, IDE_DEFAULT_OUTPUT, EMAIL, EMAIL_RE, GH_START } from "../content";
-import { useColors } from "../theme";
+import { ArrowUpRight, Reveal, Section, SectionHead } from "../components/primitives";
+import { CERTIFICATIONS } from "../content";
 
 export function CertificationsSection() {
   return (
@@ -14,29 +12,33 @@ export function CertificationsSection() {
           lede="Completed and verifiable certificates from Anthropic, Cisco, IBM, Certiport, and Udemy."
         />
         <div className="cert-grid">
-          {CERTIFICATIONS.map((cert) => (
+          {CERTIFICATIONS.map((cert, index) => (
             <a
               className="cert-card"
               key={cert.name}
               href={cert.url}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Verify ${cert.name} — issued by ${cert.issuer} (opens in a new tab)`}
             >
-              <div className="cert-img">
+              <div className="cert-media">
                 <img
                   src={cert.image}
-                  alt={cert.name}
+                  alt=""
                   loading="lazy"
                   draggable={false}
                   onError={(e) => { e.currentTarget.style.display = "none"; }}
                 />
               </div>
               <div className="cert-body">
+                <span className="cert-kicker">
+                  <span className="cert-index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="cert-issuer">{cert.issuer}</span>
+                </span>
                 <span className="cert-name">{cert.name}</span>
-                <span className="cert-issuer">{cert.issuer}</span>
                 <span className="cert-foot">
-                  <span className="mono-label">{cert.date}</span>
-                  <span className="text-link">Verify <ArrowUpRight size={12} /></span>
+                  <span className="cert-date">{cert.date}</span>
+                  <span className="cert-verify">Verify <ArrowUpRight size={13} /></span>
                 </span>
               </div>
             </a>

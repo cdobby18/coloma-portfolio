@@ -40,9 +40,6 @@
 .hero .hero-bio { max-width: 52ch; line-height: 1.65; }
 .hero .hero-stats { border-top-color: var(--accent-border); }
 .project-demo .lift-study canvas { height: clamp(108px, 11vw, 132px); object-fit: contain; margin: 0; }
-@media (max-width: 860px) {
-  .hero .hero-side { order: 0; max-width: 240px; }
-}
 
 /* Keep the project outlines close to their contents. */
 .page #projects .shell { max-width: 960px; }
@@ -104,8 +101,22 @@
 
 .hero-side .hero-actions, .hero-side .social-row { width: 100%; }
 @media (max-width: 860px) {
-  .hero .hero-side { max-width: 360px; }
-  .hero-side .portrait, .hero-side .portrait-cap { width: min(100%, 240px); }
+  .hero .hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .hero .hero-side { display: contents; }
+  .hero .portrait { order: 1; width: min(100%, 260px); }
+  .hero .portrait-cap {
+    order: 2;
+    width: min(100%, 260px);
+    margin-top: 8px;
+    margin-bottom: 22px;
+  }
+  .hero .hero-intro { order: 3; }
+  .page .hero .hero-actions { order: 4; margin-top: 22px; }
+  .page .hero .social-row { order: 5; margin-top: 14px; }
 }
 
 .chat-dialog, .workflow-dialog {

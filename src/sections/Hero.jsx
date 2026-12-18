@@ -11,7 +11,7 @@ export function Hero() {
     <section id="hero" className="hero">
       <div className="shell">
         <div className="hero-grid">
-          <div>
+          <div className="hero-intro">
             <span className="status-pill">
               <span className="status-dot" />
               Available for AI engineering roles

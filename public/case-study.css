@@ -170,7 +170,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 13px;
   font-weight: 500;
   color: var(--text-2);
-  transition: color 0.18s ease;
+  transition: color 0.45s ease;
 }
 .nav-back:hover { color: var(--text); }
 .theme-toggle {
@@ -185,7 +185,7 @@ a { color: inherit; text-decoration: none; }
   background: transparent;
   color: var(--text-2);
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
 }
 .theme-toggle:hover {
   color: var(--text);
@@ -344,7 +344,7 @@ main { padding: 60px 0 96px; }
   font-size: 13px;
   line-height: 1.45;
   color: var(--text-2);
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
 }
 .toc-link:hover { background: var(--surface-2); color: var(--text); }
 .toc-link[aria-current="true"] {
@@ -789,7 +789,7 @@ main { padding: 60px 0 96px; }
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
-  transition: border-color 0.18s ease, background 0.18s ease;
+  transition: border-color 0.45s ease, background 0.45s ease;
 }
 .next-case:hover { border-color: var(--accent-border); background: var(--surface-2); }
 .next-case-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
@@ -822,7 +822,7 @@ main { padding: 60px 0 96px; }
   border: 1px solid var(--border-strong);
   border-radius: 50%;
   color: var(--text-2);
-  transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, transform 0.45s ease;
 }
 .next-case:hover .next-case-arrow {
   color: var(--accent);
@@ -849,7 +849,7 @@ main { padding: 60px 0 96px; }
   font-size: 12.5px;
   font-weight: 500;
   color: var(--text-2);
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
 }
 .back:hover { color: var(--text); border-color: var(--text-2); background: var(--chip-bg); }
 
@@ -880,7 +880,7 @@ main { padding: 60px 0 96px; }
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
 }
 .cs-share-btn:hover {
   color: var(--text);

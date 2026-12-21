@@ -1,6 +1,6 @@
 @media (prefers-reduced-motion: no-preference) {
   #root:not(:empty), body > main, body > .site-nav, body > .site-topbar {
-    animation: page-arrival 440ms ease-out;
+    animation: page-arrival 1.2s ease-out;
   }
   @keyframes page-arrival {
     from { opacity: 0; }
@@ -24,6 +24,7 @@ sound-toggle button {
   color: var(--text);
   background: transparent;
   cursor: pointer;
+  transition: background-color 0.45s ease;
 }
 sound-toggle button:hover { background: var(--accent-soft); }
 sound-toggle [aria-pressed="true"] .muted-mark,

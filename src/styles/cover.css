@@ -41,6 +41,7 @@ html:has(.chat-dialog[open], .workflow-dialog[open]) { overflow: hidden; }
   letter-spacing: -.015em;
   color: var(--text-2);
   gap: 7px;
+  transition: color 0.45s ease, background-color 0.45s ease, border-color 0.45s ease;
 }
 .home a, .mast-inner a { text-decoration: none; }
 .mast-inner button, .connections button { background: none; cursor: pointer; border: 0; }
@@ -51,7 +52,7 @@ html:has(.chat-dialog[open], .workflow-dialog[open]) { overflow: hidden; }
 .mast-inner sound-toggle { margin-right: -10px; }
 .ask kbd { font: 12px var(--mono); color: var(--muted); }
 .ask:hover, .appearance:hover { background: var(--accent-soft); }
-.appearance { display: grid; place-items: center; color: var(--text); width: 40px; height: 40px; border-radius: 8px; }
+.appearance { display: grid; place-items: center; color: var(--text); width: 40px; height: 40px; border-radius: 8px; transition: background-color 0.45s ease; }
 .appearance svg { width: 20px; height: 20px; }
 .home summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .menu-toggle { display: none; }
@@ -88,7 +89,7 @@ html:has(.chat-dialog[open], .workflow-dialog[open]) { overflow: hidden; }
 .chapter h2 { color: var(--accent); font-weight: 600; font-size: 27px; letter-spacing: -.042em; }
 .chapter-heading, .endnote { justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
 .chapter-heading a, .chapter-heading button { font-size: 13px; gap: 3px; }
-.chapter-heading button { background: transparent; color: var(--text-2); border: 0; cursor: pointer; }
+.chapter-heading button { background: transparent; color: var(--text-2); border: 0; cursor: pointer; transition: color 0.45s ease; }
 .chapter-heading button:hover { color: var(--text); }
 .chapter-heading, .chapter > h2 { padding-bottom: 18px; border-bottom: 1px solid var(--border-strong); }
 .home summary { cursor: pointer; }
@@ -139,7 +140,7 @@ summary.entry:hover strong { text-decoration: underline; text-underline-offset: 
   background: var(--surface);
 }
 .resolve-actions, .lift-picker, .lift-scrub { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.demo button { border: 1px solid currentColor; padding: 7px 10px; background: none; color: inherit; border-radius: 6px; cursor: pointer; }
+.demo button { border: 1px solid currentColor; padding: 7px 10px; background: none; color: inherit; border-radius: 6px; cursor: pointer; transition: color 0.45s ease, background-color 0.45s ease, border-color 0.45s ease; }
 .demo button:hover, .demo button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .lift-study canvas { display: block; width: 100%; height: clamp(160px, 34vw, 280px); object-fit: contain; filter: grayscale(1) invert(1); }
 [data-theme="dark"] .lift-study canvas { filter: grayscale(1); }
@@ -241,6 +242,7 @@ summary.entry:hover strong { text-decoration: underline; text-underline-offset: 
   color: var(--text-2);
   font: 500 14px/1.5 var(--sans);
   cursor: pointer;
+  transition: color 0.45s ease;
 }
 .pipeline button::before {
   content: "";
@@ -251,6 +253,7 @@ summary.entry:hover strong { text-decoration: underline; text-underline-offset: 
   border-radius: 50%;
   background: var(--bg);
   margin: 0 auto 12px;
+  transition: background-color 0.45s ease, box-shadow 0.45s ease;
 }
 .pipeline button:is(:hover,[aria-pressed="true"]) { color: var(--accent); }
 .pipeline button[aria-pressed="true"]::before {

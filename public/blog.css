@@ -141,7 +141,7 @@ main.shell { padding: 56px 28px 140px; }
   font-size: 13px;
   font-weight: 500;
   color: var(--text-2);
-  transition: color 0.18s ease;
+  transition: color 0.45s ease;
 }
 .nav-back:hover { color: var(--text); }
 .theme-toggle {
@@ -156,7 +156,7 @@ main.shell { padding: 56px 28px 140px; }
   background: transparent;
   color: var(--text-2);
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
 }
 .theme-toggle:hover {
   color: var(--text);
@@ -236,7 +236,7 @@ h1 {
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
 }
 .post-share-btn:hover {
   color: var(--text);
@@ -313,7 +313,7 @@ h1 {
   border-radius: 14px;
   background: var(--surface);
   overflow: hidden;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease;
+  transition: border-color 0.45s ease, background 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
 }
 .index-card::before {
   content: "";
@@ -321,7 +321,7 @@ h1 {
   inset: 0;
   background: radial-gradient(460px circle at 100% 0%, var(--accent-soft), transparent 55%);
   opacity: 0;
-  transition: opacity 0.24s ease;
+  transition: opacity 0.5s ease;
   pointer-events: none;
 }
 .index-card:hover {
@@ -438,7 +438,7 @@ h1 {
   border-radius: 999px;
   color: var(--text-2);
   flex-shrink: 0;
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.2s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease, transform 0.5s ease;
 }
 .index-card:hover .index-arrow {
   color: var(--accent);
@@ -482,7 +482,7 @@ h1 {
   font-size: 13px;
   font-weight: 500;
   color: var(--text);
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
 }
 .index-cta-link:hover {
   color: var(--accent);
@@ -504,7 +504,7 @@ h1 {
   color: var(--muted);
 }
 .blog-footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
-.blog-footer a { color: var(--muted); transition: color 0.18s ease; }
+.blog-footer a { color: var(--muted); transition: color 0.45s ease; }
 .blog-footer a:hover { color: var(--text); }
 
 /* post */
@@ -533,7 +533,7 @@ h1 {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-  transition: color 0.18s ease;
+  transition: color 0.45s ease;
 }
 .post-crumb:hover { color: var(--accent); }
 .post-head h1 {
@@ -694,7 +694,7 @@ figcaption {
   font-weight: 500;
   line-height: 1.4;
   color: var(--text);
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.2s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease, transform 0.5s ease;
 }
 .post-nav a:hover {
   color: var(--accent);
@@ -732,7 +732,7 @@ figcaption {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--text-2);
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
 }
 .back:hover {
   color: var(--text);

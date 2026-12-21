@@ -15,6 +15,7 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
+  transition: color 0.45s ease, background-color 0.45s ease, opacity 0.45s ease;
 }
 .ai-card button:disabled { cursor: default; opacity: .55; }
 .ai-header, .ai-form, .ai-starters button, .ai-source {

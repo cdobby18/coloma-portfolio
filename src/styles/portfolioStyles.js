@@ -27,12 +27,14 @@ export const buildStyles = (theme) => `
           --mono: ${MONO};
         }
 
-        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        @media (max-width: 916px) { html { scroll-padding-top: 60px; } }
         body {
           background: var(--bg);
           color: var(--text);
           font-family: var(--sans);
           line-height: 1.5;
+          transition: background-color 250ms ease, color 250ms ease;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
           text-rendering: optimizeLegibility;
@@ -52,7 +54,7 @@ export const buildStyles = (theme) => `
           font-weight: 500;
           text-decoration: none;
           transform: translateY(-160%);
-          transition: transform 0.45s ease;
+          transition: transform 180ms ease;
         }
         .skip-link:focus,
         .skip-link:focus-visible { transform: translateY(0); }
@@ -90,7 +92,7 @@ export const buildStyles = (theme) => `
           text-decoration: none;
           white-space: nowrap;
           cursor: pointer;
-          transition: all 0.45s ease;
+          transition: all 180ms ease;
         }
         .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
         .btn-primary:hover { opacity: 0.85; }
@@ -119,7 +121,7 @@ export const buildStyles = (theme) => `
           background: var(--surface);
         }
         .gh-how-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-        .gh-how-lede { max-width: 64ch; font-size: 13px; line-height: 1.6; color: var(--muted); }
+        .gh-how-lede { max-width: 64ch; font-size: 15px; line-height: 1.6; color: var(--muted); }
         .gh-how-list {
           list-style: none;
           display: grid;
@@ -152,8 +154,8 @@ export const buildStyles = (theme) => `
           color: var(--muted);
         }
         .gh-how-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-        .gh-how-title { font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--text); }
-        .gh-how-body { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+        .gh-how-title { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--text); }
+        .gh-how-body { font-size: 14px; line-height: 1.6; color: var(--muted); }
         .gh-how-foot {
           display: flex;
           align-items: center;
@@ -285,10 +287,10 @@ export const buildStyles = (theme) => `
           white-space: nowrap;
           font-family: var(--mono);
           font-size: 12px;
-          transition: color 0.45s ease;
+          transition: color 180ms ease;
         }
         .gh-repo-meta { display: inline-flex; gap: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
-        .gh-repo svg { flex-shrink: 0; color: var(--muted); transition: color 0.45s ease, transform 0.45s ease; }
+        .gh-repo svg { flex-shrink: 0; color: var(--muted); transition: color 180ms ease, transform 180ms ease; }
         .gh-repo:hover .gh-repo-name,
         .gh-repo:hover svg { color: var(--accent); }
         .gh-repo:hover svg { transform: translate(1px, -1px); }
@@ -333,7 +335,7 @@ export const buildStyles = (theme) => `
         }
         .gh-meta span,
         .gh-meta a { display: inline-flex; align-items: center; gap: 6px; }
-        .gh-meta a { color: inherit; text-decoration: none; transition: color 0.45s ease; }
+        .gh-meta a { color: inherit; text-decoration: none; transition: color 180ms ease; }
         .gh-meta a:hover { color: var(--accent); }
 
         /* footer */
@@ -355,7 +357,7 @@ export const buildStyles = (theme) => `
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
           box-shadow: var(--shadow);
-          transition: all 0.45s ease;
+          transition: all 180ms ease;
         }
         .to-top:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-2px); }
 
@@ -368,7 +370,7 @@ export const buildStyles = (theme) => `
           *, *::before, *::after {
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
+            transition: none !important;
           }
           html { scroll-behavior: auto; }
         }

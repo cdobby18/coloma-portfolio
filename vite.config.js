@@ -74,6 +74,7 @@ function ragApiDevMiddleware() {
 
 export default defineConfig({
   plugins: [react(), ragApiDevMiddleware()],
+  build: { rollupOptions: { input: ["index.html", "blog.html"] } },
   server: {
     port: 5173,
     open: true,

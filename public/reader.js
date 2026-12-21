@@ -5,15 +5,52 @@
   reader.setAttribute("aria-label", "Blog post");
   reader.innerHTML = `
     <header class="reader-bar">
-      <span>Carl Joshua Coloma / Blog</span>
+      <span class="reader-brand">Carl<span> Joshua</span> Coloma / Blog</span>
+      <button type="button" class="reader-copy" aria-live="polite">Copy link</button>
+      <a class="reader-open" target="_blank" rel="noopener noreferrer" aria-label="Open article in new tab" title="Open article in new tab">↗</a>
       <button type="button" aria-label="Close post" autofocus>×</button>
+      <span class="reader-progress" aria-hidden="true"></span>
     </header>
     <article tabindex="0" aria-label="Article"></article>
   `;
   document.body.append(reader);
   const article = reader.querySelector("article");
-  const close = reader.querySelector("button");
+  const close = reader.querySelector("[autofocus]");
+  const copy = reader.querySelector(".reader-copy");
+  const standalone = reader.querySelector(".reader-open");
+  const progress = reader.querySelector(".reader-progress");
+  let copyTimer;
+  let canonical;
   let pending;
+
+  function updateProgress() {
+    const distance = article.scrollHeight - article.clientHeight;
+    const fraction = distance > 0 ? Math.min(1, Math.max(0, article.scrollTop / distance)) : 0;
+    progress.style.transform = `scaleX(${fraction})`;
+  }
+  article.addEventListener("scroll", updateProgress);
+  article.addEventListener("load", updateProgress, true);
+  new ResizeObserver(updateProgress).observe(article);
+  document.fonts.ready.then(updateProgress);
+
+  function resetCopy() {
+    clearTimeout(copyTimer);
+    copy.textContent = "Copy link";
+  }
+  copy.addEventListener("click", async () => {
+    const request = pending;
+    let feedback;
+    try {
+      await navigator.clipboard.writeText(canonical);
+      feedback = "Copied!";
+    } catch {
+      feedback = "Copy failed";
+    }
+    if (request !== pending || !reader.open) return;
+    clearTimeout(copyTimer);
+    copy.textContent = feedback;
+    copyTimer = setTimeout(resetCopy, 2200);
+  });
 
   close.addEventListener("click", () => reader.close());
   reader.addEventListener("click", event => {
@@ -21,6 +58,7 @@
   });
   reader.addEventListener("close", () => {
     pending?.abort();
+    resetCopy();
     article.replaceChildren();
   });
 
@@ -28,6 +66,11 @@
     pending?.abort();
     const request = new AbortController();
     pending = request;
+    resetCopy();
+    standalone.href = url;
+    canonical = url;
+    copy.disabled = true;
+    progress.style.transform = "scaleX(0)";
     article.textContent = "Loading post…";
     article.setAttribute("aria-busy", "true");
     reader.setAttribute("aria-label", "Blog post");
@@ -45,6 +88,9 @@
       const meta = page.querySelector(".post-head .meta");
       const body = page.querySelector(".post-body .prose");
       if (!title || !meta || !body) throw new Error("Incomplete post");
+
+      canonical = page.querySelector('link[rel="canonical"]')?.href || url;
+      copy.disabled = false;
 
       // The reader toolbar already identifies the author.
       const date = meta.querySelector(".meta-date");
@@ -73,7 +119,10 @@
       fallback.textContent = "Open the full article";
       article.replaceChildren("Couldn’t load this post. ", fallback);
     } finally {
-      if (!request.signal.aborted) article.removeAttribute("aria-busy");
+      if (!request.signal.aborted) {
+        article.removeAttribute("aria-busy");
+        updateProgress();
+      }
     }
   }
 

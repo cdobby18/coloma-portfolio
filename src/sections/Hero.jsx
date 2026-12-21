@@ -7,16 +7,13 @@ export function Hero() {
   const workflow = useRef(null);
   return (
     <section id="hero">
-      <div className="seascape">
-        <img src="/grand-line.webp" alt="The Thousand Sunny sailing past an island on the Grand Line" fetchPriority="high" />
-      </div>
       <div className="identity">
-        <img className="headshot" src="/pic-portrait.webp" alt="Carl Joshua Coloma" />
+        <img className="headshot" src="/pic-portrait.webp" alt="Carl Joshua Coloma" fetchPriority="high" />
         <div>
           <h1>Carl Joshua Coloma</h1>
           <p>AI &amp; Automation Engineer</p>
+          <div className="location"><PinIcon size={14} />Manila, PH <span>{time}</span></div>
         </div>
-        <div className="location"><PinIcon size={14} />Manila, PH <span>{time}</span></div>
       </div>
       <p className="intro">I build AI tools that help people check their lifting form, handle support tickets, and find answers in their course material. I’m currently looking for an AI engineering role.</p>
       <div className="connections">

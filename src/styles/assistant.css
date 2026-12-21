@@ -6,6 +6,7 @@
 }
 .ai-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   height: min(560px, 100dvh - 36px);
 }
@@ -15,7 +16,7 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
-  transition: color 0.45s ease, background-color 0.45s ease, opacity 0.45s ease;
+  transition: color 180ms ease, background-color 180ms ease, opacity 180ms ease;
 }
 .ai-card button:disabled { cursor: default; opacity: .55; }
 .ai-header, .ai-form, .ai-starters button, .ai-source {
@@ -29,19 +30,19 @@
   font-size: 13px;
   color: var(--text-2);
 }
-.ai-header h2 { font-size: 22px; letter-spacing: -.05em; color: var(--accent); }
+.ai-header h2 { font-size: 22px; letter-spacing: -.02em; color: var(--accent); }
 .ai-header span { border-left: 1px solid var(--border-strong); padding-left: 12px; }
-.ai-new { margin-left: auto; }
-.ai-close { display: grid; place-items: center; width: 40px; height: 40px; }
+.ai-new { margin-left: auto; min-height: 44px; }
+.ai-close { display: grid; place-items: center; width: 44px; height: 44px; }
 .ai-header h2 + span + .ai-close { margin-left: auto; }
 .ai-thread {
   overflow-y: auto;
   overflow-wrap: anywhere;
   overscroll-behavior: contain;
-  padding: 26px var(--gutter);
+  padding: 24px var(--gutter);
   outline-offset: -3px;
-  font-size: 15px;
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.65;
 }
 .ai-intro {
   position: relative;
@@ -63,7 +64,7 @@
   filter: invert(1) hue-rotate(180deg);
   mix-blend-mode: screen;
 }
-.ai-intro h3 { font-size: clamp(23px, 4vw, 32px); line-height: 1.15; letter-spacing: -.045em; }
+.ai-intro h3 { font-size: clamp(23px, 4vw, 32px); line-height: 1.15; letter-spacing: -.02em; }
 .ai-intro p { color: var(--text-2); max-width: 35ch; }
 .ai-starters { margin-top: 24px; }
 .ai-starters button {
@@ -83,37 +84,38 @@
   background: var(--accent-soft);
   border-radius: 16px 16px 3px;
 }
-.ai-answer { margin-block: 22px 30px; }
+.ai-answer { margin-block: 20px 28px; }
 .ai-answer:last-child { margin-bottom: 0; }
 .ai-byline { display: block; font-size: 14px; font-weight: 600; margin-block: 12px 6px; }
-.ai-answer p + p, .ai-list { margin-top: 10px; }
+.ai-answer p + p, .ai-list { margin-top: 12px; }
 .ai-list { padding-left: 20px; }
 .ai-list li::marker { color: var(--accent); }
-.ai-source { width: fit-content; gap: 5px; font-size: 13px; margin-top: 14px; text-underline-offset: 4px; }
+.ai-source { width: fit-content; gap: 5px; font-size: 13px; margin-top: 16px; text-underline-offset: 4px; }
 .ai-caret { display: inline-block; height: 1em; border-right: 2px solid var(--accent); }
 .ai-form {
-  margin: 12px var(--gutter) 26px;
-  padding: 7px 7px 7px 16px;
+  margin: 12px var(--gutter) 24px;
+  padding: 8px 8px 8px 16px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
-  border-radius: 14px;
+  border-radius: 12px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
-.ai-form:focus-within { border-color: var(--accent); }
+.ai-form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .ai-form input {
   flex: 1;
   min-width: 0;
-  outline: 0;
   border: 0;
   background: none;
   font: 16px/1.5 var(--sans);
   color: var(--text);
 }
+.ai-form input:focus-visible { outline: 2px solid transparent; }
 .ai-form input::placeholder { color: var(--muted); }
 .ai-form button {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   background: var(--accent);
   color: var(--bg);
@@ -123,10 +125,10 @@
 @media (max-width: 540px) {
   .ai-header { padding-block: 10px; padding-right: 10px; }
   .ai-header:has(.ai-new) span { display: none; }
-  .ai-thread { font-size: 14px; padding-block: 14px; }
+  .ai-thread { font-size: 15px; padding-block: 16px; }
   .ai-intro { min-height: 124px; padding-right: 35%; }
   .ai-intro::after { inset-inline-start: 64%; background-size: auto 80%; }
   .ai-intro p { font-size: 13px; line-height: 1.5; }
-  .ai-starters { margin-top: 14px; }
-  .ai-form { margin-block: 8px 18px; }
+  .ai-starters { margin-top: 16px; }
+  .ai-form { margin-block: 8px 16px; }
 }

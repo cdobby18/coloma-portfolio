@@ -2,18 +2,17 @@ import { useColors } from "./theme";
 
 export const ARCHITECTURES = {
   "Powerlift: Precision Pose Estimation for Powerlifting Performance Metrics": {
-    overview: "End-to-end mobile biomechanics analyzer: capture lift video on-device, run pose estimation, stabilize landmarks, classify lift phase, and score form — all in real time on mobile hardware.",
+    overview: "End-to-end mobile biomechanics analyzer: capture lift video on-device, run pose estimation, stabilize landmarks, classify body positions, and score form — all in real time on mobile hardware.",
     nodes: [
-      { label: "Camera Frame", kind: "io" },
-      { label: "YOLOv8 Pose", kind: "ai" },
+      { label: "YOLOv8", kind: "ai" },
+      { label: "MoveNet", kind: "ai" },
       { label: "Kalman Filter", kind: "proc" },
-      { label: "Landmark Features", kind: "proc" },
-      { label: "SVM Classifier", kind: "ai" },
-      { label: "Lift Score + UI", kind: "io" },
+      { label: "SVM", kind: "ai" },
+      { label: "Score", kind: "io" },
     ],
     layers: [
       { name: "Frontend (Mobile)", body: "Mobile app UI for recording lifts, live overlay of skeleton/landmarks, and per-rep score display. Optimized for on-device, offline-capable inference." },
-      { name: "AI / ML", body: "YOLOv8 pose model detects body keypoints per frame. Kalman filter smooths landmark trajectories across frames. SVM (scikit-learn) classifies lift phase (squat/bench/deadlift) from engineered features." },
+      { name: "AI / ML", body: "YOLOv8 detects the lifter. MoveNet estimates joint positions and a Kalman filter smooths their trajectories. The SVM classifies positions as Good, Needs improvement, or Poor." },
       { name: "Data", body: "Video frames streamed to inference; landmark coordinates and per-lift scores persisted locally; labeled training set for model iteration." },
       { name: "Backend / Training", body: "Offline training pipeline in Python (PyTorch/Ultralytics + scikit-learn). Model export (ONNX/TFLite) for mobile. Automated retraining + evaluation scripts." },
       { name: "Automation", body: "Retraining triggered on new labeled data; eval harness checks FPS and accuracy thresholds before model promotion." },
@@ -132,7 +131,7 @@ function PipelineDiagram({ nodes, COLORS }) {
           return (
             <g key={i}>
               <rect x={x} y={6} width={w} height={h} rx={8} fill={fill} stroke={stroke} strokeWidth={isIO ? 0 : 1} />
-              <text x={x + w / 2} y={6 + h / 2 + 4} textAnchor="middle" fill={textColor} fontFamily="Inter, sans-serif" fontSize={11} fontWeight={isIO || isAI ? 700 : 500}>{n.label}</text>
+              <text x={x + w / 2} y={6 + h / 2 + 4} textAnchor="middle" fill={textColor} fontFamily="var(--sans)" fontSize={11} fontWeight={isIO || isAI ? 700 : 500}>{n.label}</text>
               {i < nodes.length - 1 && (
                 <g>
                   <line x1={x + w} y1={6 + h / 2} x2={x + w + gap} y2={6 + h / 2} stroke={COLORS.accentBorder} strokeWidth={1.5} />
@@ -152,7 +151,7 @@ export default function Architecture({ project }) {
   const arch = ARCHITECTURES[project] || ARCHITECTURES["AI Engineering Roadmap"];
   return (
     <div>
-      <p style={{ color: COLORS.textSecondary, fontFamily: "Inter, sans-serif", fontSize: 13, lineHeight: 1.7, marginBottom: 14 }}>{arch.overview}</p>
+      <p style={{ color: COLORS.textSecondary, fontFamily: "var(--sans)", fontSize: 13, lineHeight: 1.7, marginBottom: 14 }}>{arch.overview}</p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 14, fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: COLORS.textMuted }}>
         <span style={{ padding: "3px 8px", borderRadius: 999, border: `1px solid ${COLORS.chipBorder}`, background: COLORS.chipBg }}>■ I/O</span>
         <span style={{ padding: "3px 8px", borderRadius: 999, border: `1px solid ${COLORS.chipBorder}`, background: COLORS.chipBg, color: COLORS.violet }}>■ AI/ML</span>
@@ -162,8 +161,8 @@ export default function Architecture({ project }) {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12, marginTop: 16 }}>
         {arch.layers.map((l) => (
           <div key={l.name} style={{ background: COLORS.isDark ? "rgba(15,23,42,0.5)" : "rgba(248,250,252,0.7)", border: `1px solid ${COLORS.border}`, borderRadius: 10, padding: "12px 14px" }}>
-            <h5 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 13, color: COLORS.accent, fontWeight: 600, marginBottom: 4 }}>{l.name}</h5>
-            <p style={{ color: COLORS.textSecondary, fontFamily: "Inter, sans-serif", fontSize: 12, lineHeight: 1.6 }}>{l.body}</p>
+            <h5 style={{ fontFamily: "var(--display)", fontSize: 13, color: COLORS.accent, fontWeight: 600, marginBottom: 4 }}>{l.name}</h5>
+            <p style={{ color: COLORS.textSecondary, fontFamily: "var(--sans)", fontSize: 12, lineHeight: 1.6 }}>{l.body}</p>
           </div>
         ))}
       </div>

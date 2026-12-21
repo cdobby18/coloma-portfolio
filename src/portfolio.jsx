@@ -2,7 +2,7 @@ import RagDemo from "./demo/RagDemo";
 import { useState, useEffect, useRef } from "react";
 import { buildStyles } from "./styles/portfolioStyles";
 import { ThemeCtx, DARK, LIGHT } from "./theme";
-import { NAV_LINKS } from "./content";
+import { NAV_LINKS, POSTS } from "./content";
 import {
   Icon, SunIcon, MoonIcon, ArrowUpRight,
 } from "./components/primitives";
@@ -14,7 +14,92 @@ import { StackSection } from "./sections/Stack";
 import { CertificationsSection } from "./sections/Certs";
 import { ContactSection } from "./sections/Contact";
 
-export default function Portfolio() {
+function PostList({ posts }) {
+  return posts.map(({ slug, title, summary, date, minutes, image }) => (
+    <a className="post-preview" aria-haspopup="dialog" href={`/blog/${slug}.html`} key={slug}>
+      <img src={image} alt="" loading="lazy" width="112" height="76" />
+      <span className="post-copy">
+        <strong>{title}</strong>
+        <span>{summary}</span>
+        <small>{date} · {minutes} min read</small>
+      </span>
+      <ArrowUpRight size={17} />
+    </a>
+  ));
+}
+
+function BlogArchive() {
+  return (
+    <section id="blog" className="blog-archive">
+      <header>
+        <h1>Notes from the Build</h1>
+        <p className="intro">What I’m learning as I build AI tools, from my first workflow to how I test the code I write with AI.</p>
+      </header>
+      <PostList posts={POSTS} />
+      <a className="archive-contact" href="/#contact">Get in touch <ArrowUpRight /></a>
+    </section>
+  );
+}
+
+function HomeSections() {
+  return (
+    <>
+      <Hero />
+      <ProjectsSection />
+      <ExperienceSection />
+      <section id="blog" className="chapter">
+        <div className="chapter-heading">
+          <h2>Notes from the Build</h2>
+          <a href="/blog.html">View all <ArrowUpRight /></a>
+        </div>
+        <PostList posts={POSTS.slice(0, 3)} />
+      </section>
+      <StackSection />
+      <CertificationsSection />
+      <ContactSection />
+    </>
+  );
+}
+
+function SectionLinks({ open, onNavigate, archive }) {
+  const [current, setCurrent] = useState(archive ? "blog" : null);
+
+  useEffect(() => {
+    if (archive) return;
+    const sections = NAV_LINKS.map(link => document.getElementById(link.id));
+    const header = document.querySelector(".masthead");
+    function update() {
+      const threshold = header.offsetHeight + 48;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const visible = sections.findLast(section => section && section.getBoundingClientRect().top <= threshold);
+      setCurrent(atEnd ? sections.at(-1)?.id : visible?.id);
+    }
+
+    // Expanding a project or loading fonts can move the next section without scrolling.
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [archive]);
+
+  return (
+    <nav id="main-links" className={open ? "open" : ""} aria-label="Sections">
+      {NAV_LINKS.map(link => (
+        <a key={link.id} href={link.href || `${archive && link.id !== "blog" ? "/" : ""}#${link.id}`} onClick={onNavigate}
+          aria-current={link.id === current ? "location" : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export default function Portfolio({ archive = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [themeMode, setThemeMode] = useState(() => {
     try {
@@ -116,16 +201,14 @@ export default function Portfolio() {
         }
       }}>
         <div className="column mast-inner">
-          <a className="signature" href="#hero" aria-label="Carl Coloma, home" onClick={closeMenu}>
+          <a className="signature" href={archive ? "/" : "#hero"} aria-label="Carl Coloma, home" onClick={closeMenu}>
             <img src="/cjlogo.png" alt="" />
           </a>
           <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-links"
             onClick={() => setMenuOpen(open => !open)}>
             {menuOpen ? "Close" : "Menu"}
           </button>
-          <nav id="main-links" className={menuOpen ? "open" : ""} aria-label="Sections">
-            {NAV_LINKS.map(link => <a key={link.id} href={link.href || `#${link.id}`} onClick={closeMenu}>{link.label}</a>)}
-          </nav>
+          <SectionLinks archive={archive} open={menuOpen} onNavigate={closeMenu} />
           <button className="ask" type="button" aria-haspopup="dialog" aria-controls="chat-dialog" onClick={focusAI}>
             <Icon><path d="M20 12a8 8 0 0 1-11 7.4L4 21l1.4-5A8 8 0 1 1 20 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></Icon>
             Ask CJAI <kbd>⌘K</kbd>
@@ -143,30 +226,17 @@ export default function Portfolio() {
       </header>
       <div className="column home">
         <main id="main">
-          <Hero />
-          <ProjectsSection />
-          <ExperienceSection />
-          <section id="blog" className="chapter">
-            <div className="chapter-heading">
-              <h2>Blog</h2>
-            </div>
-            {[
-              ["aidlc", "AIDLC: The Workflow at a Glance", "Nov 2026"],
-              ["the-gap-between-watching-and-building", "The Gap Between Watching and Building", "Aug 2026"],
-              ["still-figuring-it-out", "Still Figuring It Out", "Jun 2026"],
-            ].map(([slug, title, date]) => (
-              <a className="entry" aria-haspopup="dialog" href={`/blog/${slug}.html`} key={slug}>
-                <span>{title}</span><small>{date}</small><ArrowUpRight size={17} />
-              </a>
-            ))}
-          </section>
-          <StackSection />
-          <CertificationsSection />
-          <ContactSection />
+          {archive ? <BlogArchive /> : <HomeSections />}
         </main>
         <footer className="endnote">
           <span>© {new Date().getFullYear()} Carl Joshua Coloma</span>
-          <a href="#hero">Back to top ↑</a>
+          {archive ? (
+            <nav aria-label="Elsewhere">
+              <a href="/">Portfolio</a>
+              <a href="https://github.com/cdobby18" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://linkedin.com/in/carl-joshua-coloma" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </nav>
+          ) : <a href="#hero">Back to top ↑</a>}
         </footer>
       </div>
 

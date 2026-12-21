@@ -22,7 +22,8 @@ Live: [carlcoloma.vercel.app](https://carlcoloma.vercel.app/)
 - **Frontend:** React 18, Vite, plain CSS generated from theme tokens, no router
 - **Backend:** Python serverless functions on Vercel (`api/rag.py`, `api/contact.py`)
 - **Deployment:** Vercel
-- **Static pages:** `public/blog.html` (writing index), `public/blog/*.html` (posts), `public/work/*.html` (case studies), `public/404.html`
+- **Writing index:** `blog.html` shares the portfolio layout and post previews.
+- **Static pages:** `public/blog/*.html` (posts), `public/work/*.html` (case studies), `public/404.html`
 
 ## Running locally
 

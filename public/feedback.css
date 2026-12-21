@@ -24,11 +24,15 @@ sound-toggle button {
   color: var(--text);
   background: transparent;
   cursor: pointer;
-  transition: background-color 0.45s ease;
+  transition: background-color 180ms ease;
 }
 sound-toggle button:hover { background: var(--accent-soft); }
 sound-toggle [aria-pressed="true"] .muted-mark,
 sound-toggle [aria-pressed="false"] .sound-waves { display: none; }
+
+@media (max-width: 720px) {
+  sound-toggle, .site-nav .theme-toggle { width: 44px; height: 44px; }
+}
 
 @media (max-width: 380px) {
   .site-topbar .site-brand-role { display: none; }

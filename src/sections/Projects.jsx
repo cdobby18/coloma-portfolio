@@ -13,38 +13,49 @@ const previews = {
   sunny: { Demo: SunnyDemo, description: "A study companion that cites your lessons" },
 };
 
-function Workflow({ project }) {
+function Workflow({ project, Demo }) {
+  const steps = project.workflow;
   const [selected, setSelected] = useState(0);
+  const step = steps[selected];
+  const demoId = `${project.slug}-demo`;
   const descriptionId = `${project.slug}-stage`;
 
   return (
     <div className="pipeline">
       <h3>System workflow</h3>
       <ol aria-label={`${project.title} workflow`}>
-        {project.workflow.map(({ label }, index) => (
-          <li key={label}>
-            <button
-              type="button"
-              aria-pressed={selected === index}
-              aria-controls={descriptionId}
-              onClick={() => setSelected(index)}
-            >
+        {steps.map(({ id, label }, index) => (
+          <li key={id}>
+            <button type="button" aria-pressed={selected === index}
+              aria-controls={`${demoId} ${descriptionId}`} onClick={() => setSelected(index)}>
+              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               {label}
             </button>
           </li>
         ))}
       </ol>
-      <p id={descriptionId} aria-live="polite" aria-atomic="true">
-        {project.workflow[selected].detail}
-      </p>
+      <div className="workflow-body">
+        <div id={demoId} className="demo">
+          <Demo step={step.id} onStep={id => setSelected(steps.findIndex(item => item.id === id))} />
+        </div>
+        <div className="workflow-notes">
+          <div id={descriptionId} aria-live="polite" aria-atomic="true">
+            <small>Step {selected + 1} of {steps.length}</small>
+            <h4>{step.label}</h4>
+            <p>{step.detail}</p>
+          </div>
+          <div className="workflow-pager">
+            <button type="button" disabled={!selected} onClick={() => setSelected(selected - 1)}>← Previous</button>
+            <button type="button" disabled={selected === steps.length - 1} onClick={() => setSelected(selected + 1)}>Next →</button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
 function Study({ project }) {
   const { Demo, description } = previews[project.slug];
-  const [showDemo, setShowDemo] = useState(false);
-  const demoId = `${project.slug}-demo`;
 
   return (
     <details className="study" id={`project-${project.slug}`}>
@@ -60,18 +71,13 @@ function Study({ project }) {
         <span className="expand-mark" aria-hidden="true" />
       </summary>
       <p className="study-description">{project.description}</p>
-      <Workflow project={project} />
+      <Workflow project={project} Demo={Demo} />
       <div className="study-actions">
         <span>{project.tags.join(" · ")}</span>
         <div className="connections">
-          <button type="button" aria-expanded={showDemo} aria-controls={demoId}
-            onClick={() => setShowDemo(open => !open)}>
-            {showDemo ? "Hide demo −" : "Try demo +"}
-          </button>
           <a href={project.link}>{project.private ? "Request access" : "Source code"} <ArrowUpRight /></a>
         </div>
       </div>
-      <div id={demoId} className="demo" hidden={!showDemo}><Demo /></div>
     </details>
   );
 }

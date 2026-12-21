@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+export const SANS = "var(--site-sans)";
 
 export const DISPLAY = SANS;
 

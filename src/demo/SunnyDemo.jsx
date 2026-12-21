@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { WorkflowField } from "./WorkflowField";
 
 const lessons = [
   {
@@ -24,43 +25,49 @@ const lessons = [
   },
 ];
 
-export function SunnyDemo() {
+export function SunnyDemo({ step, onStep }) {
   const [query, setQuery] = useState(lessons[0].question);
-  const [stage, setStage] = useState("ready");
-  const [lesson, setLesson] = useState(null);
-
-  function retrieve(event) {
-    event.preventDefault();
-    const words = new Set(query.toLowerCase().match(/[a-z]+/g));
-    const ranked = lessons.map(item => ({
-      item, score: item.terms.filter(term => words.has(term)).length,
-    })).sort((a, b) => b.score - a.score);
-    setLesson(ranked[0].score ? ranked[0].item : null);
-    setStage("passage");
-  }
+  const words = new Set(query.toLowerCase().match(/[a-z]+/g));
+  const ranked = lessons.map(item => ({
+    item, score: item.terms.filter(term => words.has(term)).length,
+  })).sort((a, b) => b.score - a.score);
+  const lesson = ranked[0].score ? ranked[0].item : null;
+  const start = step === "question" || step === "embedding";
+  const answer = step === "generate" || step === "cite";
 
   return (
-    <form className="sample-demo sunny-demo" onSubmit={retrieve}>
-      <label>
-        Ask the sample lessons
-        <input value={query} maxLength={180} onChange={event => {
+    <form className="sample-demo sunny-demo" onSubmit={event => {
+      event.preventDefault();
+      if (query.trim()) onStep("search");
+    }}>
+      <WorkflowField label="Sample question" active={step === "question"}>
+        <input aria-label="Ask the sample lessons" value={query} maxLength={180} onChange={event => {
           setQuery(event.target.value);
-          setStage("ready");
+          onStep("question");
         }} />
-      </label>
-      <div className="sunny-result" role="region" aria-label="Lesson preview" aria-live="polite" tabIndex={0}>
-        {stage === "ready" ? <p>Try embeddings, retrieval, or reranking. This preview matches keywords across three sample lessons.</p>
-          : !lesson ? <p>No matching lesson. Try asking about embeddings, retrieval, or reranking.</p>
-          : <>
-            <strong>{stage === "answer" ? "Answer" : "Retrieved passage"} · {lesson.title}</strong>
-            <p>{stage === "answer" ? lesson.answer : lesson.passage}</p>
-          </>}
+      </WorkflowField>
+      <div className="sunny-result" aria-live="polite">
+        {start ? <WorkflowField label={step === "embedding" ? "Illustrative vector" : "Try a topic"} active={step === "embedding"}>
+          {step === "embedding"
+            ? <><code>[0.18, −0.42, 0.71, …]</code><p>Example only. This demo matches keywords.</p></>
+            : "Ask about embeddings, retrieval or reranking."}
+        </WorkflowField> : !lesson ? (
+          <WorkflowField label="No matching lesson" active>Try embeddings, retrieval or reranking.</WorkflowField>
+        ) : answer ? <>
+          <WorkflowField label="Answer" active={step === "generate"}>{lesson.answer}</WorkflowField>
+          <WorkflowField label="Citation" active={step === "cite"}>
+            <span>[1] {lesson.title}</span>
+          </WorkflowField>
+        </> : <>
+          <WorkflowField label="Retrieved passage" active={step === "search"}>{lesson.passage}</WorkflowField>
+          <WorkflowField label="Top keyword match" active={step === "rank"}>1 · {lesson.title}</WorkflowField>
+        </>}
       </div>
       <div className="resolve-actions">
-        {stage === "ready" || !lesson
+        {start || !lesson
           ? <button type="submit" disabled={!query.trim()}>Find a lesson →</button>
-          : <button type="button" onClick={() => setStage(stage === "answer" ? "passage" : "answer")}>
-              {stage === "answer" ? "View source passage" : "Show grounded answer"}
+          : <button type="button" onClick={() => onStep(answer ? "search" : "generate")}>
+              {answer ? "View source passage" : "Show grounded answer"}
             </button>}
       </div>
     </form>

@@ -31,7 +31,7 @@ const STOP_WORDS = new Set([
 
 const ALIASES = {
   resolve: ["support", "customer", "ticket", "tickets", "triage", "escalation"],
-  powerlift: ["thesis", "pose", "biomechanics", "yolov8", "kalman", "svm", "lifting"],
+  powerlift: ["thesis", "pose", "biomechanics", "yolov8", "movenet", "kalman", "svm", "lifting"],
   sunny: ["mentor", "mentorship", "sunnyai"],
   "resume-analyzer": ["resume", "résumé", "ats", "analyzer"],
   "doc-summarizer": ["summarizer", "summarization", "summarize", "bart", "t5", "pdf"],

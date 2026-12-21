@@ -58,7 +58,7 @@ TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 ALIASES = {
     "resolve": ["support", "customer", "ticket", "tickets", "triage", "escalation"],
-    "powerlift": ["thesis", "pose", "biomechanics", "yolov8", "kalman", "svm", "lifting"],
+    "powerlift": ["thesis", "pose", "biomechanics", "yolov8", "movenet", "kalman", "svm", "lifting"],
     "sunny": ["mentor", "mentorship", "sunnyai"],
     "resume-analyzer": ["resume", "résumé", "ats", "analyzer"],
     "doc-summarizer": ["summarizer", "summarization", "summarize", "bart", "t5", "pdf"],

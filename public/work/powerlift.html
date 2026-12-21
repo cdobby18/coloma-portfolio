@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Powerlift — Pose Estimation for Real-Time Lift Feedback | Carl Joshua Coloma</title>
-  <meta name="description" content="Case study: an on-device pipeline using YOLOv8 pose, Kalman smoothing, and an SVM to classify powerlifting phases and score reps from a phone." />
+  <meta name="description" content="Powerlift uses YOLOv8, MoveNet, a Kalman filter and an SVM to classify body positions and score each rep on the phone." />
   <meta name="author" content="Carl Joshua Coloma" />
   <link rel="canonical" href="https://carlcoloma.vercel.app/work/powerlift.html" />
   <link rel="icon" href="/favicon.ico?v=8" sizes="any" />
@@ -14,7 +14,7 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Powerlift — Pose Estimation for Real-Time Lift Feedback" />
-  <meta property="og:description" content="YOLOv8 pose, Kalman smoothing, and an SVM on a phone — pose, phase, and a per-rep score without a cloud round-trip." />
+  <meta property="og:description" content="Powerlift uses YOLOv8, MoveNet, a Kalman filter and an SVM to classify body positions and score each rep on the phone." />
   <meta property="og:url" content="https://carlcoloma.vercel.app/work/powerlift.html" />
   <meta property="og:image" content="https://carlcoloma.vercel.app/work/powerlift-og.png" />
   <meta property="og:image:width" content="1200" />
@@ -23,13 +23,12 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Powerlift — Pose Estimation for Real-Time Lift Feedback" />
-  <meta name="twitter:description" content="YOLOv8 pose, Kalman smoothing, and an SVM on a phone — pose, phase, and a per-rep score without a cloud round-trip." />
+  <meta name="twitter:description" content="Powerlift uses YOLOv8, MoveNet, a Kalman filter and an SVM to classify body positions and score each rep on the phone." />
   <meta name="twitter:image" content="https://carlcoloma.vercel.app/work/powerlift-og.png" />
   <meta name="twitter:image:alt" content="Powerlift case study — pose estimation for real-time lifting feedback" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" href="/fonts/allo-latin-400-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="/case-study.css" />
   <script src="/share.js" defer></script>
 
@@ -48,7 +47,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Powerlift — Pose Estimation for Real-Time Lift Feedback",
-    "description": "Case study of an on-device computer vision pipeline for powerlifting: YOLOv8 pose, Kalman smoothing, SVM phase classification, and per-rep scoring.",
+    "description": "Powerlift uses YOLOv8, MoveNet, a Kalman filter and an SVM to classify body positions and score each rep on the phone.",
     "author": { "@type": "Person", "name": "Carl Joshua Coloma" },
     "url": "https://carlcoloma.vercel.app/work/powerlift.html",
     "image": "https://carlcoloma.vercel.app/work/powerlift-og.png"
@@ -83,8 +82,8 @@
         <span class="cs-title-sub">Pose estimation that holds still long enough to score a lift</span>
       </h1>
       <p class="cs-lede">
-        A mobile app that reads a lift from video, stabilizes the skeleton, classifies the
-        phase, and scores the rep — <strong>on the phone, while the set is happening</strong>.
+        A mobile app that reads a lift from video, stabilizes the skeleton, classifies body
+        positions, and scores the rep — <strong>on the phone, while the set is happening</strong>.
       </p>
       <div class="cs-meta">
         <span>2025</span>
@@ -97,6 +96,7 @@
         <span class="chip chip--accent">Computer vision</span>
         <span class="chip">Python</span>
         <span class="chip">YOLOv8</span>
+        <span class="chip">MoveNet</span>
         <span class="chip">Kalman filter</span>
         <span class="chip">SVM</span>
         <span class="chip">scikit-learn</span>
@@ -150,10 +150,10 @@
               Pose estimation looks like the answer until you try to score with it. Keypoints
               flicker frame to frame, and a scorer built on raw coordinates produces confident
               nonsense. Before form means anything, the lift also has to be identified — squat,
-              bench, or deadlift — and split into phases.
+              bench, or deadlift.
             </p>
             <p>
-              Powerlift was built to close that loop on the device: pose, smoothing, features,
+              Powerlift was built to close that loop on the device: detection, pose estimation, smoothing,
               classification, and a per-rep score, without a cloud round-trip.
             </p>
             <p class="pull">
@@ -187,8 +187,8 @@
               <p>Keypoints jitter from frame to frame. Smoothing is part of the pipeline, not a polish step.</p>
             </li>
             <li class="constraint">
-              <h3>Phase before score</h3>
-              <p>Identify the lift and its phase before judging form, or the score has nothing to attach to.</p>
+              <h3>Position before score</h3>
+              <p>Classify the lifter’s position before scoring the rep.</p>
             </li>
             <li class="constraint">
               <h3>Exportable models</h3>
@@ -204,22 +204,21 @@
           </div>
           <div class="prose">
             <p>
-              Six stages, one of them a filter that exists only because raw keypoints are not
-              trustworthy enough to classify.
+              Five stages turn video frames into a score for each rep.
             </p>
           </div>
 
-          <div class="diagram" role="img" aria-label="Pipeline: camera frame, YOLOv8 pose, Kalman filter, landmark features, SVM classifier, then lift score and UI.">
+          <div class="diagram" role="img" aria-label="YOLOv8 → MoveNet → Kalman filter → SVM → Score">
             <div class="diagram-rail">
-              <div class="node node--io">
+              <div class="node node--ai">
                 <span class="node-idx">01</span>
-                <span class="node-name">Camera frame</span>
-                <span class="node-kind">Input</span>
+                <span class="node-name">YOLOv8</span>
+                <span class="node-kind">AI / ML</span>
               </div>
               <span class="node-arrow" aria-hidden="true"></span>
               <div class="node node--ai">
                 <span class="node-idx">02</span>
-                <span class="node-name">YOLOv8 pose</span>
+                <span class="node-name">MoveNet</span>
                 <span class="node-kind">AI / ML</span>
               </div>
               <span class="node-arrow" aria-hidden="true"></span>
@@ -229,21 +228,15 @@
                 <span class="node-kind">Process</span>
               </div>
               <span class="node-arrow" aria-hidden="true"></span>
-              <div class="node node--proc">
-                <span class="node-idx">04</span>
-                <span class="node-name">Landmark features</span>
-                <span class="node-kind">Process</span>
-              </div>
-              <span class="node-arrow" aria-hidden="true"></span>
               <div class="node node--ai">
-                <span class="node-idx">05</span>
-                <span class="node-name">SVM classifier</span>
+                <span class="node-idx">04</span>
+                <span class="node-name">SVM</span>
                 <span class="node-kind">AI / ML</span>
               </div>
               <span class="node-arrow" aria-hidden="true"></span>
               <div class="node node--io">
-                <span class="node-idx">06</span>
-                <span class="node-name">Lift score + UI</span>
+                <span class="node-idx">05</span>
+                <span class="node-name">Score</span>
                 <span class="node-kind">Output</span>
               </div>
             </div>
@@ -258,61 +251,36 @@
             <li class="step">
               <span class="step-num"></span>
               <div>
-                <h3>Capture</h3>
-                <p>
-                  Camera frames stream from the phone. Nothing is uploaded; the frame never leaves
-                  the device.
-                </p>
+                <h3>YOLOv8</h3>
+                <p>YOLOv8 detects the lifter in each frame. The video stays on the phone.</p>
               </div>
             </li>
             <li class="step">
               <span class="step-num"></span>
               <div>
-                <h3>Pose</h3>
-                <p>
-                  YOLOv8 extracts body keypoints per frame. One pass handles both detection and
-                  keypoints, which keeps the per-frame budget on mobile realistic.
-                </p>
+                <h3>MoveNet</h3>
+                <p>MoveNet estimates joint positions on the detected lifter.</p>
               </div>
             </li>
             <li class="step">
               <span class="step-num"></span>
               <div>
-                <h3>Stabilize</h3>
-                <p>
-                  A Kalman filter smooths landmark trajectories across frames. It trades a little
-                  lag for a lot less jitter — and jitter is what makes a classifier flip.
-                </p>
+                <h3>Kalman filter</h3>
+                <p>A Kalman filter smooths landmark trajectories across frames to reduce jitter.</p>
               </div>
             </li>
             <li class="step">
               <span class="step-num"></span>
               <div>
-                <h3>Features</h3>
-                <p>
-                  Smoothed keypoints become engineered features — angles between joints and
-                  how they change over time — instead of raw coordinates fed straight to a model.
-                </p>
-              </div>
-            </li>
-            <li class="step">
-              <span class="step-num"></span>
-              <div>
-                <h3>Classify</h3>
-                <p>
-                  An SVM labels the lift phase from those features. It is small enough to run
-                  beside pose inference, and its decisions can be inspected.
-                </p>
+                <h3>SVM</h3>
+                <p>A support vector machine uses features from the stabilized landmarks to classify the position as Good, Needs improvement, or Poor.</p>
               </div>
             </li>
             <li class="step">
               <span class="step-num"></span>
               <div>
                 <h3>Score</h3>
-                <p>
-                  The per-rep score and a skeleton overlay render in the app, so the output is
-                  attached to the frame it describes.
-                </p>
+                <p>The app displays a skeleton overlay and a score for each completed rep.</p>
               </div>
             </li>
           </ol>
@@ -332,12 +300,9 @@
 
           <div class="decisions">
             <div class="decision">
-              <h3>One pose model, not a stack</h3>
-              <p>
-                YOLOv8 handles detection and keypoints in a single pass, which keeps the pipeline
-                short enough to run per frame.
-              </p>
-              <p class="tradeoff"><b>Tradeoff</b> Less keypoint precision than a heavier multi-stage pipeline. Acceptable when the output is a score band, not a clinical measurement.</p>
+              <h3>Separate detection and pose estimation</h3>
+              <p>YOLOv8 locates the lifter so MoveNet can estimate the positions of their joints.</p>
+              <p class="tradeoff"><b>Tradeoff</b> Both models share the phone’s processing time for each frame.</p>
             </div>
 
             <div class="decision">
@@ -400,9 +365,9 @@
             <div class="proof-col proof-col--can">
               <span class="proof-label">What exists</span>
               <ul class="proof-list">
-                <li>An end-to-end on-device path: capture → pose → smoothing → features → classification → score</li>
-                <li>YOLOv8 pose estimation with Kalman-smoothed landmarks</li>
-                <li>SVM lift-phase classification from engineered features</li>
+                <li>An end-to-end on-device path: YOLOv8 → MoveNet → Kalman filter → SVM → Score</li>
+                <li>MoveNet pose estimation with Kalman-smoothed landmarks</li>
+                <li>SVM position ratings of Good, Needs improvement, or Poor</li>
                 <li>A mobile interface with a skeleton overlay and per-rep score</li>
                 <li>Overall Best Thesis, 2025</li>
               </ul>

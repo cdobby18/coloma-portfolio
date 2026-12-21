@@ -38,15 +38,15 @@
       "chunks": [
         {
           "heading": "Overview",
-          "text": "Powerlift is a mobile biomechanics analyzer for powerlifting. It uses YOLOv8 pose estimation, Kalman filtering, engineered landmark features, and an SVM to classify squat, bench, and deadlift phases and score reps."
+          "text": "Powerlift analyzes squats, bench presses and deadlifts on a phone. Its SVM classifies the lifter’s position as Good, Needs improvement, or Poor. The app scores each rep."
         },
         {
           "heading": "Pipeline",
-          "text": "The on-device pipeline is camera frame, YOLOv8 pose, Kalman filter, landmark features, SVM classifier, then a lift score and UI. Frames are never uploaded."
+          "text": "Powerlift runs YOLOv8 → MoveNet → Kalman filter → SVM → Score. YOLOv8 locates the lifter, MoveNet estimates joint positions, and the Kalman filter smooths the paths. The SVM classifies each position as Good, Needs improvement, or Poor before the app scores the rep."
         },
         {
           "heading": "Decisions",
-          "text": "Powerlift favors one pose model over a heavier stack, a Kalman filter over raw landmarks, and a small SVM over a sequence model. The tradeoffs are keypoint precision, per-lift filter tuning, and hand-engineered features."
+          "text": "Powerlift separates lifter detection from pose estimation. Kalman filtering reduces jitter, and a small SVM classifies positions on the device. The tradeoffs include filter tuning and feature engineering."
         },
         {
           "heading": "Outcome",

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { WorkflowField } from "./WorkflowField";
 
 const tickets = [
   {
@@ -18,39 +19,61 @@ const tickets = [
   },
 ];
 
-export function ResolveDemo() {
+export function ResolveDemo({ step, onStep }) {
   const [index, setIndex] = useState(0);
-  const [stage, setStage] = useState("inbox");
+  const [decision, setDecision] = useState("");
   const ticket = tickets[index];
-  const finished = stage === "approved" || stage === "escalated";
+  const intake = step === "intake" || step === "guardrails";
+  const review = step === "draft" || step === "review";
+
+  function reset(nextIndex) {
+    setIndex(nextIndex);
+    setDecision("");
+    onStep("intake");
+  }
+
   return (
     <div className="sample-demo resolve-demo">
       <label>
         Sample ticket
-        <select value={index} onChange={event => {
-          setIndex(Number(event.target.value));
-          setStage("inbox");
-        }}>
+        <select value={index} onChange={event => reset(Number(event.target.value))}>
           {tickets.map((item, i) => <option key={item.subject} value={i}>{item.subject}</option>)}
         </select>
       </label>
-      <div className="resolve-result" role="region" aria-label="Triage result" aria-live="polite" tabIndex={0}>
-        {stage === "inbox" && <blockquote>{ticket.message}</blockquote>}
-        {stage === "review" && <>
-          <strong>{ticket.intent} · {ticket.priority} priority</strong>
-          <p className="resolve-evidence">{ticket.evidence}</p>
-          <strong>{ticket.draft ? "Suggested reply" : "Human review required"}</strong>
-          <p>{ticket.draft || "The ticket has no verified payment records. Route it to billing for investigation."}</p>
+      <div className="resolve-result" aria-live="polite">
+        {intake && <>
+          <WorkflowField label="Customer message" active={step === "intake"}>
+            {ticket.message}
+          </WorkflowField>
+          <WorkflowField label="Policy check" active={step === "guardrails"}>
+            {ticket.draft ? "Invoice instructions can be drafted for review." : "A payment reversal requires verification by billing."}
+          </WorkflowField>
         </>}
-        {finished && <strong>{stage === "approved" ? "Reply approved for this sample ticket." : "Sample ticket routed to a billing specialist."}</strong>}
+        {!intake && !review && <>
+          <WorkflowField label="Classification" active={step === "triage"}>
+            {ticket.intent} · {ticket.priority} priority
+          </WorkflowField>
+          <WorkflowField label="Retrieved evidence" active={step === "search"}>
+            {ticket.evidence}
+          </WorkflowField>
+        </>}
+        {review && <>
+          <WorkflowField label={ticket.draft ? "Suggested reply" : "Draft withheld"} active={step === "draft"}>
+            {ticket.draft || "No verified payment records. Route the dispute to billing for investigation."}
+          </WorkflowField>
+          <WorkflowField label="Agent decision" active={step === "review"}>
+            {decision || "Waiting for review"}
+          </WorkflowField>
+        </>}
       </div>
       <div className="resolve-actions">
-        {stage === "inbox" && <button onClick={() => setStage("review")}>Run triage →</button>}
-        {stage === "review" && <>
-          {ticket.draft && <button onClick={() => setStage("approved")}>Approve reply</button>}
-          <button onClick={() => setStage("escalated")}>Hand off to billing</button>
+        {intake && <button onClick={() => onStep("triage")}>Run triage →</button>}
+        {!intake && !review && <button onClick={() => onStep("draft")}>Inspect draft →</button>}
+        {review && !decision && <>
+          {ticket.draft && <button onClick={() => { setDecision("Reply approved for this sample ticket."); onStep("review"); }}>Approve reply</button>}
+          <button onClick={() => { setDecision("Sample ticket routed to billing."); onStep("review"); }}>Hand off to billing</button>
         </>}
-        {finished && <button onClick={() => setStage("inbox")}>Replay ticket</button>}
+        {review && decision && <button onClick={() => reset(index)}>Replay ticket</button>}
       </div>
     </div>
   );

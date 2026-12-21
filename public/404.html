@@ -6,9 +6,9 @@
   <title>Drifted Off the Grand Line — Carl Joshua Coloma</title>
   <meta name="description" content="The sails are torn, the winds took a turn. Drifted off the Grand Line." />
   <link rel="canonical" href="https://carlcoloma.vercel.app/404.html" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Reggae+One&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="/theme-init.js"></script>
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Reggae+One&display=swap" rel="stylesheet" />
   <style>
     :root { color-scheme: light dark; }
     html[data-theme="dark"] {
@@ -22,7 +22,7 @@
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body {
-      font-family: Inter, system-ui, sans-serif;
+      font-family: var(--site-sans);
       background: var(--bg); color: var(--text);
       display: flex; align-items: center; justify-content: center;
       text-align: center; padding: 24px;
@@ -33,15 +33,23 @@
       background: var(--card); box-shadow: 8px 8px 0 var(--ink);
     }
     .compass { margin: 0 auto 18px; opacity: .16; }
-    h1 { font-family: 'Reggae One','Space Grotesk',sans-serif; font-size: clamp(28px, 6vw, 40px); font-weight: 400; letter-spacing: .02em; margin: 0 0 12px; color: var(--ink); }
+    h1 { font-family: 'Reggae One',var(--site-sans); font-size: clamp(28px, 6vw, 40px); font-weight: 400; letter-spacing: .02em; margin: 0 0 12px; color: var(--ink); }
     .sub { font-family: 'JetBrains Mono',monospace; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
     p { color: var(--text); font-size: 15px; line-height: 1.8; margin: 0 0 28px; }
     a.back {
       display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 6px;
       background: var(--card); border: 2.5px solid var(--ink); color: var(--text); font-size: 13.5px; font-weight: 600;
-      box-shadow: 4px 4px 0 var(--ink); text-decoration: none; transition: transform .45s ease, box-shadow .45s ease, color .45s ease;
+      box-shadow: 4px 4px 0 var(--ink); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, color .18s ease;
     }
     a.back:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); color: var(--accent); }
+    @media (max-width: 480px) {
+      body { padding: 16px; height: auto; min-height: 100%; }
+      .wrap { padding: 32px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      a.back { transition: none; }
+      a.back:hover { transform: none; }
+    }
   </style>
 </head>
 <body>

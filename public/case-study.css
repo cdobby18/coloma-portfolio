@@ -73,10 +73,10 @@ html, body { margin: 0; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--site-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background-color 250ms ease, color 250ms ease;
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -145,7 +145,7 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -170,7 +170,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 13px;
   font-weight: 500;
   color: var(--text-2);
-  transition: color 0.45s ease;
+  transition: color 180ms ease;
 }
 .nav-back:hover { color: var(--text); }
 .theme-toggle {
@@ -185,7 +185,7 @@ a { color: inherit; text-decoration: none; }
   background: transparent;
   color: var(--text-2);
   cursor: pointer;
-  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 .theme-toggle:hover {
   color: var(--text);
@@ -218,11 +218,11 @@ main { padding: 60px 0 96px; }
 }
 .cs-title {
   margin: 16px 0 14px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: clamp(36px, 5.6vw, 58px);
   font-weight: 600;
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: -.025em;
   color: var(--text);
 }
 .cs-title-name { display: block; }
@@ -344,7 +344,7 @@ main { padding: 60px 0 96px; }
   font-size: 13px;
   line-height: 1.45;
   color: var(--text-2);
-  transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .toc-link:hover { background: var(--surface-2); color: var(--text); }
 .toc-link[aria-current="true"] {
@@ -385,7 +385,7 @@ main { padding: 60px 0 96px; }
 }
 .cs-section h2 {
   margin: 0;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: clamp(21px, 2.6vw, 27px);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -396,7 +396,7 @@ main { padding: 60px 0 96px; }
 .prose {
   max-width: 68ch;
   font-size: 16px;
-  line-height: 1.78;
+  line-height: 1.7;
   color: var(--text-2);
 }
 .prose p { margin: 0 0 18px; }
@@ -408,7 +408,7 @@ main { padding: 60px 0 96px; }
   margin: 26px 0;
   padding: 2px 0 2px 20px;
   border-left: 2px solid var(--accent);
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: 18px;
   font-weight: 500;
   line-height: 1.5;
@@ -446,7 +446,7 @@ main { padding: 60px 0 96px; }
 }
 .constraint h3 {
   margin: 0 0 5px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -508,7 +508,7 @@ main { padding: 60px 0 96px; }
   color: var(--muted);
 }
 .node-name {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.3;
@@ -592,7 +592,7 @@ main { padding: 60px 0 96px; }
 .step-num::before { content: counter(step, decimal-leading-zero); }
 .step h3 {
   margin: 0 0 4px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -620,7 +620,7 @@ main { padding: 60px 0 96px; }
 }
 .decision h3 {
   margin: 0 0 7px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -757,7 +757,7 @@ main { padding: 60px 0 96px; }
 .next-item b {
   display: block;
   margin-bottom: 3px;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -789,7 +789,7 @@ main { padding: 60px 0 96px; }
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
-  transition: border-color 0.45s ease, background 0.45s ease;
+  transition: border-color 180ms ease, background 180ms ease;
 }
 .next-case:hover { border-color: var(--accent-border); background: var(--surface-2); }
 .next-case-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
@@ -801,7 +801,7 @@ main { padding: 60px 0 96px; }
   color: var(--accent);
 }
 .next-case-title {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--site-sans);
   font-size: clamp(17px, 2.2vw, 21px);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -822,7 +822,7 @@ main { padding: 60px 0 96px; }
   border: 1px solid var(--border-strong);
   border-radius: 50%;
   color: var(--text-2);
-  transition: color 0.45s ease, border-color 0.45s ease, transform 0.45s ease;
+  transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 .next-case:hover .next-case-arrow {
   color: var(--accent);
@@ -849,7 +849,7 @@ main { padding: 60px 0 96px; }
   font-size: 12.5px;
   font-weight: 500;
   color: var(--text-2);
-  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 .back:hover { color: var(--text); border-color: var(--text-2); background: var(--chip-bg); }
 
@@ -880,7 +880,7 @@ main { padding: 60px 0 96px; }
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.45s ease, border-color 0.45s ease, background 0.45s ease;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 .cs-share-btn:hover {
   color: var(--text);
@@ -962,7 +962,7 @@ main { padding: 60px 0 96px; }
   .summary { margin-bottom: 36px; }
   .summary-cell { padding: 13px 14px; }
   .cs-section { margin-bottom: 46px; }
-  .prose { font-size: 15.5px; line-height: 1.75; }
+  .prose { font-size: 16px; line-height: 1.7; }
   .pull { font-size: 16.5px; }
   .step { grid-template-columns: 30px minmax(0, 1fr); }
   .next-case { padding: 16px 17px; }
@@ -979,7 +979,7 @@ main { padding: 60px 0 96px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }
 
@@ -996,6 +996,6 @@ html[data-theme="light"]:root { --bg: #f5f2eb; --surface: #faf8f3; --text: #2928
 html[data-theme="dark"]:root { --accent: #eb8884; }
 html[data-theme]:root { --accent-soft: var(--chip-bg); --accent-border: var(--border-strong); --violet: var(--accent); --violet-soft: var(--chip-bg); --violet-border: var(--border); }
 .cs-title-name, .cs-section h2 { color: var(--accent); }
-.cs-title-name { font: 600 clamp(42px, 7vw, 72px)/1.12 Inter, sans-serif; letter-spacing: -.05em; }
+.cs-title-name { font: 600 clamp(42px, 7vw, 72px)/1.12 var(--site-sans); letter-spacing: -.025em; }
 .cs-head { border-top: 1px solid var(--text); }
 .chip-row .chip { border-radius: 0; }

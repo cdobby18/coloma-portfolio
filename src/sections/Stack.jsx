@@ -1,33 +1,17 @@
-import { Reveal, Section, SectionHead } from "../components/primitives";
 import { SKILL_GROUPS } from "../content";
 
 export function StackSection() {
   return (
-    <Section id="stack">
-      <Reveal>
-        <div className="toolkit-layout">
-          <div className="toolkit-intro">
-            <SectionHead
-              num="03"
-              label="Stack"
-              title="Technical toolkit"
-              lede="I use these tools to build retrieval pipelines, evaluate models, and serve AI applications."
-            />
+    <section id="stack" className="chapter">
+      <h2>Tools &amp; skills</h2>
+      <dl className="skills">
+        {SKILL_GROUPS.map(({ label, skills }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{skills.join(", ")}</dd>
           </div>
-          <dl className="toolkit-groups">
-            {SKILL_GROUPS.map(({ label, skills }) => (
-              <div className="toolkit-row" key={label}>
-                <dt>{label}</dt>
-                <dd>
-                  <ul className="toolkit-skills">
-                    {skills.map(skill => <li key={skill}>{skill}</li>)}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Reveal>
-    </Section>
+        ))}
+      </dl>
+    </section>
   );
 }

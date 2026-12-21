@@ -3,7 +3,7 @@
     {
       "id": "resolve",
       "title": "ReSOLVE — Customer Support Automation",
-      "url": "/work/resolve.html",
+      "url": "/#project-resolve",
       "chunks": [
         {
           "heading": "Overview",
@@ -34,7 +34,7 @@
     {
       "id": "powerlift",
       "title": "Powerlift — Pose Estimation Thesis",
-      "url": "/work/powerlift.html",
+      "url": "/#project-powerlift",
       "chunks": [
         {
           "heading": "Overview",
@@ -57,11 +57,11 @@
     {
       "id": "sunny",
       "title": "Sunny AI — RAG-Built Mentor",
-      "url": "/#projects",
+      "url": "/#project-sunny",
       "chunks": [
         {
           "heading": "Overview",
-          "text": "Sunny AI is a RAG-built mentor for aspiring AI engineers, made with React, Python, FastAPI, LLMs, and LangChain. It guides learners from fundamentals through production skills and real-world readiness."
+          "text": "Sunny AI is a RAG-built mentor for aspiring AI engineers, made with React, Python, FastAPI, LLMs, and LangChain. It embeds questions with bge-small, finds lesson passages in Qdrant, reranks them, and generates answers with citations."
         }
       ]
     },
@@ -156,12 +156,12 @@
     },
     {
       "id": "education",
-      "title": "Education",
-      "url": "/#about",
+      "title": "Education at FEU Tech",
+      "url": "/#experience",
       "chunks": [
         {
           "heading": "Degree",
-          "text": "CJ is completing a BS in Computer Science at FEU Institute of Technology, class of 2026."
+          "text": "CJ studied Computer Science at FEU Institute of Technology from August 2022 to September 2026 and earned a BS in Computer Science."
         }
       ]
     },
@@ -190,7 +190,7 @@
     {
       "id": "automation",
       "title": "AI Automation Approach",
-      "url": "/#about",
+      "url": "/#projects",
       "chunks": [
         {
           "heading": "Approach",
@@ -248,7 +248,7 @@
     {
       "id": "about",
       "title": "About CJ",
-      "url": "/#about",
+      "url": "/#hero",
       "chunks": [
         {
           "heading": "Bio",

@@ -1,0 +1,35 @@
+@media (prefers-reduced-motion: no-preference) {
+  #root:not(:empty), body > main, body > .site-nav, body > .site-topbar {
+    animation: page-arrival 440ms ease-out;
+  }
+  @keyframes page-arrival {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+sound-toggle {
+  display: block;
+  flex: none;
+  width: 38px;
+  height: 38px;
+}
+sound-toggle button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+sound-toggle button:hover { background: var(--accent-soft); }
+sound-toggle [aria-pressed="true"] .muted-mark,
+sound-toggle [aria-pressed="false"] .sound-waves { display: none; }
+
+@media (max-width: 380px) {
+  .site-topbar .site-brand-role { display: none; }
+  .site-topbar .site-topbar-inner { gap: 8px; padding-inline: 12px; }
+}

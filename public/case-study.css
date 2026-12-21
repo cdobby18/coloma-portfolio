@@ -991,3 +991,11 @@ main { padding: 60px 0 96px; }
   .cs-article { max-width: none; }
   .diagram, .decision, .constraint, .proof-col, .summary { break-inside: avoid; }
 }
+
+html[data-theme="light"]:root { --bg: #f5f2eb; --surface: #faf8f3; --text: #292822; --accent: #a0292b; }
+html[data-theme="dark"]:root { --accent: #eb8884; }
+html[data-theme]:root { --accent-soft: var(--chip-bg); --accent-border: var(--border-strong); --violet: var(--accent); --violet-soft: var(--chip-bg); --violet-border: var(--border); }
+.cs-title-name, .cs-section h2 { color: var(--accent); }
+.cs-title-name { font: 600 clamp(42px, 7vw, 72px)/1.12 Inter, sans-serif; letter-spacing: -.05em; }
+.cs-head { border-top: 1px solid var(--text); }
+.chip-row .chip { border-radius: 0; }

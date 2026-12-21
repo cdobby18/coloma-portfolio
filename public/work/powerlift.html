@@ -37,7 +37,7 @@
     (function () {
       var stored = null;
       try { stored = localStorage.getItem("op-theme"); } catch (e) {}
-      var isDark = stored ? stored !== "light" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var isDark = stored === "dark" || (stored === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
       document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
     })();
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -54,6 +54,8 @@
     "image": "https://carlcoloma.vercel.app/work/powerlift-og.png"
   }
   </script>
+  <link rel="stylesheet" href="/feedback.css" />
+  <script defer src="/feedback.js"></script>
 </head>
 <body>
   <div id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress"></div>
@@ -67,6 +69,7 @@
       </a>
       <div class="nav-right">
         <a class="nav-back" href="/#projects">← Portfolio</a>
+        <sound-toggle></sound-toggle>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" type="button"></button>
       </div>
     </div>

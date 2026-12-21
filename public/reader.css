@@ -1,0 +1,75 @@
+html:has(.reader[open]) { overflow: hidden; }
+.reader {
+  width: min(740px, 100% - 28px);
+  max-width: none;
+  max-height: none;
+  height: min(88dvh, 920px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  --inset: clamp(22px, 5vw, 60px);
+}
+.reader[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.reader::backdrop { background: rgb(12 10 9 / 56%); backdrop-filter: blur(5px); }
+.reader-bar, .reader-share, .reader-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 500 14px/1.5 Inter, sans-serif;
+}
+.reader-bar {
+  padding: 10px 18px 10px var(--inset);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+}
+.reader-bar button {
+  width: 42px;
+  height: 42px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  font: 26px/1 Inter, sans-serif;
+}
+.reader article {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(28px, 5vw, 52px) var(--inset);
+  font-size: clamp(16px, 2vw, 17px);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  outline-offset: -3px;
+}
+.reader article > * { margin: 0; }
+.reader article > * + * { margin-top: 1.4em; }
+.reader article h1, .reader article h2 {
+  color: var(--accent);
+  letter-spacing: -.04em;
+  font: 600 clamp(28px, 4vw, 40px)/1.15 Inter, sans-serif;
+}
+.reader article h2 { font-size: 23px; margin-top: 2em; }
+.reader .reader-date { color: var(--text-2); font-size: 13px; margin: 14px 0 32px; }
+.reader article figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.reader article figcaption { color: var(--text-2); font-size: 14px; margin-top: 8px; }
+.reader article blockquote { border-left: 3px solid var(--accent); padding-left: 20px; font-style: italic; }
+.reader article ol { list-style: decimal; display: block; padding-left: 1.5em; counter-reset: none; }
+.reader article ol li { display: list-item; margin-bottom: 22px; padding: 0; background: none; border: 0; }
+.reader article ol li::before { content: none; }
+.reader article ol li::marker { color: var(--accent); }
+.reader article ol .step-title { display: block; font-weight: 600; margin-bottom: 6px; }
+.reader article ol p { margin: 0; color: var(--text-2); }
+.reader a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.reader article .reader-share, .reader article .reader-nav { border-top: 1px solid var(--border); padding-top: 24px; }
+.reader-nav { justify-content: space-between; align-items: start; }
+.reader-nav .nav-next { margin-left: auto; text-align: right; }
+.reader-nav .nav-next::after { content: " →"; }
+.reader-nav .nav-prev::before { content: "← "; }
+@media (max-width: 540px) {
+  .reader { height: 94dvh; }
+  .reader-nav { flex-direction: column; }
+}

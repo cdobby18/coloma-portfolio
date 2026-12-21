@@ -2,10 +2,9 @@ import RagDemo from "./demo/RagDemo";
 import { useState, useEffect, useRef } from "react";
 import { buildStyles } from "./styles/portfolioStyles";
 import { ThemeCtx, DARK, LIGHT } from "./theme";
-import { NAV_LINKS, SECTION_SPY, EMAIL } from "./content";
+import { NAV_LINKS } from "./content";
 import {
-  Icon, ArrowUpRight, FileDown, SparkIcon, SunIcon, MoonIcon, MonitorIcon,
-  GitHubIcon, LinkedInIcon, MailIcon, BackToTop,
+  Icon, SunIcon, MoonIcon, ArrowUpRight,
 } from "./components/primitives";
 import "./styles/cover.css";
 import { Hero } from "./sections/Hero";
@@ -15,43 +14,14 @@ import { StackSection } from "./sections/Stack";
 import { CertificationsSection } from "./sections/Certs";
 import { ContactSection } from "./sections/Contact";
 
-const THEME_OPTIONS = [
-  { value: "system", label: "System theme", icon: <MonitorIcon size={14} /> },
-  { value: "light", label: "Light theme", icon: <SunIcon /> },
-  { value: "dark", label: "Dark theme", icon: <MoonIcon /> },
-];
-
-function ThemeSwitch({ mode, onChange }) {
-  return (
-    <div className="theme-switch" role="group" aria-label="Theme">
-      {THEME_OPTIONS.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          className={`theme-opt${mode === option.value ? " is-active" : ""}`}
-          onClick={() => onChange(option.value)}
-          aria-label={option.label}
-          aria-pressed={mode === option.value}
-          title={option.label}
-        >
-          {option.icon}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("");
-  const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [themeMode, setThemeMode] = useState(() => {
     try {
       const stored = localStorage.getItem("op-theme");
       if (stored === "dark" || stored === "light" || stored === "system") return stored;
     } catch { /* ignore */ }
-    return "system";
+    return "light";
   });
   const [systemDark, setSystemDark] = useState(() => {
     if (typeof window === "undefined" || !window.matchMedia) return false;
@@ -74,59 +44,16 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      // A section becomes active as soon as its top reaches the bar.
-      // Kept a little below the bar so anchor jumps (scroll-padding) still count.
-      const spyLine = 120;
-      let current = "";
-      for (const id of SECTION_SPY) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= spyLine) current = id;
-      }
-      // The last section can never reach the spy line on short pages.
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
-        current = SECTION_SPY[SECTION_SPY.length - 1];
-      }
-      // Sections without a nav link (stack, certs) keep the bar neutral.
-      setActive(NAV_LINKS.some((link) => link.id === current) ? current : "");
-      setScrolled(window.scrollY > 8);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    const followAnchor = () => {
+      const anchor = window.location.hash.slice(1);
+      const target = document.getElementById(anchor === "writing" ? "blog" : anchor);
+      if (!target) return;
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      target.scrollIntoView({ behavior: "instant" });
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!window.location.hash) return undefined;
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id) return undefined;
-    // The browser tries to jump before React mounts the sections, so replay the
-    // jump once layout is ready and again after late images/fonts shift content.
-    let timer;
-    let attempts = 0;
-    const jump = () => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
-    };
-    const run = () => {
-      jump();
-      attempts += 1;
-      if (attempts < 4) timer = window.setTimeout(run, 250);
-    };
-    timer = window.setTimeout(run, 80);
-    window.addEventListener("load", jump);
-    // The preloader locks scrolling while it is visible, so replay the jump
-    // once it has faded out.
-    window.addEventListener("portfolio:ready", jump);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("load", jump);
-      window.removeEventListener("portfolio:ready", jump);
-    };
+    followAnchor();
+    window.addEventListener("hashchange", followAnchor);
+    return () => window.removeEventListener("hashchange", followAnchor);
   }, []);
 
   useEffect(() => {
@@ -147,10 +74,7 @@ export default function Portfolio() {
   const focusAI = () => {
     const dialog = chatDialog.current;
     if (!dialog || dialog.open) return;
-    const trigger = document.activeElement;
-    chatTrigger.current = trigger?.closest(".menu")
-      ? document.querySelector(".hamburger")
-      : trigger;
+    chatTrigger.current = document.activeElement;
     setMenuOpen(false);
     dialog.showModal();
     dialog.querySelector("#portfolio-ai-input")?.focus();
@@ -158,6 +82,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     const onKey = (e) => {
+      if (document.querySelector("dialog[open]")) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         focusAI();
@@ -184,114 +109,64 @@ export default function Portfolio() {
 
       <a className="skip-link" href="#main">Skip to content</a>
 
-      <header className={`topbar${scrolled ? " is-scrolled" : ""}`}>
-        <div className="topbar-inner">
-          <a className="brand" href="#hero" onClick={closeMenu}>
-            <span className="brand-mark">
-              <img
-                src="/cjlogo.png"
-                alt="CJ logo"
-                style={{ width: 16, height: 16, objectFit: "contain", display: "block" }}
-              />
-            </span>
-            <span className="brand-text">
-              <span className="brand-name">Carl Coloma</span>
-              <span className="brand-role">AI &amp; Automation</span>
-            </span>
+      <header className="masthead" onKeyDown={event => {
+        if (event.key === "Escape" && menuOpen) {
+          closeMenu();
+          event.currentTarget.querySelector(".menu-toggle").focus();
+        }
+      }}>
+        <div className="column mast-inner">
+          <a className="signature" href="#hero" aria-label="Carl Coloma, home" onClick={closeMenu}>
+            <img src="/cjlogo.png" alt="" />
           </a>
-
-          <nav className="topnav" aria-label="Sections">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                className={`topnav-link${active === link.id ? " is-active" : ""}`}
-                href={link.href || `#${link.id}`}
-                aria-current={active === link.id ? "true" : undefined}
-                onClick={closeMenu}
-              >
-                <span className="topnav-dot" aria-hidden="true" />
-                {link.label}
-                {link.external && <ArrowUpRight size={11} />}
-              </a>
-            ))}
-          </nav>
-
-          <div className="topbar-actions">
-            <button className="topbar-ask" type="button" aria-haspopup="dialog" aria-controls="chat-dialog" onClick={focusAI}>
-              <SparkIcon size={13} />
-              <span>CJAI</span>
-              <span className="kbd">⌘K</span>
-            </button>
-            <ThemeSwitch mode={themeMode} onChange={setThemeMode} />
-            <button
-              className="icon-btn hamburger"
-              type="button"
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-label="Toggle menu"
-              aria-expanded={menuOpen}
-              title={menuOpen ? "Close menu" : "Open menu"}
-            >
-              {menuOpen
-                ? <Icon size={17}><path d="M18 6 6 18M6 6l12 12" /></Icon>
-                : <Icon size={17}><path d="M4 7h16M4 12h16M4 17h16" /></Icon>}
-              <span className="hamburger-label">Menu</span>
-            </button>
-          </div>
-        </div>
-        <span
-          className="topbar-progress"
-          style={{ transform: `scaleX(${scrollProgress})` }}
-          aria-hidden="true"
-        />
-      </header>
-
-      <div className={`menu${menuOpen ? " open" : ""}`}>
-        <span className="menu-label">Sections</span>
-        {NAV_LINKS.map((link) => (
-          <a
-            key={link.id}
-            className={`menu-link${active === link.id ? " is-active" : ""}`}
-            href={link.href || `#${link.id}`}
-            onClick={closeMenu}
-          >
-            <span className="menu-link-main">{link.label}</span>
-            {link.external ? <ArrowUpRight size={14} /> : <span aria-hidden="true">→</span>}
-          </a>
-        ))}
-        <div className="menu-foot">
-          <button className="kbd-btn" type="button" aria-haspopup="dialog" aria-controls="chat-dialog" onClick={focusAI}>
-            <SparkIcon size={13} /> Ask AI
+          <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-links"
+            onClick={() => setMenuOpen(open => !open)}>
+            {menuOpen ? "Close" : "Menu"}
           </button>
-          <a className="btn btn-secondary" href="/cv-coloma.pdf" target="_blank" rel="noopener noreferrer">
-            <FileDown /> Résumé
-          </a>
+          <nav id="main-links" className={menuOpen ? "open" : ""} aria-label="Sections">
+            {NAV_LINKS.map(link => <a key={link.id} href={link.href || `#${link.id}`} onClick={closeMenu}>{link.label}</a>)}
+          </nav>
+          <button className="ask" type="button" aria-haspopup="dialog" aria-controls="chat-dialog" onClick={focusAI}>
+            <Icon><path d="M20 12a8 8 0 0 1-11 7.4L4 21l1.4-5A8 8 0 1 1 20 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></Icon>
+            Ask CJAI <kbd>⌘K</kbd>
+          </button>
+          <sound-toggle />
+          <button
+            className="appearance"
+            type="button"
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            onClick={() => setThemeMode(isDark ? "light" : "dark")}
+          >
+            {isDark ? <SunIcon /> : <MoonIcon />}
+          </button>
         </div>
-        <div className="menu-contact">
-          <p>For work, collabs &amp; everything else, reach me at</p>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        </div>
-      </div>
-
-      <div className="page">
+      </header>
+      <div className="column home">
         <main id="main">
           <Hero />
-          <ExperienceSection />
           <ProjectsSection />
+          <ExperienceSection />
+          <section id="blog" className="chapter">
+            <div className="chapter-heading">
+              <h2>Blog</h2>
+            </div>
+            {[
+              ["aidlc", "AIDLC: The Workflow at a Glance", "Nov 2026"],
+              ["the-gap-between-watching-and-building", "The Gap Between Watching and Building", "Aug 2026"],
+              ["still-figuring-it-out", "Still Figuring It Out", "Jun 2026"],
+            ].map(([slug, title, date]) => (
+              <a className="entry" aria-haspopup="dialog" href={`/blog/${slug}.html`} key={slug}>
+                <span>{title}</span><small>{date}</small><ArrowUpRight size={17} />
+              </a>
+            ))}
+          </section>
           <StackSection />
           <CertificationsSection />
           <ContactSection />
         </main>
-
-        <footer className="footer">
-          <div className="shell footer-inner">
-            <span>© {new Date().getFullYear()} Carl Joshua Coloma</span>
-            <div className="footer-links">
-              <a href="https://github.com/cdobby18" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="https://linkedin.com/in/carl-joshua-coloma" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href={`mailto:${EMAIL}`}>Email</a>
-              <a href="/blog.html">Writing</a>
-            </div>
-          </div>
+        <footer className="endnote">
+          <span>© {new Date().getFullYear()} Carl Joshua Coloma</span>
+          <a href="#hero">Back to top ↑</a>
         </footer>
       </div>
 
@@ -307,7 +182,6 @@ export default function Portfolio() {
       >
         <RagDemo onClose={() => chatDialog.current.close()} />
       </dialog>
-      <BackToTop />
     </ThemeCtx.Provider>
   );
 }

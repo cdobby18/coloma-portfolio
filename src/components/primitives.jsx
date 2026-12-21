@@ -320,7 +320,7 @@ export function BackToTop() {
     <button
       className="to-top"
       aria-label="Back to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => window.scrollTo({ top: 0 })}
     >
       <Icon size={15}><path d="m18 15-6-6-6 6" /></Icon>
     </button>

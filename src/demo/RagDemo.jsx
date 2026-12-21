@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { ArrowUpRight, Icon } from "../components/primitives";
+import "../styles/assistant.css";
 import ASSISTANT from "../../api/data/assistant.json";
 
 /* One document set feeds both api/rag.py and this offline fallback. */
@@ -504,28 +506,29 @@ function AnswerBody({ text, typing }) {
   });
 }
 
-function SendIcon() {  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
-  );
-}
+const STARTERS = [
+  "How does Powerlift score a rep?",
+  "How does ReSOLVE handle support tickets?",
+  "Where did Carl intern?",
+];
 
-function AssistantAvatar() {
+function RelatedLink({ match, onClose }) {
+  const source = DOC_BY_ID[match?.doc_id];
+  if (!source?.url) return null;
+  const local = source.url.startsWith("/#");
+  const label = source.url.startsWith("/#project-")
+    ? `View ${source.title.split(" — ")[0]} workflow`
+    : source.title;
   return (
-    <span className="ai-avatar" aria-hidden="true">
-      <img src="/cbot-mark.webp" alt="" width={240} height={240} loading="lazy" decoding="async" />
-    </span>
+    <a className="ai-source" href={local ? source.url.slice(1) : source.url}
+      onClick={event => {
+        if (!local) return;
+        const target = document.getElementById(event.currentTarget.hash.slice(1));
+        if (target instanceof HTMLDetailsElement) target.open = true;
+        onClose();
+      }}>
+      {label} <ArrowUpRight />
+    </a>
   );
 }
 
@@ -540,7 +543,7 @@ export default function RagDemo({ onClose }) {
 
   useEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (el) el.scrollTop = messages.length ? el.scrollHeight : 0;
   }, [messages, phase]);
 
   useEffect(() => () => { if (streamRef.current) clearInterval(streamRef.current); }, []);
@@ -608,11 +611,15 @@ export default function RagDemo({ onClose }) {
     const context =
       [...messages].reverse().find((m) => m.role === "ai" && m.topic)?.topic || null;
     setQuery("");
+    inputRef.current?.focus({ preventScroll: true });
     setMessages((m) => [...m, { role: "user", text: value }]);
     setPhase("searching");
     const { answer, matches, topic } = await fetchAnswer(value, context);
     setMessages((m) => [...m, { role: "ai", text: "", matches, topic }]);
-    streamAnswer(answer);
+    // The source link below the message already provides the document title.
+    const lead = matches[0];
+    const indexedAnswer = lead && answer.startsWith(`**${lead.title} — ${lead.heading}**`);
+    streamAnswer(indexedAnswer ? lead.text : answer);
   }
 
   function reset() {
@@ -625,367 +632,75 @@ export default function RagDemo({ onClose }) {
     if (inputRef.current) inputRef.current.focus();
   }
 
-  const status = phase === "searching" ? "Searching" : phase === "typing" ? "Writing" : "Ready";
-
   return (
-    <div className="ai-card" aria-busy={phase !== "idle"}>
-      <header className="ai-side">
-        <div className="ai-side-head">
-          <span className="ai-logo" aria-hidden="true">
-            <img src="/cbot-mark.webp" alt="" width={38} height={38} />
-          </span>
-          <div>
-            <h2 className="ai-name">CJAI</h2>
-            <p className="ai-subtitle">Portfolio assistant</p>
-          </div>
-        </div>
-        <div className="ai-side-foot">
-          <span className={`ai-status${phase === "idle" ? "" : " ai-status--busy"}`}>
-            <span className="ai-status-dot" aria-hidden="true" />
-            {status}
-          </span>
-          {messages.length > 0 && (
-            <button type="button" onClick={reset} disabled={phase !== "idle"} className="ai-new">
-              New chat
-            </button>
-          )}
-          <button type="button" className="chat-close" onClick={onClose} aria-label="Close CJAI">×</button>
-        </div>
+    <div className="ai-card">
+      <header className="ai-header">
+        <h2>CJAI</h2>
+        <span>Portfolio assistant</span>
+        {messages.length > 0 && (
+          <button type="button" onClick={reset} disabled={phase !== "idle"} className="ai-new">
+            New chat
+          </button>
+        )}
+        <button type="button" className="ai-close" onClick={onClose} aria-label="Close CJAI">
+          <Icon size={20}><path d="M6 6l12 12M18 6 6 18" /></Icon>
+        </button>
       </header>
 
-      <div className="ai-main">
-        <p className="ai-sr" role="status" aria-live="polite" aria-atomic="true">
-          {announcement}
-        </p>
-        <div
-          className={`ai-thread${messages.length === 0 ? " ai-thread--empty" : ""}`}
-          ref={scrollRef}
-          role="log"
-          aria-live="off"
-        >
-          {messages.length === 0 && (
-            <div className="ai-welcome">
-              <h3>What would you like to know about?</h3>
+      <p className="ai-sr" role="status" aria-atomic="true">
+        {phase === "searching" ? "Searching portfolio" : announcement}
+      </p>
+      <div className="ai-thread" ref={scrollRef} role="log" aria-label="Conversation" aria-live="off" tabIndex={0}>
+        {!messages.length && (
+          <div className="ai-welcome">
+            <div className="ai-intro">
+              <h3>Ask about Carl’s work</h3>
+              <p>Explore his projects, engineering decisions, and experience.</p>
             </div>
-          )}
-
-          {messages.map((m, i) => {
-            const isLast = i === messages.length - 1;
-            if (m.role === "user") {
-              return (
-                <div className="ai-row ai-row--user" key={i}>
-                  <div className="ai-user">{m.text}</div>
-                </div>
-              );
-            }
-            return (
-              <div className="ai-row" key={i}>
-                <AssistantAvatar />
-                <div className="ai-answer">
-                  <AnswerBody text={m.text} typing={phase === "typing" && isLast} />
-                </div>
-              </div>
-            );
-          })}
-
-          {phase === "searching" && (
-            <div className="ai-row">
-              <AssistantAvatar />
-              <div className="ai-answer">
-                <span className="ai-dots" role="status">
-                  <span className="ai-sr">Searching portfolio</span>
-                  <span /><span /><span />
-                </span>
-              </div>
+            <div className="ai-starters">
+              {STARTERS.map(question => (
+                <button type="button" key={question} onClick={() => runQuery(question)}>
+                  {question} <ArrowUpRight size={18} />
+                </button>
+              ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
-        <form
-          className="ai-form"
-          onSubmit={(e) => { e.preventDefault(); runQuery(query); }}
-        >
-          <input
-            id="portfolio-ai-input"
-            ref={inputRef}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            maxLength={MAX_QUERY}
-            placeholder={phase === "idle" ? "Ask CJAI a question…" : "Assistant is working…"}
-            disabled={phase !== "idle"}
-            aria-label="Ask the portfolio assistant"
-            className="ai-input"
-          />
-          <button
-            type="submit"
-            disabled={phase !== "idle" || !query.trim()}
-            aria-label="Send question"
-            className="ai-send"
-          >
-            <SendIcon />
-          </button>
-        </form>
+        {messages.map((message, index) => {
+          if (message.role === "user") {
+            return <p className="ai-user" key={index}>{message.text}</p>;
+          }
+          const typing = phase === "typing" && index === messages.length - 1;
+          return (
+            <div className="ai-answer" key={index}>
+              <span className="ai-byline">CJAI</span>
+              <AnswerBody text={message.text} typing={typing} />
+              {!typing && <RelatedLink match={message.matches[0]} onClose={onClose} />}
+            </div>
+          );
+        })}
+        {phase === "searching" && <p className="ai-byline">Searching Carl’s portfolio…</p>}
       </div>
 
-      <style>{`
-        .ai-card {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr);
-          overflow: hidden;
-          border: 1px solid var(--border);
-          border-radius: 16px;
-          background: var(--surface);
-          box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04), 0 24px 60px rgba(9, 9, 11, 0.07);
-        }
-        [data-theme="dark"] .ai-card {
-          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.28);
-        }
-        .ai-side {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 12px;
-          padding: 13px 22px;
-          color: white;
-          background: linear-gradient(105deg, #151516 55%, #32191b);
-          border-bottom: 2px solid #ac343a;
-        }
-        .ai-name { font: 650 20px/1.1 var(--display); letter-spacing: -.04em; }
-        .ai-subtitle { margin-top: 2px; color: #ccc1c2; font-size: 11px; }
-        .ai-welcome h3 { font: 600 clamp(20px, 3vw, 29px)/1.2 var(--display); letter-spacing: -.04em; }
-        .ai-side-head { display: flex; align-items: center; gap: 10px; }
-        .ai-logo {
-          width: 38px;
-          height: 38px;
-          flex-shrink: 0;
-          overflow: hidden;
-          border-radius: 10px;
-          box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.4);
-        }
-        .ai-logo img { width: 100%; height: 100%; display: block; object-fit: cover; }
-        .ai-side-foot {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin-top: 0;
-        }
-        .ai-status {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 4px 9px;
-          border: 1px solid rgba(255, 255, 255, 0.14);
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.06);
-          font-family: var(--mono);
-          font-size: 9px;
-          letter-spacing: 0.09em;
-          text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.68);
-          flex-shrink: 0;
-        }
-        .ai-status-dot {
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #4ade80;
-          box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.14);
-        }
-        .ai-status--busy .ai-status-dot {
-          background: var(--accent);
-          box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.22);
-          animation: aiBlink 1.2s ease-in-out infinite;
-        }
-        .ai-new {
-          flex-shrink: 0;
-          padding: 4px 0;
-          border: none;
-          background: transparent;
-          color: rgba(255, 255, 255, 0.48);
-          font-family: var(--sans);
-          font-size: 11.5px;
-          cursor: pointer;
-          transition: color 0.18s ease;
-        }
-        .ai-new:hover { color: #ffffff; }
-        .ai-main {
-          display: flex;
-          flex-direction: column;
-          min-width: 0;
-          background: var(--surface);
-        }
-        .ai-thread {
-          display: flex;
-          flex: 1;
-          flex-direction: column;
-          gap: 14px;
-          min-height: 230px;
-          max-height: 340px;
-          overflow-y: auto;
-          padding: 22px 24px;
-        }
-        .ai-thread.ai-thread--empty { min-height: 0; max-height: none; padding-block: 24px; }
-        .ai-row { display: flex; align-items: flex-start; gap: 10px; }
-        .ai-row--user { justify-content: flex-end; }
-        .ai-user {
-          max-width: 80%;
-          padding: 8px 12px;
-          border: 1px solid var(--chip-border);
-          border-radius: 10px 10px 3px 10px;
-          background: var(--chip-bg);
-          color: var(--text);
-          font-size: 13px;
-          line-height: 1.55;
-        }
-        .ai-avatar {
-          width: 26px;
-          height: 26px;
-          flex-shrink: 0;
-          overflow: hidden;
-          margin-top: 1px;
-          border: 1px solid var(--border);
-          border-radius: 7px;
-          background: #15181f;
-        }
-        .ai-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
-        .ai-answer { flex: 1; min-width: 0; max-width: 720px; }
-        .ai-answer p {
-          font-size: 13.5px;
-          line-height: 1.7;
-          color: var(--text);
-          white-space: pre-line;
-        }
-        .ai-answer p + p { margin-top: 8px; }
-        .ai-answer strong { font-weight: 600; color: var(--text); }
-        .ai-list {
-          display: flex;
-          flex-direction: column;
-          gap: 5px;
-          margin: 8px 0 0;
-          padding: 0;
-          list-style: none;
-        }
-        .ai-list:first-child { margin-top: 0; }
-        .ai-list + p { margin-top: 8px; }
-        .ai-list li {
-          position: relative;
-          padding-left: 15px;
-          font-size: 13.5px;
-          line-height: 1.65;
-          color: var(--text);
-        }
-        .ai-list li::before {
-          content: "";
-          position: absolute;
-          top: 0.64em;
-          left: 1px;
-          width: 4px;
-          height: 4px;
-          border-radius: 1px;
-          background: var(--accent);
-        }
-        .ai-greeting { color: var(--text-2) !important; max-width: 560px; }
-        .ai-caret {
-          display: inline-block;
-          width: 1px;
-          height: 13px;
-          margin-left: 2px;
-          vertical-align: -2px;
-          background: var(--accent);
-          animation: aiCaret 1s step-end infinite;
-        }
-
-        .ai-dots { display: inline-flex; align-items: center; gap: 4px; padding: 7px 0; }
-        .ai-dots > span:not(.ai-sr) {
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: var(--muted);
-          animation: aiDot 1.1s ease-in-out infinite;
-        }
-        .ai-dots > span:nth-child(3) { animation-delay: 0.15s; }
-        .ai-dots > span:nth-child(4) { animation-delay: 0.3s; }
-        .ai-form {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 12px 24px 16px;
-          border-top: 1px solid var(--border);
-        }
-        .ai-input {
-          flex: 1 1 auto;
-          min-width: 0;
-          width: 100%;
-          padding: 10px 12px;
-          border: 1px solid var(--border);
-          border-radius: 8px;
-          background: var(--bg);
-          color: var(--text);
-          font-family: var(--sans);
-          font-size: 13.5px;
-          transition: border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-        .ai-input::placeholder { color: var(--muted); }
-        .ai-input:focus {
-          outline: none;
-          border-color: var(--accent);
-          box-shadow: 0 0 0 3px var(--accent-soft);
-        }
-        .ai-form:focus-within { border-color: var(--accent-border); }
-        .ai-input:disabled { opacity: 0.7; }
-        .ai-send {
-          width: 38px;
-          height: 38px;
-          flex-shrink: 0;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          border: none;
-          border-radius: 8px;
-          background: var(--accent);
-          color: #ffffff;
-          cursor: pointer;
-          transition: opacity 0.18s ease, transform 0.18s ease;
-        }
-        .ai-send:disabled { opacity: 0.45; cursor: default; }
-        .ai-send:not(:disabled):hover { transform: translateY(-1px); }
-        .ai-sr {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          overflow: hidden;
-          clip: rect(0 0 0 0);
-          white-space: nowrap;
-        }
-        @keyframes aiCaret { 50% { opacity: 0; } }
-        @keyframes aiDot {
-          0%, 80%, 100% { opacity: 0.28; transform: translateY(0); }
-          40% { opacity: 1; transform: translateY(-2px); }
-        }
-        @keyframes aiBlink { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-        @media (prefers-reduced-motion: reduce) {
-          .ai-caret,
-          .ai-dots > span:not(.ai-sr),
-          .ai-status--busy .ai-status-dot { animation: none !important; }
-          .ai-send:not(:disabled):hover { transform: none; }
-        }
-        @media (max-width: 760px) {
-          .ai-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-          .ai-side {
-            flex-direction: row;
-            align-items: center;
-            padding: 14px 16px;
-            border-right: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-          }
-          .ai-side-head { flex: 1; min-width: 0; }
-          .ai-side-foot { margin: 0; }
-          .ai-logo { width: 34px; height: 34px; border-radius: 9px; }
-          .ai-thread { min-height: 170px; padding: 18px 16px; }
-          .ai-form { padding: 11px 16px 13px; }
-        }
-      `}</style>
+      <form className="ai-form" onSubmit={event => {
+        event.preventDefault();
+        runQuery(query);
+      }}>
+        <input
+          id="portfolio-ai-input"
+          ref={inputRef}
+          value={query}
+          onChange={event => setQuery(event.target.value)}
+          maxLength={MAX_QUERY}
+          placeholder={messages.length ? "Ask a follow-up…" : "Type your question…"}
+          aria-label="Ask the portfolio assistant"
+          autoComplete="off"
+        />
+        <button type="submit" disabled={phase !== "idle" || !query.trim()} aria-label="Send question">
+          <Icon size={20}><path d="M12 19V5M5 12l7-7 7 7" /></Icon>
+        </button>
+      </form>
     </div>
   );
 }

@@ -1,15 +1,13 @@
 /* Portfolio content: projects, experience, skills, and copy. */
 
 export const NAV_LINKS = [
-  { label: "Experience", id: "experience" },
   { label: "Projects", id: "projects" },
-  { label: "Stack", id: "stack" },
+  { label: "Experience", id: "experience" },
+  { label: "Blog", id: "blog" },
+  { label: "Skills", id: "stack" },
   { label: "Certifications", id: "certs" },
   { label: "Contact", id: "contact" },
-  { label: "Blog", id: "blog", href: "/blog.html", external: true },
 ];
-
-export const SECTION_SPY = ["hero", "experience", "projects", "stack", "certs", "contact"];
 
 export const SKILL_GROUPS = [
   {
@@ -74,26 +72,20 @@ export const EXPERIENCE = [
 export const PROJECTS = [
   {
     slug: "powerlift",
+    description: "Powerlift helps lifters review squats, bench presses, and deadlifts using a phone camera. It tracks joint movement, identifies each phase of the lift, and shows a skeleton overlay and score for each rep. The video stays on the phone.",
     bookOrder: 1,
     title: "Powerlift: Precision Pose Estimation for Powerlifting Performance Metrics",
     type: "Computer Vision",
     year: "2025",
     status: "Best Thesis",
     featured: true,
-    overview: [
-      { label: "Input", title: "Phone camera", detail: "A squat, bench press, or deadlift rep." },
-      { label: "Process", title: "Joint tracking", detail: "Filtered landmarks show how the lifter moves." },
-      { label: "Output", title: "Per-rep score", detail: "The app records the score on-device." },
-    ],
-    definition: [
-      "Powerlift uses a phone camera to track squat, bench press, and deadlift form.",
-      "It analyzes movement on-device and records a score for each rep.",
-    ],
-    how: ["Camera frame", "YOLOv8 pose", "Kalman smoothing", "Landmark features", "SVM phase classifier", "Lift score + UI"],
-    details: [
-      "YOLOv8 locates the lifter’s joints in each camera frame.",
-      "Kalman filtering smooths landmark jitter across frames before features are computed.",
-      "An SVM uses movement features to classify lift phases.",
+    workflow: [
+      { label: "Camera", detail: "The phone captures a squat, bench press, or deadlift frame by frame. Video stays on the device." },
+      { label: "YOLOv8 pose", detail: "YOLOv8 finds the lifter and locates joints in each frame. The output is a set of body landmarks." },
+      { label: "Kalman filter", detail: "Small jumps in the detected joints can look like real movement. A Kalman filter smooths each joint’s path across frames." },
+      { label: "Joint angles", detail: "The app calculates joint angles from the stabilized landmarks and tracks how those angles change during the lift." },
+      { label: "SVM classifier", detail: "A support vector machine uses the angle changes to identify the phase of the lift on the phone." },
+      { label: "Rep score", detail: "The app overlays the tracked skeleton on the video and records a score for each completed rep." },
     ],
     metric: "Mobile application · Overall Best Thesis",
     caseStudy: "/work/powerlift.html",
@@ -105,6 +97,7 @@ export const PROJECTS = [
   },
   {
     slug: "sunny",
+    description: "Sunny AI helps students find answers in their course material, even when they use different words from the lesson. It ranks relevant passages, generates an answer, and includes citations so the student can check the explanation against the original text.",
     caseStudy: "/work/sunny.html",
     bookOrder: 3,
     title: "Sunny AI",
@@ -112,20 +105,13 @@ export const PROJECTS = [
     private: true,
     year: "2026",
     status: "Prototype",
-    overview: [
-      { label: "Input", title: "Learner prompt", detail: "A question about an AI engineering lesson." },
-      { label: "Process", title: "Lesson passages", detail: "Semantic search finds relevant teaching material." },
-      { label: "Output", title: "Cited guidance", detail: "The learner can follow the answer back to the lesson." },
-    ],
-    definition: [
-      "Sunny AI answers learners’ AI engineering questions using passages from their lessons.",
-      "Learners can follow each citation back to the material.",
-    ],
-    how: ["Learner question", "Embed query", "Vector search", "Rerank", "LLM generate", "Grounded answer"],
-    details: [
-      "Qdrant stores chunked learning content; bge-small embeddings keep retrieval local and cheap.",
-      "Every answer carries citations back to the lesson it came from.",
-      "Progress is tracked per learner so the next question can build on the last.",
+    workflow: [
+      { label: "Question", detail: "The learner asks a question in the React interface. FastAPI passes it to the retrieval pipeline." },
+      { label: "Embedding", detail: "A local bge-small model turns the question into a vector so it can be compared with previously embedded lesson passages." },
+      { label: "Qdrant search", detail: "Qdrant retrieves lesson passages close to the question’s vector, even when the learner uses different wording." },
+      { label: "Reranking", detail: "The reranker compares the question with each candidate passage and selects the most relevant evidence for the model." },
+      { label: "Generation", detail: "LangChain gives the language model the question and selected passages to compose an answer grounded in the lesson." },
+      { label: "Cited answer", detail: "The learner can follow each citation back to the source passage. Sunny tracks progress for future questions." },
     ],
     metric: "React · Python · LLMs · RAG · LangChain",
     tags: ["React", "Python", "LLMs", "RAG", "FastAPI"],
@@ -135,25 +121,19 @@ export const PROJECTS = [
   },
   {
     slug: "resolve",
+    description: "ReSOLVE sorts incoming support tickets by intent, urgency, and sentiment. It drafts replies using the team’s knowledge base and flags sensitive cases or weak evidence for escalation. A support agent checks the sources and decides what to send.",
     bookOrder: 2,
     title: "ReSOLVE: Customer Support Automation Platform",
     type: "Agentic AI",
     year: "2026",
     status: "Built",
-    overview: [
-      { label: "Input", title: "Support ticket", detail: "A customer describes an issue." },
-      { label: "Process", title: "Ticket triage", detail: "Intent, priority, and sentiment guide routing." },
-      { label: "Output", title: "Draft or handoff", detail: "A grounded reply is drafted or a person reviews the ticket." },
-    ],
-    definition: [
-      "ReSOLVE sorts incoming support tickets and drafts replies from the knowledge base.",
-      "When the evidence is weak, it routes the ticket to a person.",
-    ],
-    how: ["Ticket intake", "Guardrails", "Triage agent", "RAG draft", "Human decision"],
-    details: [
-      "Guardrails run before the model: schema checks, policy limits, and a deterministic fallback.",
-      "Drafts cite retrieved knowledge-base passages; low confidence escalates instead of guessing.",
-      "Postgres holds tickets and audit history; FAISS indexes the Markdown knowledge base.",
+    workflow: [
+      { label: "Ticket intake", detail: "FastAPI accepts a ticket from the app or a signed webhook. It checks for duplicate deliveries before saving the ticket in PostgreSQL." },
+      { label: "Guardrails", detail: "Input checks validate the ticket and apply policy limits before the model sees it. The system also checks generated drafts before review." },
+      { label: "Triage agent", detail: "The agent labels intent, urgency, and sentiment. If the model is unavailable, rules supply the same fields so routing can continue." },
+      { label: "FAISS search", detail: "FAISS retrieves matching passages from the support team’s Markdown knowledge base. These passages supply the evidence for a reply." },
+      { label: "Reply draft", detail: "The language model drafts a response with citations and a confidence score. Weak evidence or a sensitive issue triggers escalation." },
+      { label: "Human review", detail: "A support agent checks the draft and its sources, then edits, sends, or escalates the ticket. PostgreSQL keeps the audit history." },
     ],
     metric: "FastAPI · RAG · Agents · Guardrails",
     caseStudy: "/work/resolve.html",

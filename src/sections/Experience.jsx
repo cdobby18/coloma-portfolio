@@ -1,38 +1,25 @@
-import { useState } from "react";
-import { Reveal, Section, SectionHead } from "../components/primitives";
 import { EXPERIENCE } from "../content";
 
 export function ExperienceSection() {
-  const [selected, setSelected] = useState(EXPERIENCE[0]);
-
   return (
-    <Section id="experience">
-      <Reveal>
-        <SectionHead num="01" label="Experience" title="Where I've worked" />
-        <div className="experience-layout">
-          <div className="experience-picker" role="group" aria-label="Choose an internship">
-            {EXPERIENCE.map(job => (
-              <button
-                key={job.company}
-                type="button"
-                aria-pressed={selected === job}
-                aria-controls="experience-details"
-                onClick={() => setSelected(job)}
-              >
-                <strong>{job.company}</strong>
-                <span>{job.period}</span>
-              </button>
-            ))}
-          </div>
-          <article id="experience-details" aria-live="polite" aria-atomic="true">
-            <p className="experience-employer">{selected.company}</p>
-            <h3>{selected.role}</h3>
-            <ul className="bullets">
-              {selected.points.map(point => <li key={point}>{point}</li>)}
-            </ul>
-          </article>
-        </div>
-      </Reveal>
-    </Section>
+    <section id="experience" className="chapter">
+      <h2>Experience</h2>
+      {EXPERIENCE.map(job => (
+        <details key={job.company}>
+          <summary className="entry">
+            <span><strong>{job.company}</strong><span className="description">{job.role}</span></span>
+            <small>{job.period}</small>
+            <span className="expand-mark" aria-hidden="true" />
+          </summary>
+          <ul className="job-notes">
+            {job.points.map(point => <li key={point}>{point}</li>)}
+          </ul>
+        </details>
+      ))}
+      <div className="entry">
+        <span><strong>FEU Tech</strong><span className="description">BS Computer Science · Overall Best Thesis for Powerlift</span></span>
+        <small>Aug 2022 – Sep 2026</small>
+      </div>
+    </section>
   );
 }

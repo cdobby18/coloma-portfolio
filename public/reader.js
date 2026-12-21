@@ -1,0 +1,88 @@
+// Use the published post as the single source for both direct URLs and the reader.
+(() => {
+  const reader = document.createElement("dialog");
+  reader.className = "reader";
+  reader.setAttribute("aria-label", "Blog post");
+  reader.innerHTML = `
+    <header class="reader-bar">
+      <span>Carl Joshua Coloma / Blog</span>
+      <button type="button" aria-label="Close post" autofocus>×</button>
+    </header>
+    <article tabindex="0" aria-label="Article"></article>
+  `;
+  document.body.append(reader);
+  const article = reader.querySelector("article");
+  const close = reader.querySelector("button");
+  let pending;
+
+  close.addEventListener("click", () => reader.close());
+  reader.addEventListener("click", event => {
+    if (event.target === reader) reader.close();
+  });
+  reader.addEventListener("close", () => {
+    pending?.abort();
+    article.replaceChildren();
+  });
+
+  async function readPost(url) {
+    pending?.abort();
+    const request = new AbortController();
+    pending = request;
+    article.textContent = "Loading post…";
+    article.setAttribute("aria-busy", "true");
+    reader.setAttribute("aria-label", "Blog post");
+    if (!reader.open) reader.showModal();
+    close.focus();
+    article.scrollTop = 0;
+
+    try {
+      const response = await fetch(url, { signal: request.signal });
+      if (!response.ok) throw new Error("Post unavailable");
+      const html = await response.text();
+      if (request.signal.aborted) return;
+      const page = new DOMParser().parseFromString(html, "text/html");
+      const title = page.querySelector(".post-head h1");
+      const meta = page.querySelector(".post-head .meta");
+      const body = page.querySelector(".post-body .prose");
+      if (!title || !meta || !body) throw new Error("Incomplete post");
+
+      // The reader toolbar already identifies the author.
+      const date = meta.querySelector(".meta-date");
+      if (date) meta.replaceChildren(date, " · ", meta.lastElementChild);
+      meta.className = "reader-date";
+      reader.setAttribute("aria-label", title.textContent);
+      article.replaceChildren(title, meta, ...body.children);
+      const share = page.querySelector(".post-share");
+      if (share) {
+        const links = document.createElement("div");
+        links.className = "reader-share";
+        links.append("Share", ...share.querySelectorAll("a"));
+        for (const link of links.querySelectorAll("a")) link.removeAttribute("class");
+        article.append(links);
+      }
+      const nav = page.querySelector(".post-nav");
+      if (nav) {
+        nav.className = "reader-nav";
+        article.append(nav);
+      }
+    } catch {
+      if (request.signal.aborted) return;
+      const fallback = document.createElement("a");
+      fallback.href = url;
+      fallback.dataset.standalone = "";
+      fallback.textContent = "Open the full article";
+      article.replaceChildren("Couldn’t load this post. ", fallback);
+    } finally {
+      if (!request.signal.aborted) article.removeAttribute("aria-busy");
+    }
+  }
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const link = event.target.closest('a[href]:not([data-standalone]):not([download])');
+    if (!link || link.target === "_blank" || link.origin !== location.origin) return;
+    if (!/^\/blog\/[a-z0-9-]+\.html$/.test(link.pathname)) return;
+    event.preventDefault();
+    readPost(link.href);
+  });
+})();

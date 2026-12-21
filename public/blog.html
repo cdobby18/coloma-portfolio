@@ -58,16 +58,20 @@
   </script>
 
   <script src="/theme-init.js"></script>
+  <link rel="stylesheet" href="/reader.css" />
+  <script defer src="/reader.js"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
+  <link rel="stylesheet" href="/feedback.css" />
+  <script defer src="/feedback.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <main class="shell" id="main">
     <header class="page-head index-head">
-      <span class="eyebrow">Writing</span>
+      <span class="eyebrow">Blog</span>
       <h1>Notes from the build.</h1>
       <p class="index-intro">Short, honest essays on learning in public, AI engineering, and the workflow I use to keep AI-generated code honest — written while I'm still figuring it out.</p>
       <div class="index-stats">
@@ -84,7 +88,7 @@
       </div>
 
       <div class="index-grid">
-        <a class="index-card index-card--feature" href="/blog/aidlc.html">
+        <a class="index-card index-card--feature" aria-haspopup="dialog" href="/blog/aidlc.html">
           <div class="index-card-top">
             <span class="index-num">01 / Latest</span>
             <span class="index-tag">Engineering</span>
@@ -102,7 +106,7 @@
           </div>
         </a>
 
-        <a class="index-card" href="/blog/the-gap-between-watching-and-building.html">
+        <a class="index-card" aria-haspopup="dialog" href="/blog/the-gap-between-watching-and-building.html">
           <div class="index-card-top">
             <span class="index-num">02</span>
             <span class="index-tag">Tech</span>
@@ -117,7 +121,7 @@
           </div>
         </a>
 
-        <a class="index-card" href="/blog/still-figuring-it-out.html">
+        <a class="index-card" aria-haspopup="dialog" href="/blog/still-figuring-it-out.html">
           <div class="index-card-top">
             <span class="index-num">03</span>
             <span class="index-tag">Tech</span>

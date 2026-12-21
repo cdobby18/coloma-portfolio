@@ -10,7 +10,7 @@
       var value = localStorage.getItem(KEY);
       if (value === "dark" || value === "light" || value === "system") return value;
     } catch (e) { /* ignore */ }
-    return "system";
+    return "light";
   }
 
   function isDark(mode) {

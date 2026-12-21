@@ -112,8 +112,8 @@ export function GitHubCard() {
   }
 
   const palette = COLORS.isDark
-    ? ["#1c1c1f", "#4a1a1c", "#7f1d22", "#c2282f", "#e5484d"]
-    : ["#ebedf0", "#f6caca", "#ee9a9a", "#e05555", "#b91c1c"];
+    ? ["#1c1c1f", "#40423d", "#686c61", "#a0a396", "#dbdcca"]
+    : ["#ebedf0", "#d6d9d2", "#a1a79d", "#687266", "#343c32"];
 
   const rangeLabel = days.length
     ? `${monthLabel(days[0].date)} – ${monthLabel(days[days.length - 1].date)}`

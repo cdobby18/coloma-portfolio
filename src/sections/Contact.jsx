@@ -1,278 +1,155 @@
-import { useState, useRef } from "react";
-import { ArrowUpRight, FileDown, CopyIcon, CheckIcon, ClockIcon, GitHubIcon, LinkedInIcon, MailIcon, useManilaTime, Reveal, Section, SectionHead } from "../components/primitives";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight, CheckIcon, ClockIcon, CopyIcon, FileDown,
+  GitHubIcon, LinkedInIcon, useManilaTime,
+} from "../components/primitives";
 import { EMAIL, EMAIL_RE } from "../content";
+import "../styles/contact.css";
 
-export function ContactSection() {
-  const time = useManilaTime();
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", company: "" });
-  const [status, setStatus] = useState(null); // "sending" | "sent" | "error" | "failed" | "fallback"
-  const [copied, setCopied] = useState(false);
-  const nameRef = useRef(null);
-  const emailRef = useRef(null);
-  const messageRef = useRef(null);
-
-  const update = (key, value) => {
-    setForm((f) => ({ ...f, [key]: value }));
-    if (status === "error") setStatus(null);
-  };
+function ContactDetails() {
+  const [copyStatus, setCopyStatus] = useState("");
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
+      setCopyStatus("copied");
     } catch {
-      const ta = document.createElement("textarea");
-      ta.value = EMAIL;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
+      setCopyStatus("failed");
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopyStatus(""), 3000);
   };
 
-  const mailtoFallback = () => {
-    const subject = encodeURIComponent(form.subject.trim() || `Portfolio enquiry from ${form.name.trim()}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
-    );
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setStatus("fallback");
-  };
+  return (
+    <div className="contact-details">
+      <p>I’m open to AI engineering roles. If you’re hiring or have a question about one of my projects, I’d love to hear from you.</p>
+      <div className="contact-address">
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <button type="button" onClick={copyEmail} aria-label="Copy email address">
+          {copyStatus === "copied" ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+        </button>
+      </div>
+      <p className="copy-result" role="status">
+        {copyStatus === "copied" && "Email address copied."}
+        {copyStatus === "failed" && "Select the email address above to copy it manually."}
+      </p>
+      <div className="connections">
+        <a href="https://linkedin.com/in/carl-joshua-coloma"><LinkedInIcon />LinkedIn</a>
+        <a href="https://github.com/cdobby18"><GitHubIcon />GitHub</a>
+        <a href="/cv-coloma.pdf" download="Carl-Coloma-Resume.pdf"><FileDown />Résumé</a>
+      </div>
+      <div className="contact-shore" aria-hidden="true" />
+    </div>
+  );
+}
 
-  const submit = async (e) => {
-    e.preventDefault();
-    const nameOk = Boolean(form.name.trim());
-    const emailOk = EMAIL_RE.test(form.email.trim());
-    const messageOk = Boolean(form.message.trim());
+function ContactForm() {
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("");
+  const sending = status === "sending";
 
-    if (!nameOk || !emailOk || !messageOk) {
-      setStatus("error");
-      if (!nameOk) nameRef.current?.focus();
-      else if (!emailOk) emailRef.current?.focus();
-      else messageRef.current?.focus();
+  function edit(event) {
+    const field = event.target.name;
+    if (errors[field]) setErrors(current => ({ ...current, [field]: "" }));
+    if (!sending) setStatus("");
+  }
+
+  async function submit(event) {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    const invalid = {};
+    if (!data.name.trim()) invalid.name = "Enter your name.";
+    if (!EMAIL_RE.test(data.email.trim())) invalid.email = "Enter a valid email address.";
+    if (!data.message.trim()) invalid.message = "Write a message before sending.";
+    setErrors(invalid);
+    const first = Object.keys(invalid)[0];
+    if (first) {
+      form.elements.namedItem(first).focus();
       return;
     }
 
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          subject: form.subject.trim(),
-          message: form.message.trim(),
-          company: form.company,
-        }),
+        body: JSON.stringify(data),
       });
-
-      if (res.ok) {
-        setForm({ name: "", email: "", subject: "", message: "", company: "" });
+      if (response.ok && (await response.json()).ok) {
+        form.reset();
         setStatus("sent");
         return;
       }
-
-      // 4xx means the submission itself was rejected; anything else
-      // (endpoint missing locally, provider down) falls back to email.
-      if (res.status >= 400 && res.status < 500 && res.status !== 404) {
+      if (response.status >= 400 && response.status < 500 && response.status !== 404) {
         setStatus("failed");
         return;
       }
-      mailtoFallback();
     } catch {
-      mailtoFallback();
+      // Keep the draft and offer it to the visitor's email app.
     }
-  };
 
-  const hasError = status === "error";
-  const nameInvalid = hasError && !form.name.trim();
-  const emailInvalid = hasError && !EMAIL_RE.test(form.email.trim());
-  const messageInvalid = hasError && !form.message.trim();
+    const subject = data.subject.trim() || `Portfolio enquiry from ${data.name.trim()}`;
+    const body = `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`;
+    setStatus("fallback");
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
 
   return (
-    <Section id="contact">
-      <Reveal>
-        <div className="contact-grid">
-          <div className="contact-intro">
-            <SectionHead
-              num="05"
-              label="Contact"
-              title="Let's build something reliable."
-              lede="Have a role, a project, or a question? Send a message or reach out directly."
-            />
-
-            <div className="contact-list">
-              <div className="contact-row">
-                <span className="contact-icon"><MailIcon /></span>
-                <div className="contact-row-body">
-                  <span className="fact-label">Email</span>
-                  <div className="contact-value">
-                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-                    <button className="copy-btn" type="button" onClick={copyEmail}>
-                      {copied ? <><CheckIcon /> Copied</> : <><CopyIcon /> Copy</>}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="contact-row">
-                <span className="contact-icon"><LinkedInIcon /></span>
-                <div className="contact-row-body">
-                  <span className="fact-label">LinkedIn</span>
-                  <div className="contact-value">
-                    <a href="https://linkedin.com/in/carl-joshua-coloma" target="_blank" rel="noopener noreferrer">
-                      in/carl-joshua-coloma
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="contact-row">
-                <span className="contact-icon"><GitHubIcon /></span>
-                <div className="contact-row-body">
-                  <span className="fact-label">GitHub</span>
-                  <div className="contact-value">
-                    <a href="https://github.com/cdobby18" target="_blank" rel="noopener noreferrer">
-                      github.com/cdobby18
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="contact-row">
-                <span className="contact-icon"><ClockIcon /></span>
-                <div className="contact-row-body">
-                  <span className="fact-label">Local time</span>
-                  <div className="contact-value contact-value-muted">
-                    {time ? `${time} PHT` : "—"} · Manila, Philippines
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <a
-              className="btn btn-secondary contact-resume"
-              href="/cv-coloma.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              download="Carl-Coloma-Resume.pdf"
-            >
-              <FileDown /> Download résumé
-            </a>
+    <form className="contact-form" aria-label="Send a message" onSubmit={submit} onInput={edit} noValidate>
+      <fieldset disabled={sending}>
+        <div className="contact-pair">
+          <div>
+            <label htmlFor="name">Your name</label>
+            <input id="name" name="name" autoComplete="name" required maxLength={80}
+              aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} />
+            {errors.name && <p id="name-error">{errors.name}</p>}
           </div>
-
-          <form className="form-card" onSubmit={submit} noValidate>
-            <div className="form-head">
-              <div>
-                <span className="fact-label">Message</span>
-                <h3 className="form-title">Send a message</h3>
-              </div>
-              <span className="form-head-note">Usually replies within 24 hours</span>
-            </div>
-
-            <div className="form-row">
-              <div className="field">
-                <label htmlFor="name">Name <span className="req" aria-hidden="true">*</span></label>
-                <input
-                  id="name"
-                  ref={nameRef}
-                  className="input"
-                  value={form.name}
-                  onChange={(e) => update("name", e.target.value)}
-                  placeholder="Your name"
-                  autoComplete="name"
-                  required
-                  aria-required="true"
-                  aria-invalid={nameInvalid || undefined}
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="email">Email <span className="req" aria-hidden="true">*</span></label>
-                <input
-                  id="email"
-                  ref={emailRef}
-                  type="email"
-                  className="input"
-                  value={form.email}
-                  onChange={(e) => update("email", e.target.value)}
-                  placeholder="you@company.com"
-                  autoComplete="email"
-                  required
-                  aria-required="true"
-                  aria-invalid={emailInvalid || undefined}
-                />
-              </div>
-            </div>
-
-            <div className="field">
-              <label htmlFor="subject">Subject <span className="optional">(optional)</span></label>
-              <input
-                id="subject"
-                className="input"
-                value={form.subject}
-                onChange={(e) => update("subject", e.target.value)}
-                placeholder="What's this about?"
-              />
-            </div>
-
-            <div className="field">
-              <label htmlFor="message">Message <span className="req" aria-hidden="true">*</span></label>
-              <textarea
-                id="message"
-                ref={messageRef}
-                className="input textarea"
-                value={form.message}
-                onChange={(e) => update("message", e.target.value)}
-                placeholder="Tell me about the role, project, or idea…"
-                rows={6}
-                required
-                aria-required="true"
-                aria-invalid={messageInvalid || undefined}
-              />
-            </div>
-
-            <div className="hp-field" aria-hidden="true">
-              <label htmlFor="company">Company</label>
-              <input
-                id="company"
-                tabIndex={-1}
-                autoComplete="off"
-                value={form.company}
-                onChange={(e) => update("company", e.target.value)}
-              />
-            </div>
-
-            <button
-              className="btn btn-primary"
-              type="submit"
-              style={{ width: "100%" }}
-              disabled={status === "sending"}
-            >
-              {status === "sending" ? "Sending…" : "Send message"} <ArrowUpRight />
-            </button>
-
-            <div aria-live="polite">
-              {status === "error" && (
-                <p className="form-status error">Please add your name, a valid email, and a message.</p>
-              )}
-              {status === "sent" && (
-                <p className="form-status success">Message sent. Expect a reply within 24 hours.</p>
-              )}
-              {status === "fallback" && (
-                <p className="form-status info">Couldn't reach the server — opening your email app instead.</p>
-              )}
-              {status === "failed" && (
-                <p className="form-status error">
-                  That didn't send. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> directly.
-                </p>
-              )}
-            </div>
-            <p className="form-note">Goes straight to my inbox — no lists, no follow-ups.</p>
-          </form>
+          <div>
+            <label htmlFor="email">Your email</label>
+            <input id="email" name="email" type="email" autoComplete="email" required maxLength={80}
+              aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} />
+            {errors.email && <p id="email-error">{errors.email}</p>}
+          </div>
         </div>
-      </Reveal>
-    </Section>
+        <div>
+          <label htmlFor="subject">Subject <span>(optional)</span></label>
+          <input id="subject" name="subject" maxLength={140} />
+        </div>
+        <div>
+          <label htmlFor="message">Message</label>
+          <textarea id="message" name="message" rows={5} required maxLength={5000}
+            placeholder="Tell me about the role, project, or question…"
+            aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
+          {errors.message && <p id="message-error">{errors.message}</p>}
+        </div>
+        <input name="company" className="hp-field" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        <button type="submit">{sending ? "Sending…" : "Send message"} <ArrowUpRight size={18} /></button>
+      </fieldset>
+      <div className="send-result" role="status">
+        {status === "sent" && <p>Thanks for reaching out. Your message was sent.</p>}
+        {status === "failed" && <p>Message couldn’t be sent. Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> directly.</p>}
+        {status === "fallback" && <p>The form couldn’t send your message. Finish sending it in your email app, or copy your draft and email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}
+      </div>
+    </form>
+  );
+}
+
+export function ContactSection() {
+  const time = useManilaTime();
+  return (
+    <section className="chapter" id="contact">
+      <div className="chapter-heading">
+        <h2>Get in touch</h2>
+        <div className="location"><ClockIcon /> Manila, PH <span>{time}</span></div>
+      </div>
+      <div className="contact-layout">
+        <ContactDetails />
+        <ContactForm />
+      </div>
+    </section>
   );
 }

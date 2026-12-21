@@ -437,7 +437,6 @@ summary.entry:is(:hover, :focus-visible) :is(strong, .expand-mark) { color: var(
   border-bottom: 1px solid var(--border);
 }
 .post-preview img { display: block; object-fit: cover; border-radius: 6px; }
-.post-preview img[src="/aiworkflow.png"] { object-fit: contain; background: #edf1ee; }
 .post-copy { display: grid; gap: 4px; color: var(--text-2); font-size: 15px; text-wrap: pretty; }
 .post-copy strong { font: 600 18px/1.35 var(--sans); color: var(--text); transition: color 180ms ease; }
 .post-copy small { margin-top: 4px; color: var(--muted); font: 12px/1.5 var(--mono); }

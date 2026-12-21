@@ -125,7 +125,7 @@ function expandQuery(query) {
 
   if (
     !Object.keys(weights).length &&
-    /\b(how do (you|u) (work|build|ship|review|test)|aidlc|(cj'?s|his|your) (workflow|process|methodology|work ethics?))\b/i.test(
+    /\b(how (?:do (?:you|u)|does (?:cj|carl|he)) (work|build|ship|review|test)|aidlc|(cj'?s|his|your) (workflow|process|methodology|work ethics?))\b/i.test(
       query
     )
   ) {
@@ -308,17 +308,8 @@ const INTENTS = [
     [],
   ],
   [
-    /\b(aidlc|ai[- ]assisted development lifecycle|development lifecycle|work ethics?|how do (you|u) (work|build|ship|review|test)|(cj'?s|his|your) (workflow|process|methodology|work ethics?))\b/i,
-    "CJ works in a loop he calls AIDLC — an AI-assisted development lifecycle. " +
-      "He defines the problem, constraints, acceptance criteria, and risks first, " +
-      "then chooses direct execution for a small change or plan mode for a larger " +
-      "one. The agent implements in small reviewable increments; CJ requires " +
-      "meaningful tests, runs the full verification toolchain, reviews the diff " +
-      "locally and in a pull request, and adds a separate AI reviewer with fresh " +
-      "context. He merges only when CI, human review, and the engineering bar pass.\n\n" +
-      "- **Work ethic:** own the diff, test before shipping, review his own work " +
-      "first, document the handoff, and separate what was built from what was measured.\n" +
-      "- **Full write-up:** /blog/aidlc.html",
+    /\b(aidlc|ai[- ]assisted development lifecycle|development lifecycle|work ethics?|how (?:do (?:you|u)|does (?:cj|carl|he)) (work|build|ship|review|test)|(cj'?s|his|your) (workflow|process|methodology|work ethics?))\b/i,
+    "CJ follows an AIDLC workflow (AI-assisted development lifecycle). He defines the problem and acceptance criteria, then uses AI to implement small, reviewable changes. He runs tests, inspects the results, and reviews the code himself. A second AI review helps catch issues before he revises, retests, and merges.",
     ["workflow"],
   ],
   [
@@ -515,7 +506,7 @@ const STARTERS = [
 function RelatedLink({ match, onClose }) {
   const source = DOC_BY_ID[match?.doc_id];
   if (!source?.url) return null;
-  const local = source.url.startsWith("/#");
+  const local = source.url.startsWith("/#") && document.getElementById("hero");
   const label = source.url.startsWith("/#project-")
     ? `View ${source.title.split(" — ")[0]} workflow`
     : source.title;
@@ -526,6 +517,11 @@ function RelatedLink({ match, onClose }) {
         const target = document.getElementById(event.currentTarget.hash.slice(1));
         if (target instanceof HTMLDetailsElement) target.open = true;
         onClose();
+        if (source.id === "workflow" && target) {
+          event.preventDefault();
+          target.focus();
+          target.click();
+        }
       }}>
       {label} <ArrowUpRight />
     </a>

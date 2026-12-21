@@ -12,11 +12,6 @@ export const NAV_LINKS = [
 // Newest first. The full articles live in public/blog.
 export const POSTS = [
   {
-    slug: "aidlc", title: "AIDLC: The Workflow at a Glance",
-    summary: "How I plan, test, and review the code I write with AI.",
-    date: "Nov 2026", minutes: 5, image: "/aiworkflow.png",
-  },
-  {
     slug: "the-gap-between-watching-and-building", title: "The Gap Between Watching and Building",
     summary: "What changed when I closed the tutorials and built my first AI workflow.",
     date: "Aug 2026", minutes: 1, image: "/build.jpeg",

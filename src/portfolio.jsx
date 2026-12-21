@@ -33,7 +33,7 @@ function BlogArchive() {
     <section id="blog" className="blog-archive">
       <header>
         <h1>Notes from the Build</h1>
-        <p className="intro">What I’m learning as I build AI tools, from my first workflow to how I test the code I write with AI.</p>
+        <p className="intro">Personal notes on learning AI engineering and building my first projects.</p>
       </header>
       <PostList posts={POSTS} />
       <a className="archive-contact" href="/#contact">Get in touch <ArrowUpRight /></a>
@@ -135,6 +135,7 @@ export default function Portfolio({ archive = false }) {
       if (!target) return;
       if (target instanceof HTMLDetailsElement) target.open = true;
       target.scrollIntoView({ behavior: "instant" });
+      if (anchor === "workflow" && !document.querySelector("dialog[open]")) target.click();
     };
     followAnchor();
     window.addEventListener("hashchange", followAnchor);

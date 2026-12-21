@@ -1,22 +1,31 @@
-.credential-index {
+.credentials {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 36px;
+  list-style: none;
 }
-.credentials { list-style: none; }
-.credentials li + li { border-top: 1px solid var(--border); }
+.credentials li { border-bottom: 1px solid var(--border); }
 .credential {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: 48px minmax(0, 1fr) 16px;
   gap: 16px;
-  padding-block: 16px;
+  align-items: center;
+  height: 100%;
+  padding-block: 24px;
 }
-.credential-number { font: 12px var(--mono); color: var(--muted); }
-.credential-thumb { display: none; }
-.credential-info { display: grid; gap: 3px; }
+.credential-mark {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+.credential-mark:has(svg) {
+  background: white;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.credential-mark svg { width: 64%; }
+.credential-mark img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.credential-info { display: grid; gap: 5px; }
 .credential-info strong {
   font: 600 17px/1.35 var(--sans);
   letter-spacing: -.01em;
@@ -25,40 +34,15 @@
 }
 .credential-info > span { color: var(--text-2); font-size: 14px; }
 .credential-info small { font: 12px var(--mono); }
-.credential svg { color: var(--muted); transition: transform 180ms ease, color 180ms ease; }
+.credential > svg { color: var(--muted); transition: transform 180ms ease, color 180ms ease; }
 .home .credential:hover { text-decoration: none; }
 .credential:is(:hover, :focus-visible) strong,
-.credential:is(:hover, :focus-visible) svg { color: var(--accent); }
-.credential-preview {
-  position: sticky;
-  top: 104px;
-  margin-block: 24px;
-}
-.credential-preview div {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1.3;
-  background: var(--surface-2);
-  border-radius: 6px;
-}
-.credential-preview img { width: 90%; }
-.credential-preview figcaption {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--text-2);
-  text-align: center;
-}
+.credential:is(:hover, :focus-visible) > svg { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
-  .credential:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+  .credential:is(:hover, :focus-visible) > svg { transform: translate(2px, -2px); }
 }
-@media (min-width: 741px) {
-  .credential[data-preview=true] .credential-number { color: var(--accent); font-weight: 600; }
-}
-@media (max-width: 740px), (hover: none) {
-  .credential-index { display: block; }
-  .credential { gap: 12px; }
-  .credential-number, .credential-preview { display: none; }
-  .credential-thumb { display: block; width: 60px; height: 52px; object-fit: contain; }
-  .credential-thumb[data-format=badge] { object-fit: cover; }
+@media (max-width: 780px) {
+  .credentials { grid-template-columns: minmax(0, 1fr); }
+  .credential { grid-template-columns: 44px minmax(0, 1fr) 16px; gap: 12px; padding-block: 18px; }
   .credential-info strong { font-size: 16px; }
 }

@@ -205,7 +205,7 @@
     {
       "id": "workflow",
       "title": "AIDLC — AI-Assisted Development Lifecycle",
-      "url": "/blog/aidlc.html",
+      "url": "/#workflow",
       "chunks": [
         {
           "heading": "Overview",
@@ -238,10 +238,6 @@
         {
           "heading": "Collaboration",
           "text": "CJ treats review as a loop rather than a gate. He writes setup notes, prompts, and runbooks so someone else can run the work, and he keeps responsibility for the result even when an agent does the typing."
-        },
-        {
-          "heading": "Full write-up",
-          "text": "The full AIDLC write-up is at /blog/aidlc.html. The portfolio's How I Work band shows the short four-phase version: plan, build, verify, iterate."
         }
       ]
     },
@@ -462,6 +458,12 @@
     },
     {
       "query": "What is CJ's workflow?",
+      "expect": [
+        "workflow"
+      ]
+    },
+    {
+      "query": "How does CJ work?",
       "expect": [
         "workflow"
       ]

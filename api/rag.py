@@ -145,7 +145,7 @@ def expand_query(query):
                     weights[alias] = max(weights.get(alias, 0), 0.35)
 
     if not weights and re.search(
-        r"\b(how do (you|u) (work|build|ship|review|test)|aidlc|"
+        r"\b(how (?:do (?:you|u)|does (?:cj|carl|he)) (work|build|ship|review|test)|aidlc|"
         r"(cj'?s|his|your) (workflow|process|methodology|work ethics?))\b",
         query,
         re.IGNORECASE,
@@ -346,18 +346,9 @@ INTENTS = [
     ),
     (
         r"\b(aidlc|ai[- ]assisted development lifecycle|development lifecycle|"
-        r"work ethics?|how do (you|u) (work|build|ship|review|test)|"
+        r"work ethics?|how (?:do (?:you|u)|does (?:cj|carl|he)) (work|build|ship|review|test)|"
         r"(cj'?s|his|your) (workflow|process|methodology|work ethics?))\b",
-        "CJ works in a loop he calls AIDLC — an AI-assisted development lifecycle. "
-        "He defines the problem, constraints, acceptance criteria, and risks first, "
-        "then chooses direct execution for a small change or plan mode for a larger "
-        "one. The agent implements in small reviewable increments; CJ requires "
-        "meaningful tests, runs the full verification toolchain, reviews the diff "
-        "locally and in a pull request, and adds a separate AI reviewer with fresh "
-        "context. He merges only when CI, human review, and the engineering bar pass.\n\n"
-        "- **Work ethic:** own the diff, test before shipping, review his own work "
-        "first, document the handoff, and separate what was built from what was measured.\n"
-        "- **Full write-up:** /blog/aidlc.html",
+        "CJ follows an AIDLC workflow (AI-assisted development lifecycle). He defines the problem and acceptance criteria, then uses AI to implement small, reviewable changes. He runs tests, inspects the results, and reviews the code himself. A second AI review helps catch issues before he revises, retests, and merges.",
         ["workflow"],
     ),
     (

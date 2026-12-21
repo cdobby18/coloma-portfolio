@@ -37,7 +37,6 @@
       '<a class="site-menu-link' + (link.active ? " is-active" : "") + '" href="' + link.href + '"' +
       (link.active ? ' aria-current="page"' : "") + ">" +
       '<span class="site-menu-link-main">' + link.label + "</span>" +
-      '<span aria-hidden="true">→</span>' +
       "</a>"
     );
   }
@@ -60,12 +59,11 @@
     "</nav>" +
     '<div class="site-topbar-actions">' +
     '<a class="site-ask" href="/#ask">' + ICONS.spark + "CJAI" +
-    '<span class="site-kbd">↗</span></a>' +
+    '</a>' +
     '<sound-toggle></sound-toggle>' +
     themeSwitch() +
     '<button class="site-hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteMenu" title="Open menu">' +
     ICONS.menu +
-    '<span class="site-hamburger-label">Menu</span>' +
     "</button>" +
     "</div>" +
     "</div>" +
@@ -77,7 +75,6 @@
     LINKS.map(menuMarkup).join("") +
     '<div class="site-menu-foot">' +
     '<a class="site-ask" href="/#ask" style="width:auto">' + ICONS.spark + "Ask CJAI</a>" +
-    themeSwitch() +
     "</div>" +
     '<div class="site-menu-contact">' +
     "<p>For work, collabs &amp; everything else, reach me at</p>" +
@@ -115,9 +112,7 @@
     menuEl.classList.toggle("is-open", open);
     hamburger.setAttribute("aria-expanded", open ? "true" : "false");
     hamburger.setAttribute("title", open ? "Close menu" : "Open menu");
-    hamburger.innerHTML =
-      (open ? ICONS.close : ICONS.menu) +
-      '<span class="site-hamburger-label">Menu</span>';
+    hamburger.innerHTML = open ? ICONS.close : ICONS.menu;
   }
   if (hamburger) {
     hamburger.addEventListener("click", function () {
@@ -125,6 +120,15 @@
     });
   }
   if (menuEl) {
+    document.addEventListener("pointerdown", function (event) {
+      if (menuEl.classList.contains("is-open") && !event.target.closest("#siteMenu, .site-hamburger")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menuEl.classList.contains("is-open")) {
+        setMenu(false);
+        hamburger.focus();
+      }
+    });
     menuEl.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () { setMenu(false); });
     });

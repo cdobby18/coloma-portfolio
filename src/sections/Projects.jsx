@@ -3,7 +3,6 @@ import { ResolveDemo } from "../demo/ResolveDemo";
 import { SunnyDemo } from "../demo/SunnyDemo";
 import { LiftStudy } from "./LiftStudy";
 import { GitHubCard } from "../components/GitHubCard";
-import { ArrowUpRight } from "../components/primitives";
 import { PROJECTS } from "../content";
 
 const studies = [...PROJECTS].sort((a, b) => a.bookOrder - b.bookOrder);
@@ -75,7 +74,7 @@ function Study({ project }) {
       <div className="study-actions">
         <span>{project.tags.join(" · ")}</span>
         <div className="connections">
-          <a href={project.link}>{project.private ? "Request access" : "Source code"} <ArrowUpRight /></a>
+          <a href={project.link}>{project.private ? "Request access" : "Source code"}</a>
         </div>
       </div>
     </details>

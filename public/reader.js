@@ -7,7 +7,7 @@
     <header class="reader-bar">
       <span class="reader-brand">Carl<span> Joshua</span> Coloma / Blog</span>
       <button type="button" class="reader-copy" aria-live="polite">Copy link</button>
-      <a class="reader-open" target="_blank" rel="noopener noreferrer" aria-label="Open article in new tab" title="Open article in new tab">↗</a>
+      <a class="reader-open" target="_blank" rel="noopener noreferrer" aria-label="Open article in new tab" title="Open article in new tab">New tab</a>
       <button type="button" aria-label="Close post" autofocus>×</button>
       <span class="reader-progress" aria-hidden="true"></span>
     </header>

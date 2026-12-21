@@ -4,7 +4,7 @@ import { buildStyles } from "./styles/portfolioStyles";
 import { ThemeCtx, DARK, LIGHT } from "./theme";
 import { NAV_LINKS, POSTS } from "./content";
 import {
-  Icon, SunIcon, MoonIcon, ArrowUpRight,
+  Icon, SunIcon, MoonIcon,
 } from "./components/primitives";
 import "./styles/cover.css";
 import { Hero } from "./sections/Hero";
@@ -23,7 +23,6 @@ function PostList({ posts }) {
         <span>{summary}</span>
         <small>{date} · {minutes} min read</small>
       </span>
-      <ArrowUpRight size={17} />
     </a>
   ));
 }
@@ -32,11 +31,11 @@ function BlogArchive() {
   return (
     <section id="blog" className="blog-archive">
       <header>
-        <h1>Notes from the Build</h1>
+        <h1>Notes from the build  </h1>
         <p className="intro">Personal notes on learning AI engineering and building my first projects.</p>
       </header>
       <PostList posts={POSTS} />
-      <a className="archive-contact" href="/#contact">Get in touch <ArrowUpRight /></a>
+      <a className="archive-contact" href="/#contact">Get in touch</a>
     </section>
   );
 }
@@ -49,8 +48,8 @@ function HomeSections() {
       <ExperienceSection />
       <section id="blog" className="chapter">
         <div className="chapter-heading">
-          <h2>Notes from the Build</h2>
-          <a href="/blog.html">View all <ArrowUpRight /></a>
+          <h2>Writing</h2>
+          <a href="/blog.html">View all</a>
         </div>
         <PostList posts={POSTS.slice(0, 3)} />
       </section>
@@ -101,6 +100,23 @@ function SectionLinks({ open, onNavigate, archive }) {
 
 export default function Portfolio({ archive = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 917px)");
+    const close = () => setMenuOpen(false);
+    function dismissOutside(event) {
+      if (!event.target.closest("#main-links, .menu-toggle")) close();
+    }
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      desktop.removeEventListener("change", close);
+    };
+  }, [menuOpen]);
+
   const [themeMode, setThemeMode] = useState(() => {
     try {
       const stored = localStorage.getItem("op-theme");
@@ -205,9 +221,9 @@ export default function Portfolio({ archive = false }) {
           <a className="signature" href={archive ? "/" : "#hero"} aria-label="Carl Coloma, home" onClick={closeMenu}>
             <img src="/cjlogo.png" alt="" />
           </a>
-          <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-links"
+          <button type="button" className="menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="main-links"
             onClick={() => setMenuOpen(open => !open)}>
-            {menuOpen ? "Close" : "Menu"}
+            <Icon size={24}><path d={menuOpen ? "M5 5l14 14M19 5L5 19" : "M4 7h16M4 12h16M4 17h16"} /></Icon>
           </button>
           <SectionLinks archive={archive} open={menuOpen} onNavigate={closeMenu} />
           <button className="ask" type="button" aria-haspopup="dialog" aria-controls="chat-dialog" onClick={focusAI}>
@@ -234,8 +250,8 @@ export default function Portfolio({ archive = false }) {
           {archive ? (
             <nav aria-label="Elsewhere">
               <a href="/">Portfolio</a>
-              <a href="https://github.com/cdobby18" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://linkedin.com/in/carl-joshua-coloma" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://github.com/cdobby18" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://linkedin.com/in/carl-joshua-coloma" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </nav>
           ) : <a href="#hero">Back to top ↑</a>}
         </footer>

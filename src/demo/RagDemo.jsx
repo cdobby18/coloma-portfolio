@@ -523,7 +523,7 @@ function RelatedLink({ match, onClose }) {
           target.click();
         }
       }}>
-      {label} <ArrowUpRight />
+      {label}
     </a>
   );
 }

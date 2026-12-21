@@ -7,7 +7,7 @@
 .credentials li { border-bottom: 1px solid var(--border); }
 .credential {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 16px;
+  grid-template-columns: 48px minmax(0, 1fr);
   gap: 16px;
   align-items: center;
   height: 100%;
@@ -34,15 +34,10 @@
 }
 .credential-info > span { color: var(--text-2); font-size: 14px; }
 .credential-info small { font: 12px var(--mono); }
-.credential > svg { color: var(--muted); transition: transform 180ms ease, color 180ms ease; }
 .home .credential:hover { text-decoration: none; }
-.credential:is(:hover, :focus-visible) strong,
-.credential:is(:hover, :focus-visible) > svg { color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) {
-  .credential:is(:hover, :focus-visible) > svg { transform: translate(2px, -2px); }
-}
+.credential:is(:hover, :focus-visible) strong { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 780px) {
   .credentials { grid-template-columns: minmax(0, 1fr); }
-  .credential { grid-template-columns: 44px minmax(0, 1fr) 16px; gap: 12px; padding-block: 18px; }
+  .credential { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding-block: 18px; }
   .credential-info strong { font-size: 16px; }
 }

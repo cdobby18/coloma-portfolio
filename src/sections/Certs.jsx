@@ -1,5 +1,4 @@
 import { siAnthropic, siUdemy } from "simple-icons";
-import { ArrowUpRight } from "../components/primitives";
 import { CERTIFICATIONS } from "../content";
 import "../styles/certifications.css";
 
@@ -36,7 +35,6 @@ export function CertificationsSection() {
                 <strong>{name}</strong>
                 <span>{issuer}{date && <small> · {date}</small>}</span>
               </span>
-              <ArrowUpRight size={16} />
             </a>
           </li>
         ))}

@@ -72,7 +72,7 @@ export const EXPERIENCE = [
     points: [
       "Built real-time YOLOv8 object detection pipelines with OpenCV, achieving production-ready inference speeds on GPU hardware.",
       "Trained XGBoost classification models on time-series datasets using scikit-learn; deployed predictions to cut manual review overhead.",
-      { text: "Automated model retraining and evaluation workflows, reducing iteration cycles ", outcome: "from days to hours" },
+      "Automated model retraining and evaluation workflows, reducing iteration cycles from days to hours.",
     ],
   },
 ];

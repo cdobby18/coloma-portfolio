@@ -12,9 +12,9 @@ html[data-theme="dark"] {
   --text: #f4f4f5;
   --text-2: #a1a1aa;
   --muted: #71717a;
-  --accent: #e5484d;
-  --accent-soft: rgba(229, 72, 77, 0.10);
-  --accent-border: rgba(229, 72, 77, 0.30);
+  --accent: #b22222;
+  --accent-soft: rgba(178, 34, 34, 0.10);
+  --accent-border: rgba(178, 34, 34, 0.30);
   --violet: #a78bfa;
   --violet-soft: rgba(167, 139, 250, 0.10);
   --violet-border: rgba(167, 139, 250, 0.28);
@@ -32,9 +32,9 @@ html[data-theme="light"] {
   --text: #09090b;
   --text-2: #52525b;
   --muted: #71717a;
-  --accent: #d92d2d;
-  --accent-soft: rgba(217, 45, 45, 0.06);
-  --accent-border: rgba(217, 45, 45, 0.24);
+  --accent: #b22222;
+  --accent-soft: rgba(178, 34, 34, 0.06);
+  --accent-border: rgba(178, 34, 34, 0.24);
   --violet: #7c3aed;
   --violet-soft: rgba(124, 58, 237, 0.07);
   --violet-border: rgba(124, 58, 237, 0.24);
@@ -55,14 +55,14 @@ html[data-theme="dark"].theme-resolve {
   --accent-border: rgba(78, 201, 160, 0.28);
 }
 html.theme-powerlift {
-  --accent: #b83a35;
-  --accent-soft: rgba(184, 58, 53, 0.07);
-  --accent-border: rgba(184, 58, 53, 0.26);
+  --accent: #b22222;
+  --accent-soft: rgba(178, 34, 34, 0.07);
+  --accent-border: rgba(178, 34, 34, 0.26);
 }
 html[data-theme="dark"].theme-powerlift {
-  --accent: #f0736e;
-  --accent-soft: rgba(240, 115, 110, 0.10);
-  --accent-border: rgba(240, 115, 110, 0.28);
+  --accent: #b22222;
+  --accent-soft: rgba(178, 34, 34, 0.10);
+  --accent-border: rgba(178, 34, 34, 0.28);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -992,8 +992,8 @@ main { padding: 60px 0 96px; }
   .diagram, .decision, .constraint, .proof-col, .summary { break-inside: avoid; }
 }
 
-html[data-theme="light"]:root { --bg: #f5f2eb; --surface: #faf8f3; --text: #292822; --accent: #a0292b; }
-html[data-theme="dark"]:root { --accent: #eb8884; }
+html[data-theme="light"]:root { --bg: #f5f2eb; --surface: #faf8f3; --text: #292822; --accent: #b22222; }
+html[data-theme="dark"]:root { --accent: #b22222; }
 html[data-theme]:root { --accent-soft: var(--chip-bg); --accent-border: var(--border-strong); --violet: var(--accent); --violet-soft: var(--chip-bg); --violet-border: var(--border); }
 .cs-title-name, .cs-section h2 { color: var(--accent); }
 .cs-title-name { font: 600 clamp(42px, 7vw, 72px)/1.12 var(--site-sans); letter-spacing: -.025em; }

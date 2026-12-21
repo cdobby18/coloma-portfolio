@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useColors } from "../theme";
 import { GH_START } from "../content";
-import { ArrowUpRight, ClockIcon, GitHubIcon, timeAgo } from "./primitives";
+import { ClockIcon, GitHubIcon, timeAgo } from "./primitives";
 
 const monthLabel = (iso) =>
   new Date(iso + "T00:00:00").toLocaleString("en-US", { month: "short", year: "numeric" });
@@ -11,25 +11,34 @@ export function GitHubCard() {
   const [data, setData] = useState(null);
   const [contributions, setContributions] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [graphLoading, setGraphLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
+    const user = "cdobby18";
+    async function loadGraph() {
+      try {
+        const response = await fetch(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`);
+        if (response.ok) {
+          const result = await response.json();
+          if (alive && Array.isArray(result.contributions)) setContributions(result);
+        }
+      } catch {
+        // Keep repository activity available when the calendar is offline.
+      } finally {
+        if (alive) setGraphLoading(false);
+      }
+    }
+
     async function load() {
       try {
-        const user = "cdobby18";
-        const [reposRes, eventsRes, contribRes] = await Promise.all([
+        const [reposRes, eventsRes] = await Promise.all([
           fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=12`),
-          fetch(`https://api.github.com/users/${user}/events/public?per_page=100`),
-          fetch(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`),
+          fetch(`https://api.github.com/users/${user}/events/public?per_page=100`).catch(() => null),
         ]);
         if (!reposRes.ok) throw new Error("repos fetch failed");
         const repos = await reposRes.json();
-        const events = eventsRes.ok ? await eventsRes.json() : [];
-        if (contribRes.ok) {
-          const cj = await contribRes.json();
-          if (alive) setContributions(cj);
-        }
+        const events = eventsRes?.ok ? await eventsRes.json() : [];
         const pushedEvents = Array.isArray(events) ? events.filter((e) => e.type === "PushEvent") : [];
         const lastPush = repos.length ? repos[0].pushed_at : null;
         const topRepos = repos
@@ -82,11 +91,12 @@ export function GitHubCard() {
         }
         if (alive) setData({ lastPush, latestCommit, repos: topRepos });
       } catch {
-        if (alive) setError("Couldn't load GitHub activity right now.");
+        if (alive) setData(null);
       } finally {
         if (alive) setLoading(false);
       }
     }
+    loadGraph();
     load();
     return () => { alive = false; };
   }, []);
@@ -111,9 +121,14 @@ export function GitHubCard() {
     weeks.push(current);
   }
 
+  const graph = useRef(null);
+  useEffect(() => {
+    if (graph.current) graph.current.scrollLeft = graph.current.scrollWidth;
+  }, [contributions]);
+
   const palette = COLORS.isDark
-    ? ["#1c1c1f", "#40423d", "#686c61", "#a0a396", "#dbdcca"]
-    : ["#ebedf0", "#d6d9d2", "#a1a79d", "#687266", "#343c32"];
+    ? ["#29292c", "#692426", "#b22222", "#e46262", "#ffaaaa"]
+    : ["#ecebed", "#f6d4d4", "#e99595", "#d45151", "#b22222"];
 
   const rangeLabel = days.length
     ? `${monthLabel(days[0].date)} – ${monthLabel(days[days.length - 1].date)}`
@@ -123,27 +138,26 @@ export function GitHubCard() {
     <div className="gh-card">
       <div className="gh-main">
         <div className="gh-head">
-          <div>
-            <span className="mono-label">@cdobby18</span>
-            <p className="gh-total">
-              {contributions ? (
-                <>
-                  <strong>{total.toLocaleString()}</strong>
-                  <span>contribution{total === 1 ? "" : "s"} since March 2026</span>
-                </>
-              ) : loading ? "Loading contributions…" : "Contribution activity"}
-            </p>
-          </div>
-          <a className="text-link" href="https://github.com/cdobby18" target="_blank" rel="noopener noreferrer">
-            Follow on GitHub <ArrowUpRight size={13} />
+          <a href="https://github.com/cdobby18" target="_blank" rel="noopener noreferrer">
+            <GitHubIcon size={20} /> @cdobby18
           </a>
+          <span>{rangeLabel}</span>
         </div>
 
         {weeks.length > 0 ? (
           <>
-            <div className="gh-graph">
+            <dl className="gh-stats">
+              <div><dt>Contributions</dt><dd>{total.toLocaleString()}</dd></div>
+              <div><dt>Active days</dt><dd>{activeDays}</dd></div>
+              <div><dt>Best day</dt><dd>{bestDay}</dd></div>
+            </dl>
+            <div className="gh-graph" ref={graph} tabIndex={0} role="region" aria-label="Daily GitHub contributions by week">
               {weeks.map((week, wi) => (
                 <div className="gh-week" key={wi}>
+                  <span className="gh-month">
+                    {wi < weeks.length - 2 && week[0] && Number(week[0].date.slice(-2)) <= 7
+                      ? monthLabel(week[0].date).slice(0, 3) : ""}
+                  </span>
                   {week.map((day, di) => {
                     if (!day) return <span className="gh-cell" key={di} style={{ background: "transparent" }} />;
                     const level = Math.min(4, Math.max(0, day.level || 0));
@@ -160,7 +174,6 @@ export function GitHubCard() {
               ))}
             </div>
             <div className="gh-legend">
-              <span className="gh-range">{rangeLabel}</span>
               <span className="gh-scale">
                 <span>Less</span>
                 {palette.map((color) => (
@@ -169,19 +182,11 @@ export function GitHubCard() {
                 <span>More</span>
               </span>
             </div>
-            <div className="gh-stats">
-              <div className="gh-stat">
-                <span className="gh-stat-num">{activeDays}</span>
-                <span className="gh-stat-label">active days</span>
-              </div>
-              <div className="gh-stat">
-                <span className="gh-stat-num">{bestDay}</span>
-                <span className="gh-stat-label">best day</span>
-              </div>
-            </div>
           </>
         ) : (
-          !loading && <p className="muted-note">{error || "Contribution graph unavailable right now."}</p>
+          <p className="muted-note" role="status">
+            {graphLoading ? "Loading contributions…" : "Contribution graph unavailable right now."}
+          </p>
         )}
       </div>
 
@@ -196,7 +201,6 @@ export function GitHubCard() {
                   {repo.language && <span>{repo.language}</span>}
                   {repo.stars > 0 && <span>★ {repo.stars}</span>}
                 </span>
-                <ArrowUpRight size={12} />
               </a>
             ))
           ) : (
@@ -205,6 +209,7 @@ export function GitHubCard() {
         </div>
 
         <div className="gh-foot">
+          <span className="gh-repos-label">Latest commit</span>
           <div className="commit-card">
             {data?.latestCommit ? (
               <>
@@ -218,11 +223,11 @@ export function GitHubCard() {
                 <p className="commit-msg">{data.latestCommit.message}</p>
               </>
             ) : (
-              <p className="muted-note">{loading ? "Loading latest activity…" : "No recent public commits."}</p>
+              <p className="muted-note">{loading ? "Loading latest activity…" : data ? "No recent public commits." : "Latest commit unavailable."}</p>
             )}
           </div>
           <div className="gh-meta">
-            <span><ClockIcon size={12} /> Last push {timeAgo(data?.lastPush)}</span>
+            {data?.lastPush && <span><ClockIcon size={12} /> Last push {timeAgo(data.lastPush)}</span>}
             <a href="https://github.com/cdobby18?tab=repositories" target="_blank" rel="noopener noreferrer">
               <GitHubIcon size={12} /> All repositories
             </a>

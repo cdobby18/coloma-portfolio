@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Icon } from "../components/primitives";
+import { Icon } from "../components/primitives";
 import { EXPERIENCE } from "../content";
 import "../styles/experience.css";
 
@@ -35,7 +35,6 @@ function Education() {
             <path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 3v5m-4 1h8" />
           </Icon>
           <span>Overall Best Thesis — Powerlift</span>
-          <ArrowUpRight />
         </a>
       </div>
     </section>

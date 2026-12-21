@@ -1,7 +1,18 @@
 @media (prefers-reduced-motion: no-preference) {
-  #root:not(:empty), body > main, body > .site-nav, body > .site-topbar {
-    animation: page-arrival 1.2s ease-out;
+  .masthead, body > .site-nav, body > .site-topbar,
+  #main > *, .endnote {
+    animation: page-arrival 2s ease-out backwards;
   }
+
+  #main > * { animation-delay: 1.7s; }
+  #main > :first-child { animation-delay: 200ms; }
+  #main > :nth-child(2) { animation-delay: 450ms; }
+  #main > :nth-child(3) { animation-delay: 700ms; }
+  #main > :nth-child(4) { animation-delay: 950ms; }
+  #main > :nth-child(5) { animation-delay: 1.2s; }
+  #main > :nth-child(6) { animation-delay: 1.45s; }
+  .endnote { animation-delay: 1.95s; }
+
   @keyframes page-arrival {
     from { opacity: 0; }
     to { opacity: 1; }

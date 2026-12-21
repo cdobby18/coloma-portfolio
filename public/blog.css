@@ -11,9 +11,9 @@ html[data-theme="dark"] {
   --text: #f4f4f5;
   --text-2: #a1a1aa;
   --muted: #71717a;
-  --accent: #eb8884;
-  --accent-soft: rgba(229,72,77,0.10);
-  --accent-border: rgba(229,72,77,0.30);
+  --accent: #b22222;
+  --accent-soft: rgba(178,34,34,0.10);
+  --accent-border: rgba(178,34,34,0.30);
   --nav-bg: rgba(10,10,11,0.82);
   --chip-bg: rgba(255,255,255,0.04);
   --chip-border: rgba(255,255,255,0.12);
@@ -27,9 +27,9 @@ html[data-theme="light"] {
   --text: #09090b;
   --text-2: #52525b;
   --muted: #71717a;
-  --accent: #a0292b;
-  --accent-soft: rgba(217,45,45,0.06);
-  --accent-border: rgba(217,45,45,0.24);
+  --accent: #b22222;
+  --accent-soft: rgba(178,34,34,0.06);
+  --accent-border: rgba(178,34,34,0.24);
   --nav-bg: rgba(252,252,252,0.85);
   --chip-bg: #f4f4f5;
   --chip-border: rgba(9,9,11,0.12);

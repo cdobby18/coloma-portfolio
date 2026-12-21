@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { ArrowUpRight, PinIcon, GitHubIcon, LinkedInIcon, MailIcon, FileDown, useManilaTime } from "../components/primitives";
+import { PinIcon, GitHubIcon, LinkedInIcon, MailIcon, FileDown, useManilaTime } from "../components/primitives";
 import { HOW_I_WORK, EMAIL } from "../content";
 
 export function Hero() {
@@ -21,7 +21,7 @@ export function Hero() {
         <a href="https://linkedin.com/in/carl-joshua-coloma"><LinkedInIcon /><span>LinkedIn</span></a>
         <a href={`mailto:${EMAIL}`}><MailIcon /><span>Email</span></a>
         <a href="/cv-coloma.pdf" download="Carl-Coloma-Resume.pdf"><FileDown />Résumé</a>
-        <button id="workflow" type="button" aria-haspopup="dialog" onClick={() => workflow.current.showModal()}>How I work <ArrowUpRight /></button>
+        <button id="workflow" type="button" aria-haspopup="dialog" onClick={() => workflow.current.showModal()}>How I work</button>
       </div>
       <dialog
         ref={workflow}

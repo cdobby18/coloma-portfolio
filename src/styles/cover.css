@@ -12,12 +12,79 @@
 }
 .chat-dialog::backdrop, .workflow-dialog::backdrop { background: rgb(8 8 9 / 72%); backdrop-filter: blur(4px); }
 html:has(.chat-dialog[open], .workflow-dialog[open]) { overflow: hidden; }
-.workflow-dialog .gh-how { margin: 0; }
-.workflow-dialog .gh-how-head, .workflow-head { width: 100%; }
-.workflow-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.workflow-head h2 { font: 600 22px/1.2 var(--display); }
-.workflow-head button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); font-size: 22px; cursor: pointer; }
-.workflow-dialog .gh-how-list { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+
+.workflow-dialog {
+  --inset: clamp(18px, 4vw, 32px);
+  --step-color: var(--accent);
+  border: 1px solid var(--border);
+}
+[data-theme="dark"] .workflow-dialog { --step-color: #ff9189; }
+.workflow-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--inset);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.workflow-head h2 {
+  font: 600 clamp(23px, 4vw, 28px)/1.2 var(--display);
+  letter-spacing: -.035em;
+}
+.workflow-head button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.workflow-head button:hover { background: var(--accent-soft); color: var(--step-color); }
+.workflow-dialog p { color: var(--text-2); line-height: 1.55; text-wrap: pretty; }
+.workflow-intro { margin: 20px var(--inset) 26px; font-size: 16px; }
+.workflow-steps {
+  padding: 0 var(--inset) var(--inset);
+  list-style: none;
+  --marker: 36px;
+}
+.workflow-steps li {
+  display: grid;
+  grid-template-columns: var(--marker) 1fr;
+  gap: 16px;
+  position: relative;
+}
+.workflow-steps li:not(:last-child) { padding-bottom: 22px; }
+.workflow-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: var(--marker) auto 0 calc(var(--marker) / 2);
+  border-left: 1px solid var(--accent-border);
+}
+.workflow-steps span {
+  display: grid;
+  place-items: center;
+  height: var(--marker);
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--step-color);
+  font: 600 13px var(--mono);
+}
+.workflow-steps h3 { margin: 4px 0; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.workflow-steps p { font-size: 15px; }
+@media (max-width: 520px) {
+  .workflow-head { padding-block: 10px; }
+  .workflow-steps { --marker: 30px; }
+  .workflow-steps li { gap: 12px; }
+  .workflow-steps h3 { margin-top: 1px; }
+  .workflow-intro { font-size: 15px; margin-block: 16px 22px; }
+}
 
 .column {
   width: min(864px, 100% - 64px);

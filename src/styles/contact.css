@@ -1,11 +1,37 @@
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-  gap: clamp(36px, 6vw, 72px);
+  gap: clamp(28px, 4vw, 48px);
   margin-top: 36px;
 }
-.contact-details > p:first-child {
-  font-size: 17px;
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  padding-block: 16px;
+}
+#contact { --contact-highlight: var(--accent); }
+[data-theme="dark"] #contact { --contact-highlight: #ff9189; }
+.contact-availability {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(18px, 2.3vw, 21px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  margin-bottom: 12px;
+}
+.contact-availability::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #269363;
+  box-shadow: 0 0 0 4px #26936320;
+  margin-left: 4px;
+}
+.contact-availability + p {
+  font-size: 16px;
   line-height: 1.65;
   color: var(--text-2);
   text-wrap: pretty;
@@ -14,7 +40,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 22px;
+  color: var(--contact-highlight);
   font-size: clamp(15px, 1.9vw, 18px);
   font-weight: 500;
   letter-spacing: -.01em;
@@ -26,7 +53,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  color: var(--accent);
+  color: var(--contact-highlight);
   background: none;
   border: 0;
   border-radius: 8px;
@@ -34,10 +61,10 @@
   transition: background-color 180ms ease;
 }
 .contact-address button:hover { background: var(--accent-soft); }
-.copy-result { min-height: 26px; font-size: 13px; color: var(--accent); }
-.contact-details .connections { gap: 14px 20px; }
+.copy-result { min-height: 14px; font-size: 13px; color: var(--contact-highlight); }
+.contact-details .connections { gap: 4px 16px; padding-top: 16px; border-top: 1px solid var(--border); }
 .contact-shore {
-  margin-top: 44px;
+  margin-top: auto;
   height: 140px;
   background: url("/grand-line.webp") left center / auto 100% no-repeat;
   mask-image: linear-gradient(to right, black 48%, transparent);
@@ -46,6 +73,13 @@
 [data-theme="dark"] .contact-shore {
   filter: invert(1) hue-rotate(180deg);
   mix-blend-mode: screen;
+}
+.contact-form {
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 4%);
 }
 .contact-form fieldset, .contact-pair {
   display: grid;
@@ -75,23 +109,23 @@
 .contact-form textarea { resize: vertical; min-height: 120px; }
 .contact-form textarea::placeholder { color: var(--muted); font-size: 14px; }
 .contact-form :is(input, textarea):focus {
-  border-color: var(--accent);
+  border-color: var(--contact-highlight);
   outline: 2px solid transparent;
   box-shadow: 0 0 0 3px var(--accent-soft);
   outline-offset: 0;
 }
-.contact-form [aria-invalid="true"] { border-color: var(--accent); }
-.contact-form fieldset p { margin-top: 6px; font-size: 13px; color: var(--accent); }
+.contact-form [aria-invalid="true"] { border-color: var(--contact-highlight); }
+.contact-form fieldset p { margin-top: 6px; font-size: 13px; color: var(--contact-highlight); }
 .contact-form button {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  justify-self: start;
+  justify-self: stretch;
   background: var(--accent);
   border: 0;
   border-radius: 8px;
-  color: var(--bg);
+  color: white;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -103,12 +137,11 @@
 .contact-form button:disabled { opacity: .6; cursor: wait; }
 .contact-form .hp-field { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0; }
 .send-result p { margin-top: 16px; font-size: 14px; overflow-wrap: anywhere; }
-.send-result a { color: var(--accent); }
+.send-result a { color: var(--contact-highlight); }
 @media (max-width: 760px) {
   .contact-layout { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
-  .contact-details > p:first-child { font-size: 16px; }
+  .contact-details { padding-block: 0; }
   .contact-shore { display: none; }
-  .contact-form button { justify-self: stretch; }
 }
 @media (max-width: 490px) {
   .contact-pair { grid-template-columns: minmax(0, 1fr); }

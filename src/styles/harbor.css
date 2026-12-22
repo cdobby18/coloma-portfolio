@@ -1,0 +1,20 @@
+.harbor {
+  display: block;
+  width: min(100%, clamp(112px, 15vw, 140px));
+  margin-top: 4px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 16%, black 84%, transparent);
+}
+.harbor .ship { transform-origin: 96px 52px; }
+@media (prefers-reduced-motion: no-preference) {
+  .harbor .ship { animation: ship-bob 3.6s ease-in-out infinite; }
+  .harbor .surf { animation: tide 3.6s linear infinite; }
+  .harbor .swell { animation: tide 5s linear infinite reverse; }
+}
+@keyframes ship-bob {
+  0%, 100% { transform: translateY(1px) rotate(3deg); }
+  50% { transform: translateY(-2px) rotate(-3deg); }
+}
+@keyframes tide {
+  to { transform: translateX(-24px); }
+}

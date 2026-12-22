@@ -112,68 +112,6 @@ export const buildStyles = (theme) => `
           cursor: pointer;
         }
         .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-        /* how i work — horizontal band */
-        .gh-how {
-          margin-top: 20px;
-          padding: 22px 24px 24px;
-          border: 1px solid var(--border);
-          border-radius: 16px;
-          background: var(--surface);
-        }
-        .gh-how-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-        .gh-how-lede { max-width: 64ch; font-size: 15px; line-height: 1.6; color: var(--muted); }
-        .gh-how-list {
-          list-style: none;
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 18px;
-          margin-top: 26px;
-        }
-        .gh-how-list li {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          gap: 7px;
-          padding-top: 18px;
-          border-top: 1px solid var(--border);
-        }
-        .gh-how-num {
-          position: absolute;
-          top: -11px;
-          left: 0;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 22px;
-          height: 22px;
-          border: 1px solid var(--border);
-          border-radius: 6px;
-          background: var(--surface);
-          font-family: var(--mono);
-          font-size: 11px;
-          color: var(--muted);
-        }
-        .gh-how-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-        .gh-how-title { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--text); }
-        .gh-how-body { font-size: 14px; line-height: 1.6; color: var(--muted); }
-        .gh-how-foot {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-          flex-wrap: wrap;
-          margin-top: 24px;
-          padding-top: 14px;
-          border-top: 1px solid var(--border);
-        }
-        .gh-how-loop {
-          font-family: var(--mono);
-          font-size: 10.5px;
-          line-height: 1.6;
-          letter-spacing: 0.02em;
-          color: var(--muted);
-        }
-
         /* github */
         .gh-card {
           margin: 16px 0 24px;

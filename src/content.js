@@ -161,10 +161,10 @@ export const CERTIFICATIONS = [
 ];
 
 export const HOW_I_WORK = [
-  ["01", "Plan", "Define the problem, constraints, acceptance criteria, and risks. Choose direct execution for a small change or plan mode for a larger one."],
-  ["02", "Build", "Implement in small, reviewable increments with AI, while reading the code and owning the design decisions."],
-  ["03", "Verify", "Require meaningful tests, run the full toolchain, and review the diff locally and in a pull request."],
-  ["04", "Iterate", "Bring in a fresh-context AI reviewer, send valid comments back, re-test, re-review, and merge only when every check passes."],
+  ["01", "Plan", "I define the problem, constraints, risks, and what success looks like. For larger changes, I write a plan first."],
+  ["02", "Build", "I work with AI in small, reviewable steps. I read the generated code and make the design decisions."],
+  ["03", "Verify", "I test the behavior, run the full set of checks, and review the changes locally and in the pull request."],
+  ["04", "Iterate", "I ask AI to review the changes in a fresh session. I check its feedback, fix issues, and repeat the tests and review before merging."],
 ];
 
 export const IDE_FILE = "refund-guard.js";

@@ -65,6 +65,11 @@
     }
   });
 
+  // Each theme switch replaces the SVG. Only animate icons after user input.
+  document.addEventListener("click", event => {
+    event.target.closest(".appearance, .site-theme-opt, .theme-toggle")?.classList.add("theme-animated");
+  }, true);
+
   const controls = "a[href], button:enabled, summary, select:enabled, input[type=range]:enabled";
   document.addEventListener("click", event => {
     if (event.target.closest(controls) && !event.target.closest("sound-toggle")) play();

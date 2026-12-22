@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { PinIcon, GitHubIcon, LinkedInIcon, MailIcon, FileDown, useManilaTime } from "../components/primitives";
+import { Harbor } from "../components/Harbor";
 import { HOW_I_WORK, EMAIL } from "../content";
 
 export function Hero() {
@@ -13,6 +14,7 @@ export function Hero() {
           <h1>Carl Joshua Coloma</h1>
           <p>AI &amp; Automation Engineer</p>
           <div className="location"><PinIcon size={14} />Manila, PH <span>{time}</span></div>
+          <Harbor />
         </div>
       </div>
       <p className="intro">I’m an AI engineer who follows an AIDLC workflow. I like starting with a rough idea, building something people can try, and learning from what they do with it. I’m open to AI engineering roles.</p>
@@ -21,7 +23,7 @@ export function Hero() {
         <a href="https://linkedin.com/in/carl-joshua-coloma"><LinkedInIcon /><span>LinkedIn</span></a>
         <a href={`mailto:${EMAIL}`}><MailIcon /><span>Email</span></a>
         <a href="/cv-coloma.pdf" download="Carl-Coloma-Resume.pdf"><FileDown />Résumé</a>
-        <button id="workflow" type="button" aria-haspopup="dialog" onClick={() => workflow.current.showModal()}>How I work</button>
+        <button id="workflow" type="button" aria-haspopup="dialog" onClick={() => { workflow.current.showModal(); workflow.current.scrollTop = 0; }}>How I work</button>
       </div>
       <dialog
         ref={workflow}
@@ -32,29 +34,28 @@ export function Hero() {
           if (event.target === event.currentTarget) workflow.current.close();
         }}
       >
-        <div className="gh-how">
-          <div className="gh-how-head">
-            <header className="workflow-head">
-              <h2 id="workflow-title">My AIDLC workflow</h2>
-              <button type="button" aria-label="Close workflow" onClick={() => workflow.current.close()}>×</button>
-            </header>
-            <p className="gh-how-lede">AIDLC stands for AI-assisted development lifecycle. I use AI to help plan, implement, and test changes. I review the code and verify the result before shipping.</p>
-          </div>
-          <ol className="gh-how-list">
-            {HOW_I_WORK.map(([n, title, body]) => (
-              <li key={n}>
-                <span className="gh-how-num">{n}</span>
-                <span className="gh-how-text">
-                  <span className="gh-how-title">{title}</span>
-                  <span className="gh-how-body">{body}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <div className="gh-how-foot">
-            <span className="gh-how-loop">plan → build → test → inspect → review → revise → verify</span>
-          </div>
-        </div>
+        <header className="workflow-head">
+          <h2 id="workflow-title">How I work</h2>
+          <button type="button" aria-label="Close workflow" onClick={() => workflow.current.close()}>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M4 4l10 10M14 4 4 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
+        </header>
+        <p className="workflow-intro">
+          I use an AI-assisted development lifecycle (AIDLC). AI helps me plan, build, and test. I review the code and decide what ships.
+        </p>
+        <ol className="workflow-steps">
+          {HOW_I_WORK.map(([number, title, body]) => (
+            <li key={number}>
+              <span aria-hidden="true">{number}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </dialog>
     </section>
   );

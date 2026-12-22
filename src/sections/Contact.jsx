@@ -24,7 +24,8 @@ function ContactDetails() {
 
   return (
     <div className="contact-details">
-      <p>I’m open to AI engineering roles. If you’re hiring or have a question about one of my projects, I’d love to hear from you.</p>
+      <p className="contact-availability">Open to AI engineering roles</p>
+      <p>Hiring or curious about one of my projects? I’d love to hear from you.</p>
       <div className="contact-address">
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         <button type="button" onClick={copyEmail} aria-label="Copy email address">

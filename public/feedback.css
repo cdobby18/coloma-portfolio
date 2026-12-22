@@ -13,6 +13,27 @@
   #main > :nth-child(6) { animation-delay: 1.45s; }
   .endnote { animation-delay: 1.95s; }
 
+  .theme-animated svg {
+    --turn: 90deg;
+    --glow: #6474dd;
+    transform-origin: center;
+    animation: theme-icon 460ms ease-out;
+  }
+  [data-theme="dark"] .theme-animated svg {
+    --turn: -115deg;
+    --glow: #ffc457;
+  }
+  @keyframes theme-icon {
+    from { opacity: 0; transform: rotate(var(--turn)) scale(.35); }
+    55% {
+      opacity: 1;
+      color: var(--glow);
+      filter: drop-shadow(0 0 4px var(--glow));
+      transform: rotate(calc(var(--turn) * -.08)) scale(1.18);
+    }
+    to { transform: rotate(0) scale(1); }
+  }
+
   @keyframes page-arrival {
     from { opacity: 0; }
     to { opacity: 1; }

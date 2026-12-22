@@ -1,3 +1,4 @@
+import { MiniWorkshop } from "../components/MiniWorkshop";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight, CheckIcon, ClockIcon, CopyIcon, FileDown,
@@ -41,7 +42,7 @@ function ContactDetails() {
         <a href="https://github.com/cdobby18"><GitHubIcon />GitHub</a>
         <a href="/cv-coloma.pdf" download="Carl-Coloma-Resume.pdf"><FileDown />Résumé</a>
       </div>
-      <div className="contact-shore" aria-hidden="true" />
+      <MiniWorkshop />
     </div>
   );
 }

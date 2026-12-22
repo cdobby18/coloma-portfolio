@@ -63,17 +63,6 @@
 .contact-address button:hover { background: var(--accent-soft); }
 .copy-result { min-height: 14px; font-size: 13px; color: var(--contact-highlight); }
 .contact-details .connections { gap: 4px 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-.contact-shore {
-  margin-top: auto;
-  height: 140px;
-  background: url("/grand-line.webp") left center / auto 100% no-repeat;
-  mask-image: linear-gradient(to right, black 48%, transparent);
-  mix-blend-mode: multiply;
-}
-[data-theme="dark"] .contact-shore {
-  filter: invert(1) hue-rotate(180deg);
-  mix-blend-mode: screen;
-}
 .contact-form {
   padding: clamp(18px, 3vw, 28px);
   background: var(--surface);
@@ -141,7 +130,6 @@
 @media (max-width: 760px) {
   .contact-layout { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .contact-details { padding-block: 0; }
-  .contact-shore { display: none; }
 }
 @media (max-width: 490px) {
   .contact-pair { grid-template-columns: minmax(0, 1fr); }

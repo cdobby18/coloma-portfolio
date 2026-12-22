@@ -30,7 +30,7 @@
   font-size: 13px;
   color: var(--text-2);
 }
-.ai-header h2 { font-size: 22px; letter-spacing: -.02em; color: var(--accent); }
+.ai-header h2 { display: flex; align-items: center; gap: 6px; font-size: 22px; letter-spacing: -.02em; color: var(--accent); }
 .ai-header span { border-left: 1px solid var(--border-strong); padding-left: 12px; }
 .ai-new { margin-left: auto; min-height: 44px; }
 .ai-close { display: grid; place-items: center; width: 44px; height: 44px; }
@@ -131,4 +131,8 @@
   .ai-intro p { font-size: 13px; line-height: 1.5; }
   .ai-starters { margin-top: 16px; }
   .ai-form { margin-block: 8px 16px; }
+}
+@media (max-width: 375px) {
+  .ai-header { gap: 6px; padding-left: 12px; }
+  .ai-header span { font-size: 11px; padding-left: 6px; }
 }

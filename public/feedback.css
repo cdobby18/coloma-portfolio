@@ -13,25 +13,40 @@
   #main > :nth-child(6) { animation-delay: 1.45s; }
   .endnote { animation-delay: 1.95s; }
 
-  .theme-animated svg {
-    --turn: 90deg;
-    --glow: #6474dd;
-    transform-origin: center;
-    animation: theme-icon 460ms ease-out;
+  button[data-weather] { position: relative; }
+  button[data-weather]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    opacity: 0;
+    background-size: contain;
   }
-  [data-theme="dark"] .theme-animated svg {
-    --turn: -115deg;
-    --glow: #ffc457;
+  [data-weather="storm"]::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath stroke='%23dddfea' d='M6 16a5 5 0 0 1 0-10 7 7 0 0 1 13 3 4 4 0 0 1-1 8'/%3E%3Cpath stroke='%23ffd36a' d='m13 11-4 5h6l-4 6'/%3E%3C/svg%3E");
+    animation: storm 500ms ease-out;
   }
-  @keyframes theme-icon {
-    from { opacity: 0; transform: rotate(var(--turn)) scale(.35); }
-    55% {
-      opacity: 1;
-      color: var(--glow);
-      filter: drop-shadow(0 0 4px var(--glow));
-      transform: rotate(calc(var(--turn) * -.08)) scale(1.18);
-    }
-    to { transform: rotate(0) scale(1); }
+  [data-weather="sun"]::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c47912' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cpath d='M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2'/%3E%3C/svg%3E");
+    animation: sunshine 500ms ease-out;
+  }
+  button[data-weather] svg { animation: reveal-theme 550ms ease-out; }
+  @keyframes reveal-theme {
+    0%, 70% { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes storm {
+    from { opacity: 0; transform: translateY(-2px); }
+    20%, 70% { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; }
+  }
+  @keyframes sunshine {
+    from { opacity: 0; transform: rotate(-30deg); }
+    20%, 70% { opacity: 1; }
+    to { opacity: 0; transform: rotate(0); }
   }
 
   @keyframes page-arrival {

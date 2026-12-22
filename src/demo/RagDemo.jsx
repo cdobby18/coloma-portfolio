@@ -631,7 +631,7 @@ export default function RagDemo({ onClose }) {
   return (
     <div className="ai-card">
       <header className="ai-header">
-        <h2>CJAI</h2>
+        <h2><img src="/cjai-chopper.svg" alt="" width="44" height="44" />CJAI</h2>
         <span>Portfolio assistant</span>
         {messages.length > 0 && (
           <button type="button" onClick={reset} disabled={phase !== "idle"} className="ai-new">

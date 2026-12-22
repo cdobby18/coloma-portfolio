@@ -1,3 +1,4 @@
+import { StretchToTop } from "./components/StretchToTop";
 import RagDemo from "./demo/RagDemo";
 import { useState, useEffect, useRef } from "react";
 import { buildStyles } from "./styles/portfolioStyles";
@@ -253,7 +254,7 @@ export default function Portfolio({ archive = false }) {
               <a href="https://github.com/cdobby18" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href="https://linkedin.com/in/carl-joshua-coloma" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </nav>
-          ) : <a href="#hero">Back to top ↑</a>}
+          ) : <StretchToTop />}
         </footer>
       </div>
 

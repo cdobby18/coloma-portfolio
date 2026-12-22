@@ -22,7 +22,7 @@ export function MiniWorkshop() {
   return (
     <div className="workshop" data-paused={paused}>
       <svg viewBox="0 0 360 204" aria-hidden="true">
-        <ellipse cx="180" cy="119" rx="94" ry="14" fill="#bb8759" opacity=".1"/>
+        <ellipse cx="174" cy="119" rx="112" ry="14" fill="#bb8759" opacity=".1"/>
         <path d="M22 68h316M14 192h332" stroke="var(--border)" strokeDasharray="7 8"/>
         <Route x={27} y={64} distance={81} duration={10} delay={-1.3} name="zoro"/>
         <Route x={253} y={64} distance={78} duration={9} delay={-7.6} name="usopp"/>
@@ -32,6 +32,7 @@ export function MiniWorkshop() {
             <path d="M0-12Q-21-16-16-31Q0-29 0-12Q-9-31 3-38Q14-29 2-13Q4-30 18-26Q16-13 0-12" fill="#609c76"/>
             <path d="M-11-16h22L7 0H-7Z" fill="#bd6442"/><path d="M-12-17h24v5h-24Z" fill="#e69663"/>
           </g>
+          <g transform="translate(72 103)"><CrewFigure waving name="chopper" delay={0}/></g>
           <g transform="translate(311 104)" stroke="#8d5434" fill="#d49a5e" strokeWidth="2">
             <path d="M-14 0v-21h26V0Zm0 0 26-21m-26 0L12 0"/>
             <path fill="#a56741" d="M12 0v-21h8V0Z"/>

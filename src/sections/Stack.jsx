@@ -20,7 +20,7 @@ const logos = {
 
 const symbols = {
   "VS Code": <path fill="currentColor" stroke="none" fillRule="evenodd" d="M17 1 22 3v18l-5 2L7 15l-4 3-2-1V7l2-1 4 3ZM17 7l-6 5 6 5ZM3 9v6l3-3Z"/>,
-  Hermes: <path fill="currentColor" stroke="none" d="M1 4h8v6.5h6V4h8l-2 3h-3v1.5h3l-2 3h-1V20h-3v-6.5H9V20H6v-8.5H5l-2-3h3V7H3Z"/>,
+  Hermes: <use href="/logos/hermes.svg#hermes" stroke="none" />,
   Codex: <>
     <path d="M6 19a5 5 0 0 1-1-9.9A7 7 0 0 1 18.6 9 5 5 0 0 1 18 19Z"/>
     <path d="m8 10 3 3-3 3m5 0h3"/>

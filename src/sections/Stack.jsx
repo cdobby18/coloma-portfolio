@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   siApacheairflow, siDatabricks, siFastapi, siGit, siGooglecolab,
   siJavascript, siJupyter, siLangchain, siOllama, siPostgresql,
-  siClaude, siDocker, siGithub, siGooglecloud, siJira, siMysql,
+  siClaude, siDocker, siGithub, siGooglecloud, siJira, siMysql, siN8n,
   siObsidian, siOpencode, siVercel, siPython, siQdrant, siReact, siStreamlit,
 } from "simple-icons";
 import { Icon } from "../components/primitives";
@@ -15,7 +15,7 @@ const logos = {
   GitHub: siGithub, Claude: siClaude, OpenCode: siOpencode, Obsidian: siObsidian, Jira: siJira,
   Vercel: siVercel, "Google Cloud (GCP)": siGooglecloud, Docker: siDocker,
   MySQL: siMysql, Qdrant: siQdrant, PostgreSQL: siPostgresql,
-  Databricks: siDatabricks, Airflow: siApacheairflow,
+  Databricks: siDatabricks, Airflow: siApacheairflow, n8n: siN8n,
 };
 
 const symbols = {

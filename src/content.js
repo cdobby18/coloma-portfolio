@@ -32,7 +32,7 @@ export const SKILL_GROUPS = [
     label: "Developer tools",
     skills: ["Git", "GitHub", "Claude", "OpenCode", "Codex", "Hermes", "Jupyter", "Google Colab", "Obsidian", "VS Code", "Antigravity", "Jira"],
   },
-  { label: "Currently exploring", skills: ["Databricks", "Airflow"] },
+  { label: "Currently exploring", skills: ["Databricks", "Airflow", "n8n"] },
 ];
 
 export const EXPERIENCE = [

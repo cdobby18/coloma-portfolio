@@ -19,7 +19,7 @@ const logos = {
 };
 
 const symbols = {
-  n8n: <g transform="scale(0.046875)" fill="none" stroke="#EA4B71" strokeWidth="26" strokeLinecap="butt">
+  n8n: <g transform="scale(0.046875)" fill="none" stroke="currentColor" strokeWidth="26" strokeLinecap="butt">
     <path d="M91 256h54m78 0h33c24 0 36-16 39-39s17-38 40-38h86M256 256c24 0 36 16 39 39s17 38 40 38h33"/>
     <circle cx="52" cy="254" r="39"/>
     <circle cx="184" cy="254" r="39"/>

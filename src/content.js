@@ -30,7 +30,7 @@ export const SKILL_GROUPS = [
   { label: "Deployment", skills: ["Vercel", "Google Cloud (GCP)", "Docker"] },
   {
     label: "Developer tools",
-    skills: ["Git", "GitHub", "Claude", "OpenCode", "Codex", "Jupyter", "Google Colab", "Obsidian", "VS Code", "Antigravity", "Jira"],
+    skills: ["Git", "GitHub", "Claude", "OpenCode", "Codex", "Hermes", "Jupyter", "Google Colab", "Obsidian", "VS Code", "Antigravity", "Jira"],
   },
   { label: "Currently exploring", skills: ["Databricks", "Airflow"] },
 ];

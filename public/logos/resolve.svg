@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="512" height="512">
+  <title>ReSOLVE</title>
+  <defs>
+    <linearGradient id="navy" x2=".75" y2="1">
+      <stop stop-color="#293c60"/>
+      <stop offset="1" stop-color="#0a142d"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".9" y2=".5">
+      <stop stop-color="#199d94"/>
+      <stop offset="1" stop-color="#60ffcf"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="23" fill="url(#navy)"/>
+  <rect x="1" y="1" width="94" height="94" rx="22" fill="none" stroke="#93c7ed" stroke-opacity=".22" stroke-width="2"/>
+  <path fill="#f6fcff" d="M18 78V34a16 16 0 0 1 16-16h16c14 0 23 9 23 22l-17 16H33v7z"/>
+  <path fill="#152743" d="M33 43v-7q0-5 5-5h11q9 0 9 9v3z"/>
+  <path fill="url(#mint)" d="M34 49h19l6 7 20-20v16L59 74z"/>
+  <path fill="#087a78" d="M34 49h19l6 7-9 9z"/>
+</svg>

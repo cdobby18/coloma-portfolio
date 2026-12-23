@@ -122,8 +122,8 @@ export const PROJECTS = [
     ],
     metric: "React · Python · LLMs · RAG · LangChain",
     tags: ["React", "Python", "LLMs", "RAG", "FastAPI"],
-    img: "/sunny.png",
-    logo: "/logos/sunny.webp",
+    img: "/icon-512.svg",
+    logo: "/icon-512.svg?v=thousand-sunny",
     link: "#contact",
   },
   {
@@ -146,7 +146,7 @@ export const PROJECTS = [
     caseStudy: "/work/resolve.html",
     tags: ["FastAPI", "React", "RAG", "LangChain", "PostgreSQL", "FAISS"],
     img: "/resolve.png",
-    logo: "/logos/resolve.webp",
+    logo: "/logos/resolve.svg",
     link: "https://github.com/cdobby18/ReSOLVE",
   },
 ];

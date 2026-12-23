@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   siApacheairflow, siDatabricks, siFastapi, siGit, siGooglecolab,
   siJavascript, siJupyter, siLangchain, siOllama, siPostgresql,
-  siClaude, siDocker, siGithub, siGooglecloud, siJira, siMysql, siN8n,
+  siClaude, siDocker, siGithub, siGooglecloud, siJira, siMysql,
   siObsidian, siOpencode, siVercel, siPython, siQdrant, siReact, siStreamlit,
 } from "simple-icons";
 import { Icon } from "../components/primitives";
@@ -15,10 +15,17 @@ const logos = {
   GitHub: siGithub, Claude: siClaude, OpenCode: siOpencode, Obsidian: siObsidian, Jira: siJira,
   Vercel: siVercel, "Google Cloud (GCP)": siGooglecloud, Docker: siDocker,
   MySQL: siMysql, Qdrant: siQdrant, PostgreSQL: siPostgresql,
-  Databricks: siDatabricks, Airflow: siApacheairflow, n8n: siN8n,
+  Databricks: siDatabricks, Airflow: siApacheairflow,
 };
 
 const symbols = {
+  n8n: <g transform="scale(0.046875)" fill="none" stroke="#EA4B71" strokeWidth="26" strokeLinecap="butt">
+    <path d="M91 256h54m78 0h33c24 0 36-16 39-39s17-38 40-38h86M256 256c24 0 36 16 39 39s17 38 40 38h33"/>
+    <circle cx="52" cy="254" r="39"/>
+    <circle cx="184" cy="254" r="39"/>
+    <circle cx="460" cy="179" r="39"/>
+    <circle cx="407" cy="333" r="39"/>
+  </g>,
   "VS Code": <path fill="currentColor" stroke="none" fillRule="evenodd" d="M17 1 22 3v18l-5 2L7 15l-4 3-2-1V7l2-1 4 3ZM17 7l-6 5 6 5ZM3 9v6l3-3Z"/>,
   Hermes: <use href="/logos/hermes.svg#hermes" stroke="none" />,
   Codex: <>

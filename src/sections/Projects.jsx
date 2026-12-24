@@ -60,7 +60,7 @@ function Study({ project }) {
     <details className="study" id={`project-${project.slug}`}>
       <summary className="entry">
         <span className="project-art">
-          <img src={project.logoWide || project.logo || project.img} alt="" />
+          <img src={project.logoWide || project.logo} alt="" />
         </span>
         <span>
           <strong>{project.title.split(":")[0]}</strong>

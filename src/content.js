@@ -25,7 +25,7 @@ export const POSTS = [
 
 export const SKILL_GROUPS = [
   { label: "Generative AI & LLMs", skills: ["LangChain", "Ollama", "RAG", "Agentic AI", "Prompt Engineering", "LLM Integration"] },
-  { label: "App development", skills: ["JavaScript", "React", "Streamlit", "Python", "FastAPI"] },
+  { label: "App development", skills: ["JavaScript", "React", "Streamlit", "Python", "FastAPI", "SwiftUI"] },
   { label: "Databases & vector search", skills: ["PostgreSQL", "MySQL", "Qdrant"] },
   { label: "Deployment", skills: ["Vercel", "Google Cloud (GCP)", "Docker"] },
   {
@@ -97,7 +97,6 @@ export const PROJECTS = [
     metric: "Mobile application · Overall Best Thesis",
     caseStudy: "/work/powerlift.html",
     tags: ["Python", "YOLOv8", "MoveNet", "Kalman Filtering", "SVM"],
-    img: "/POWER.png",
     logoWide: "/logos/powerlift-wide.webp",
     plate: "linear-gradient(135deg, #fcf9f5 0%, #f4eee5 100%)",
     link: "https://github.com/cdobby18/Powerlift",
@@ -122,7 +121,6 @@ export const PROJECTS = [
     ],
     metric: "React · Python · LLMs · RAG · LangChain",
     tags: ["React", "Python", "LLMs", "RAG", "FastAPI"],
-    img: "/icon-512.svg",
     logo: "/icon-512.svg?v=thousand-sunny",
     link: "#contact",
   },
@@ -145,7 +143,6 @@ export const PROJECTS = [
     metric: "FastAPI · RAG · Agents · Guardrails",
     caseStudy: "/work/resolve.html",
     tags: ["FastAPI", "React", "RAG", "LangChain", "PostgreSQL", "FAISS"],
-    img: "/resolve.png",
     logo: "/logos/resolve.svg",
     link: "https://github.com/cdobby18/ReSOLVE",
   },

@@ -3,14 +3,14 @@ import {
   siApacheairflow, siDatabricks, siFastapi, siGit, siGooglecolab,
   siJavascript, siJupyter, siLangchain, siOllama, siPostgresql,
   siClaude, siDocker, siGithub, siGooglecloud, siJira, siMysql,
-  siObsidian, siOpencode, siVercel, siPython, siQdrant, siReact, siStreamlit,
+  siObsidian, siOpencode, siVercel, siPython, siQdrant, siReact, siStreamlit, siSwift,
 } from "simple-icons";
 import { Icon } from "../components/primitives";
 import { SKILL_GROUPS } from "../content";
 
 const logos = {
   LangChain: siLangchain, Ollama: siOllama, Python: siPython, FastAPI: siFastapi,
-  Streamlit: siStreamlit, JavaScript: siJavascript, React: siReact,
+  Streamlit: siStreamlit, JavaScript: siJavascript, React: siReact, SwiftUI: siSwift,
   Git: siGit, Jupyter: siJupyter, "Google Colab": siGooglecolab,
   GitHub: siGithub, Claude: siClaude, OpenCode: siOpencode, Obsidian: siObsidian, Jira: siJira,
   Vercel: siVercel, "Google Cloud (GCP)": siGooglecloud, Docker: siDocker,

@@ -61,7 +61,6 @@ src/content.js         # Projects, experience, skills, and site copy
 src/components/        # Shared primitives, IDE window, GitHub card
 src/sections/          # Hero, About, Experience, Projects, Stack, Certs, Contact
 src/styles/            # Theme-aware global stylesheet
-src/Architecture.jsx   # System-architecture data and pipeline diagram
 src/demo/RagDemo.jsx   # Portfolio assistant UI + local fallback answers
 index.html             # Metadata, fonts, JSON-LD
 ```

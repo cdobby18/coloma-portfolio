@@ -25,7 +25,7 @@
       tone.frequency.setValueAtTime(hover ? 880 : 660, start);
       tone.frequency.exponentialRampToValueAtTime(hover ? 740 : 392, end);
       gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(hover ? 0.024 : 0.06, start + 0.004);
+      gain.gain.linearRampToValueAtTime(hover ? 0.05 : 0.18, start + 0.004);
       gain.gain.exponentialRampToValueAtTime(0.0001, end);
       tone.connect(gain).connect(audio.destination);
       tone.start(start);
